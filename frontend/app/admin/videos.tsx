@@ -68,6 +68,18 @@ export default function AdminVideos() {
                   v.goal ? t(`goal_${v.goal}` as TKey) : null, v.content_language?.toUpperCase(),
                   v.duration_seconds ? `${Math.round(v.duration_seconds / 60) || 1} ${t("minutes")}` : null].filter(Boolean).join(" · ")}
               </Text>
+              {!!v.template && (
+                <View style={s.check} testID={`admin-video-template-${v.id}`}>
+                  <Text style={s.checkTitle}>{t("adminVideoChecklist")}</Text>
+                  <Text style={s.meta}>
+                    {t("videoDuration")} : {Math.round(v.template.min_seconds / 60)}–{Math.round(v.template.max_seconds / 60)} {t("minutes")} · {t(`eqp_${v.template.equipment_policy}` as TKey)}
+                  </Text>
+                  {(v.template.content[lang] ?? v.template.content.fr ?? []).map((line) => <Text key={line} style={s.body}>☐ {line}</Text>)}
+                  <Text style={s.meta}>
+                    {t("videoEquipment")} : {v.equipment?.length ? v.equipment.map((e) => t(`eq_${e}` as TKey)).join(", ") : t("eqp_none")}
+                  </Text>
+                </View>
+              )}
               {!!loc(v.description, lang) && <Text style={s.body}>{loc(v.description, lang)}</Text>}
               {!!v.review_note && <Text style={s.meta}>{t("proReason")} : {v.review_note}</Text>}
               {open === v.id && <VideoPlayer path={v.storage_path} />}
@@ -106,4 +118,6 @@ const useStyles = makeStyles((c) => ({
   action: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start" },
   actionText: { color: c.brandPrimary, fontSize: 14, fontWeight: "600" },
   ok: { color: c.success, fontSize: 14, fontWeight: "600" },
+  check: { gap: 4, padding: spacing.sm, borderRadius: radius.sm, backgroundColor: c.surfaceTertiary },
+  checkTitle: { color: c.onSurface, fontSize: 13, fontWeight: "700" },
 }));

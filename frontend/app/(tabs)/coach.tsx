@@ -54,9 +54,9 @@ export default function Coach() {
 
   return (
     <View style={s.root} testID="coach-screen">
-      <View style={[s.header, { paddingTop: insets.top + spacing.sm }]}>
-        <Emblem size={28} />
-        <Text style={s.title}>{t("coachTitle")}</Text>
+      <View style={[s.header, { paddingTop: spacing.sm }]}>
+        <Emblem size={24} />
+        <Text style={s.intro} numberOfLines={2}>{t("coachIntro")}</Text>
         {granted ? (
           <Pressable testID="coach-clear-button" onPress={clear} style={s.clearBtn} hitSlop={6}>
             <Ionicons name="trash-outline" size={20} color={colors.muted} />
@@ -115,6 +115,7 @@ export default function Coach() {
 const useStyles = makeStyles((c) => ({
   root: { flex: 1, backgroundColor: c.surface },
   header: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingHorizontal: spacing.md, paddingBottom: spacing.sm, borderBottomWidth: 1, borderBottomColor: c.divider },
+  intro: { flex: 1, color: c.muted, fontSize: 13, lineHeight: 18 },
   title: { flex: 1, color: c.onSurface, fontSize: 20, fontWeight: "700" },
   clearBtn: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
   list: { padding: spacing.md, gap: spacing.sm, flexGrow: 1 },

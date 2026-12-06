@@ -1,7 +1,7 @@
 import Ionicons from "@react-native-vector-icons/ionicons";
 import * as ImagePicker from "expo-image-picker";
 import { useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -9,11 +9,12 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAuth } from "@/src/auth";
 import { getCoach } from "@/src/coach";
 import {
-  checkVideo, CoachVideo, deleteMyVideo, listMyVideos, PickedVideo, submitVideo, updateMyVideo, VideoError, VideoMeta,
+  checkVideo, CoachVideo, deleteMyVideo, Equipment, EQUIPMENT, listMyVideos, listTemplates, PickedVideo, submitVideo, updateMyVideo,
+  VideoError, VideoMeta, VideoTemplate,
 } from "@/src/coach-videos";
 import { Button, Chips, ErrorText, Field, SectionTitle, StackHeader } from "@/src/components/ui";
 import { VideoPlayer } from "@/src/components/video-player";
-import { Goal, GOALS, Level, LEVELS, loc } from "@/src/home";
+import { Goal, GOALS, loc } from "@/src/home";
 import { Lang, TKey, useI18n } from "@/src/i18n";
 import { makeStyles, radius, spacing, useTheme } from "@/src/theme";
 
@@ -29,10 +30,11 @@ export default function ProVideos() {
   const [videos, setVideos] = useState<CoachVideo[]>([]);
   const [open, setOpen] = useState<string | null>(null);
   const [editing, setEditing] = useState<CoachVideo | null>(null);
-  const [title, setTitle] = useState("");
+  const [templates, setTemplates] = useState<VideoTemplate[]>([]);
+  const [templateId, setTemplateId] = useState<string | null>(null);
+  const [equipment, setEquipment] = useState<Equipment[]>([]);
   const [description, setDescription] = useState("");
   const [goal, setGoal] = useState<Goal>("strengthening");
-  const [level, setLevel] = useState<Level>("beginner");
   const [videoLang, setVideoLang] = useState<Lang>(lang);
   const [file, setFile] = useState<PickedVideo | null>(null);
   const [rights, setRights] = useState(false);
@@ -45,15 +47,30 @@ export default function ProVideos() {
       const coach = await getCoach(user.user_id);
       const ok = coach?.status === "approved";
       setApproved(ok);
-      if (ok) setVideos(await listMyVideos(user.user_id));
+      if (ok) {
+        const [list, tpls] = await Promise.all([listMyVideos(user.user_id), listTemplates()]);
+        setVideos(list); setTemplates(tpls);
+      }
     } catch {
       setApproved((a) => a ?? false); setMsg({ ok: false, text: t("error") });
     }
   }, [user, t]);
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
-  const resetForm = () => { setEditing(null); setTitle(""); setDescription(""); setFile(null); setRights(false); };
-  const errText = (e: unknown) => t((e instanceof VideoError ? `vidErr_${e.code}` : "error") as TKey);
+  const template = useMemo(() => templates.find((x) => x.id === templateId) ?? null, [templates, templateId]);
+  const resetForm = () => { setEditing(null); setTemplateId(null); setEquipment([]); setDescription(""); setFile(null); setRights(false); };
+  const minutes = (sec: number) => Math.round(sec / 60);
+  const errText = (e: unknown) => {
+    if (!(e instanceof VideoError)) return t("error");
+    const text = t(`vidErr_${e.code}` as TKey);
+    return template ? text.replace("{min}", String(minutes(template.min_seconds))).replace("{max}", String(minutes(template.max_seconds))) : text;
+  };
+  const chooseTemplate = (tpl: VideoTemplate) => {
+    setTemplateId(tpl.id);
+    // Matériel : rien pour « sans matériel », sinon le coach coche ce qu'il utilise réellement.
+    setEquipment((cur) => (tpl.equipment_policy === "none" ? [] : cur.filter((x) => EQUIPMENT.includes(x))));
+  };
+  const toggleEquipment = (e: Equipment) => setEquipment((cur) => (cur.includes(e) ? cur.filter((x) => x !== e) : [...cur, e]));
 
   const pick = async () => {
     setMsg(null);
@@ -67,8 +84,8 @@ export default function ProVideos() {
   const save = async () => {
     if (!user) return;
     setMsg(null);
-    if (title.trim().length < 3) return setMsg({ ok: false, text: t("required") });
-    const meta: VideoMeta = { title: title.trim().slice(0, 120), description: description.trim().slice(0, 1000), goal, level, lang: videoLang };
+    if (!template) return setMsg({ ok: false, text: t("vidErr_template") });
+    const meta: VideoMeta = { template, equipment, description: description.trim().slice(0, 1000), lang: videoLang };
     setBusy("save");
     try {
       if (editing) {
@@ -97,9 +114,9 @@ export default function ProVideos() {
 
   const edit = (v: CoachVideo) => {
     const l = (v.content_language ?? lang) as Lang;
-    setEditing(v); setVideoLang(l); setTitle(v.title[l] ?? loc(v.title, lang)); setDescription(v.description[l] ?? loc(v.description, lang));
+    setEditing(v); setVideoLang(l); setDescription(v.description[l] ?? loc(v.description, lang));
     if (v.goal) setGoal(v.goal);
-    if (v.level) setLevel(v.level);
+    setTemplateId(v.template_id); setEquipment(v.equipment ?? []);
     setFile(null); setMsg(null);
   };
 
@@ -140,12 +157,62 @@ export default function ProVideos() {
           ))}
 
           <SectionTitle>{editing ? t("editVideo") : t("addVideo")}</SectionTitle>
-          <Field testID="pro-video-title" label={t("videoTitle")} value={title} onChangeText={setTitle} maxLength={120} />
-          <Field testID="pro-video-description" label={t("videoDescription")} value={description} onChangeText={setDescription} multiline maxLength={1000} />
-          <Chips testID="pro-video-goal" label={t("videoGoal")} value={goal} onChange={setGoal} options={GOALS.map((g) => ({ value: g, label: t(`goal_${g}` as TKey) }))} />
-          <Chips testID="pro-video-level" label={t("videoLevel")} value={level} onChange={setLevel} options={LEVELS.map((l) => ({ value: l, label: t(l as TKey) }))} />
+          <Text style={s.meta}>{t("videoCatalogueHint")}</Text>
+          <Chips testID="pro-video-goal" label={t("videoRubric")} value={goal} onChange={(g) => { setGoal(g); setTemplateId(null); }}
+            options={GOALS.map((g) => ({ value: g, label: t(`goal_${g}` as TKey) }))} />
+
+          <Text style={s.label}>{t("videoTemplate")}</Text>
+          {templates.filter((x) => x.goal === goal).map((tpl) => {
+            const on = tpl.id === templateId;
+            return (
+              <Pressable key={tpl.id} testID={`pro-video-template-${tpl.slug}`} onPress={() => chooseTemplate(tpl)}
+                style={({ pressed }) => [s.tpl, on && s.tplOn, pressed && { opacity: 0.85 }]}>
+                <View style={s.tplHead}>
+                  <Ionicons name={on ? "radio-button-on" : "radio-button-off"} size={20} color={on ? colors.brandPrimary : colors.muted} />
+                  <Text style={s.tplTitle}>{loc(tpl.title, lang)}</Text>
+                </View>
+                <Text style={s.tplMeta}>
+                  {t(tpl.level as TKey)} · {minutes(tpl.min_seconds)}–{minutes(tpl.max_seconds)} {t("minutes")} · {t(`eqp_${tpl.equipment_policy}` as TKey)}
+                </Text>
+                {on && (
+                  <View style={s.expected} testID="pro-video-expected">
+                    <Text style={s.label}>{t("videoExpected")}</Text>
+                    {(tpl.content[lang] ?? tpl.content.fr ?? []).map((line) => (
+                      <View key={line} style={s.expLine}>
+                        <Ionicons name="checkmark-circle-outline" size={16} color={colors.brandPrimary} />
+                        <Text style={s.expText}>{line}</Text>
+                      </View>
+                    ))}
+                  </View>
+                )}
+              </Pressable>
+            );
+          })}
+
+          {template && (
+            template.equipment_policy === "none" ? (
+              <Text style={s.meta} testID="pro-video-no-equipment">{t("eqNoneAllowed")}</Text>
+            ) : (
+              <View style={{ gap: spacing.sm }}>
+                <Text style={s.label}>{t("videoEquipment")} · {t(`eqp_${template.equipment_policy}` as TKey)}</Text>
+                <View style={s.eqWrap}>
+                  {[...template.suggested_equipment, ...EQUIPMENT.filter((e) => !template.suggested_equipment.includes(e))].map((e) => {
+                    const on = equipment.includes(e);
+                    return (
+                      <Pressable key={e} testID={`pro-video-eq-${e}`} onPress={() => toggleEquipment(e)} style={[s.eq, on && s.eqOn]}>
+                        <Text style={[s.eqText, on && s.eqTextOn]}>{t(`eq_${e}` as TKey)}</Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+                {template.equipment_policy === "required" && equipment.length === 0 && <Text style={s.meta}>{t("eqPickRequired")}</Text>}
+              </View>
+            )
+          )}
+
           <Chips testID="pro-video-lang" label={t("videoLanguage")} value={videoLang} onChange={setVideoLang}
             options={[{ value: "fr", label: "Français" }, { value: "en", label: "English" }, { value: "es", label: "Español" }]} />
+          <Field testID="pro-video-description" label={t("videoDescription")} value={description} onChangeText={setDescription} multiline maxLength={1000} />
 
           {!editing && (
             <>
@@ -188,4 +255,18 @@ const useStyles = makeStyles((c) => ({
   check: { flexDirection: "row", gap: spacing.sm, alignItems: "flex-start", paddingVertical: spacing.xs },
   checkText: { flex: 1, color: c.onSurfaceSecondary, fontSize: 13, lineHeight: 19 },
   ok: { color: c.success, fontSize: 14, fontWeight: "600" },
+  label: { color: c.onSurfaceSecondary, fontSize: 13, fontWeight: "600" },
+  tpl: { gap: 6, padding: spacing.md, borderRadius: radius.md, backgroundColor: c.surfaceSecondary, borderWidth: 1, borderColor: c.border },
+  tplOn: { borderColor: c.brandPrimary, backgroundColor: c.brandTertiary },
+  tplHead: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
+  tplTitle: { flex: 1, color: c.onSurface, fontSize: 15, fontWeight: "600", lineHeight: 20 },
+  tplMeta: { color: c.muted, fontSize: 12, marginLeft: 28 },
+  expected: { gap: 6, marginTop: spacing.xs, marginLeft: 28 },
+  expLine: { flexDirection: "row", gap: 6, alignItems: "flex-start" },
+  expText: { flex: 1, color: c.onSurfaceSecondary, fontSize: 13, lineHeight: 18 },
+  eqWrap: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
+  eq: { paddingHorizontal: 12, minHeight: 36, justifyContent: "center", borderRadius: radius.pill, borderWidth: 1, borderColor: c.borderStrong },
+  eqOn: { backgroundColor: c.brandPrimary, borderColor: c.brandPrimary },
+  eqText: { color: c.onSurfaceSecondary, fontSize: 13 },
+  eqTextOn: { color: c.onBrandPrimary, fontWeight: "600" },
 }));

@@ -41,13 +41,13 @@ export default function ProSpace() {
   const load = useCallback(async () => {
     if (!user) return;
     try {
-      const c = await getCoach(user.user_id);
+      const [c, list] = await Promise.all([getCoach(user.user_id), listMarkets()]);
+      setMarkets(list);
       setCoach(c);
       if (c) setMissing(await missingRequirements(user.user_id));
       else {
-        const list = await listMarkets();
-        setMarkets(list);
-        setMarket((m) => m ?? list[0]?.code);
+        // Pays du profil par défaut (France en priorité), modifiable avant l'ouverture du dossier.
+        setMarket((m) => m ?? (list.find((x) => x.code === user.market) ?? list.find((x) => x.code === "fr") ?? list[0])?.code);
       }
     } catch {
       setMsg({ ok: false, text: t("error") });
@@ -101,7 +101,7 @@ export default function ProSpace() {
             <>
               {markets.length > 1 && (
                 <Chips testID="pro-market" label={t("proMarket")} value={market} onChange={setMarket}
-                  options={markets.map((m) => ({ value: m.code, label: m.name }))} />
+                  options={markets.map((m) => ({ value: m.code, label: t(`country_${m.code}` as TKey) || m.name }))} />
               )}
               {message}
               <Button testID="pro-start-button" title={t("proStart")} loading={busy} disabled={!market}
@@ -136,7 +136,7 @@ export default function ProSpace() {
             </View>
           )}
           {coach.hourly_rate_cents != null && (
-            <Text style={s.meta}>{formatMoney(coach.hourly_rate_cents, coach.currency)} {t("perHour")}</Text>
+            <Text style={s.meta}>{formatMoney(coach.hourly_rate_cents, coach.currency, markets.find((m) => m.code === coach.market_code)?.price_tax_label === "HT" ? t("taxExcl") : null)} {t("perHour")}</Text>
           )}
         </View>
 

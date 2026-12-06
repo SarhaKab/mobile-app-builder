@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAuth } from "@/src/auth";
 import { ErrorText, StackHeader } from "@/src/components/ui";
-import { CoachDocument, DOC_TYPES, DocType, listDocuments, removeDocument, REQUIRED_DOCS, signedDocumentUrl, uploadDocument } from "@/src/coach";
+import { CoachDocument, DOC_TYPES, DocType, getCoach, listDocuments, removeDocument, requiredDocuments, signedDocumentUrl, uploadDocument } from "@/src/coach";
 import { TKey, useI18n } from "@/src/i18n";
 import { makeStyles, radius, spacing, useTheme } from "@/src/theme";
 
@@ -21,12 +21,19 @@ export default function ProDocuments() {
   const { user } = useAuth();
   const insets = useSafeAreaInsets();
   const [docs, setDocs] = useState<CoachDocument[] | null>(null);
+  const [required, setRequired] = useState<DocType[]>([]);
+  const [market, setMarket] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     if (!user) return;
-    try { setDocs(await listDocuments(user.user_id)); } catch { setErr(t("error")); setDocs((d) => d ?? []); }
+    try {
+      // La liste des pièces obligatoires dépend du pays du coach et vient de la base (ex. carte professionnelle en France).
+      const coach = await getCoach(user.user_id);
+      const [list, req] = await Promise.all([listDocuments(user.user_id), coach ? requiredDocuments(coach.market_code) : Promise.resolve([] as DocType[])]);
+      setMarket(coach?.market_code ?? null); setRequired(req); setDocs(list);
+    } catch { setErr(t("error")); setDocs((d) => d ?? []); }
   }, [user, t]);
   useEffect(() => { load(); }, [load]);
 
@@ -65,13 +72,16 @@ export default function ProDocuments() {
         <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + spacing.lg }]}>
           <Text style={s.hint}>{t("proDocsHint")}</Text>
           <ErrorText msg={err} />
-          {DOC_TYPES.map((type) => {
+          {DOC_TYPES.filter((type) => required.includes(type) || type === "qualification"
+            || (type === "tax_rfc" && market?.startsWith("mx")) || docs.some((d) => d.type === type))
+            .sort((a, b) => Number(required.includes(b)) - Number(required.includes(a)))
+            .map((type) => {
             const mine = docs.filter((d) => d.type === type);
             return (
               <View key={type} style={s.card} testID={`pro-doc-${type}`}>
                 <View style={s.head}>
                   <Text style={s.title}>{t(`doc_${type}` as TKey)}</Text>
-                  <Text style={[s.tag, REQUIRED_DOCS.includes(type) && s.tagOn]}>{t(REQUIRED_DOCS.includes(type) ? "proDocRequired" : "proDocOptional")}</Text>
+                  <Text style={[s.tag, required.includes(type) && s.tagOn]}>{t(required.includes(type) ? "proDocRequired" : "proDocOptional")}</Text>
                 </View>
                 {mine.map((doc) => (
                   <View key={doc.id} style={s.file} testID={`pro-doc-file-${doc.id}`}>

@@ -9,13 +9,12 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { dashboardStats, formatDateTime } from "@/src/client-data";
 import { useAuth } from "@/src/auth";
-import { Emblem, IconName, SectionTitle, Wordmark } from "@/src/components/ui";
+import { IconName, SectionTitle } from "@/src/components/ui";
+import { detectMarket, MARKET_IMAGE } from "@/src/country";
 import { coverUrl, homeSummary, loc, minutesOf } from "@/src/home";
 import { TKey, useI18n } from "@/src/i18n";
 import { usesNativeTabs } from "@/src/navigation";
 import { makeStyles, radius, spacing, useTheme } from "@/src/theme";
-
-const TULUM_IMG = "https://images.unsplash.com/photo-1504730655501-24c39ac53f0e?w=1200";
 
 export default function Home() {
   const s = useStyles();
@@ -28,6 +27,7 @@ export default function Home() {
   const [home, setHome] = useState<Awaited<ReturnType<typeof homeSummary>> | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const bottomChrome = usesNativeTabs ? insets.bottom : 0;
+  const market = user?.market ?? detectMarket();
 
   // Tout vient de Supabase : programme et séances (KFIT HOME), poids, dernier plan nutrition, prochaine séance réservée.
   const load = useCallback(async () => {
@@ -48,22 +48,17 @@ export default function Home() {
 
   return (
     <View style={s.root} testID="home-screen">
-      <View style={[s.header, { paddingTop: insets.top + spacing.sm }]}>
-        <Emblem size={28} />
-        <Wordmark size={18} />
-        <View style={{ width: 28 }} />
-      </View>
       <ScrollView contentContainerStyle={[s.content, { paddingBottom: bottomChrome + spacing.lg }]}
         refreshControl={<RefreshControl tintColor={colors.brandPrimary} refreshing={refreshing}
           onRefresh={async () => { setRefreshing(true); await load(); setRefreshing(false); }} />}>
         <Animated.View entering={FadeInDown.duration(500)} style={s.hero}>
-          <Image source={TULUM_IMG} style={s.heroImg} contentFit="cover" transition={300} />
+          <Image source={MARKET_IMAGE[market]} style={s.heroImg} contentFit="cover" transition={300} />
           <LinearGradient colors={[colors.overlay, "transparent", colors.overlay]} style={s.heroImg} />
           <View style={s.heroText}>
             <Text style={s.hello} testID="home-greeting">{t("hello")}, {user?.name?.split(" ")[0]}</Text>
             <Text style={s.helloSub}>{t("letsTrain")}</Text>
           </View>
-          <View style={s.loc}><Ionicons name="location-outline" size={14} color={colors.onSurface} /><Text style={s.locText}>Tulum</Text></View>
+          <View style={s.loc}><Ionicons name="location-outline" size={14} color={colors.onSurface} /><Text style={s.locText}>{t(`place_${market}` as TKey)}</Text></View>
         </Animated.View>
 
         <View style={s.tiles}>
@@ -128,7 +123,7 @@ export default function Home() {
 const useStyles = makeStyles((c) => ({
   root: { flex: 1, backgroundColor: c.surface },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: spacing.lg, paddingBottom: spacing.sm, backgroundColor: c.surface },
-  content: { paddingHorizontal: spacing.md, gap: spacing.md, paddingTop: spacing.sm },
+  content: { paddingHorizontal: spacing.md, gap: spacing.md, paddingTop: spacing.md },
   hero: { height: 200, borderRadius: radius.lg, overflow: "hidden", backgroundColor: c.surfaceSecondary },
   heroImg: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },
   heroText: { padding: spacing.md, gap: 4 },

@@ -9,10 +9,8 @@ export const COACH_STATUSES = ["registration_in_progress", "documents_missing", 
 export type CoachStatus = (typeof COACH_STATUSES)[number];
 
 export const DOC_TYPES = ["identity", "professional_photo", "cv", "diploma", "liability_insurance",
-  "qualification", "independent_status_proof", "tax_rfc", "first_aid"] as const;
+  "first_aid", "independent_status_proof", "pro_card", "qualification", "tax_rfc"] as const;
 export type DocType = (typeof DOC_TYPES)[number];
-// Même liste que la fonction coach_required_documents() de la base, qui fait foi.
-export const REQUIRED_DOCS: DocType[] = ["identity", "professional_photo", "cv", "diploma", "liability_insurance"];
 export type ReviewState = "pending" | "approved" | "rejected";
 
 export const SPECIALTIES = ["strength", "weight_loss", "cardio", "hiit", "yoga", "pilates", "mobility",
@@ -20,7 +18,7 @@ export const SPECIALTIES = ["strength", "weight_loss", "cardio", "hiit", "yoga",
 
 export type Market = {
   code: string; name: string; currency: string; max_hourly_rate_cents: number;
-  min_hourly_rate_cents: number | null; search_radius_km: number; timezone: string;
+  min_hourly_rate_cents: number | null; search_radius_km: number; timezone: string; price_tax_label: "HT" | "TTC" | null;
 };
 export type CoachProfile = {
   user_id: string; market_code: string; display_name: string; headline: string | null; bio: string | null;
@@ -44,14 +42,15 @@ function unwrap<T>({ data, error }: { data: T | null; error: { message: string }
   return data as T;
 }
 
-export const formatMoney = (cents: number | null | undefined, currency: string | null | undefined) =>
-  cents == null ? "—" : `${(cents / 100).toFixed(2)} ${currency ?? ""}`.trim();
+/** Montant affiché ; `taxLabel` (ex. « HT » pour la France) suit le prix quand le marché le précise. */
+export const formatMoney = (cents: number | null | undefined, currency: string | null | undefined, taxLabel?: string | null) =>
+  cents == null ? "—" : [`${(cents / 100).toFixed(2)}`, currency ?? "", taxLabel ?? ""].filter(Boolean).join(" ");
 export const hhmm = (time: string) => time.slice(0, 5);
 
 // ----------------------------------------------------------------- coach
 export const listMarkets = async () =>
   unwrap<Market[]>(await supabase.from("markets")
-    .select("code,name,currency,max_hourly_rate_cents,min_hourly_rate_cents,search_radius_km,timezone").eq("is_active", true).order("name"));
+    .select("code,name,currency,max_hourly_rate_cents,min_hourly_rate_cents,search_radius_km,timezone,price_tax_label").eq("is_active", true).order("name"));
 
 export const getCoach = async (userId: string) =>
   unwrap<CoachProfile | null>(await supabase.from("coach_profiles").select(COACH_COLS).eq("user_id", userId).maybeSingle() as any);
@@ -64,6 +63,13 @@ export type CoachPatch = Partial<Pick<CoachProfile, "display_name" | "headline" 
   "experience_years" | "experience_summary" | "hourly_rate_cents" | "is_paused">>;
 export const saveCoach = async (userId: string, patch: CoachPatch) =>
   unwrap(await supabase.from("coach_profiles").update(patch).eq("user_id", userId).select("user_id").single());
+
+/** Justificatifs obligatoires sur un marché (table market_required_documents, qui fait foi). */
+export const requiredDocuments = async (marketCode: string) =>
+  unwrap<DocType[] | null>(await supabase.rpc("coach_required_documents_for", { p_market: marketCode })) ?? [];
+
+/** Marchés actifs indexés par code (pour afficher « HT » à côté des tarifs). */
+export const marketsByCode = async () => Object.fromEntries((await listMarkets()).map((m) => [m.code, m])) as Record<string, Market>;
 
 /** Ce qui manque au dossier : codes « doc_<type> » ou nom de champ (display_name, bio, hourly_rate…). */
 export const missingRequirements = async (coachId: string) =>

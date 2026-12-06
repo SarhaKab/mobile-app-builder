@@ -69,7 +69,7 @@ export default function Training() {
 
   return (
     <View style={s.root} testID="training-screen">
-      <View style={[s.header, { paddingTop: insets.top + spacing.md }]}>
+      <View style={[s.header, { paddingTop: spacing.md }]}>
         <Text style={s.title}>KFIT HOME</Text>
         <View style={s.actions}>
           <Pressable testID="catalog-favorites-toggle" onPress={() => setFavOnly(!favOnly)} style={s.iconBtn} hitSlop={6}>

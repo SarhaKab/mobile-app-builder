@@ -31,3 +31,11 @@ Une vidéo publiée apparaît dans KFIT HOME avec le nom du coach ; l'administra
 ## État
 - Migration 0008 : appliquée le 06/12/2026 avec l'accord de la propriétaire. Scénarios testés sur Supabase : coach non validé refusé, dossier d'un autre coach refusé, certification obligatoire, le coach ne peut ni publier ni se valider, vidéo invisible des clients avant validation, refus sans note impossible, correction → retour en validation, visible après validation, notifications et journal d'audit.
 - Application : code vérifié syntaxiquement, pas encore exécuté sur un téléphone. Nouvelle dépendance : `expo-image-picker`.
+
+## Catalogue KFIT (décembre 2026)
+
+Un coach ne choisit plus librement le titre de sa vidéo : il choisit une **fiche du catalogue** (table `video_templates`, 18 fiches, 3 par rubrique KFIT HOME).
+Chaque fiche impose le titre (FR/EN/ES), la rubrique et le niveau, décrit le **contenu attendu**, fixe une **durée** (20 minutes maximum)
+et une **règle de matériel** : sans matériel, facultatif ou obligatoire. La base refuse une vidéo sans fiche ou dont le matériel
+ne respecte pas la règle (déclencheur `guard_video`). L'équipe KFIT voit la liste de contrôle de la fiche au moment de valider.
+Les fiches se modifient dans la table `video_templates` (rôle admin) : ajouter une ligne suffit pour proposer une nouvelle vidéo.

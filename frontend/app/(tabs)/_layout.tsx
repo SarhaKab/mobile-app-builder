@@ -1,7 +1,9 @@
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { Tabs } from "expo-router";
 import { NativeTabs } from "expo-router/native-tabs";
-import { Platform } from "react-native";
+import { Platform, View } from "react-native";
+
+import { AppHeader } from "@/src/components/app-header";
 
 import { useI18n } from "@/src/i18n";
 import { usesNativeTabs } from "@/src/navigation";
@@ -11,8 +13,16 @@ export default function TabsLayout() {
   const { t } = useI18n();
   const { colors } = useTheme();
 
+  // En-tête commun (menu, titre, notifications, profil) au-dessus de chaque onglet.
+  const withHeader = (tabs: React.ReactNode) => (
+    <View style={{ flex: 1, backgroundColor: colors.surface }}>
+      <AppHeader />
+      <View style={{ flex: 1 }}>{tabs}</View>
+    </View>
+  );
+
   if (usesNativeTabs) {
-    return (
+    return withHeader(
       <NativeTabs tintColor={colors.brandPrimary}>
         <NativeTabs.Trigger name="index">
           <NativeTabs.Trigger.Icon sf="house.fill" />
@@ -30,7 +40,7 @@ export default function TabsLayout() {
           <NativeTabs.Trigger.Icon sf="person.fill" />
           <NativeTabs.Trigger.Label>{t("profile")}</NativeTabs.Trigger.Label>
         </NativeTabs.Trigger>
-      </NativeTabs>
+      </NativeTabs>,
     );
   }
 
@@ -38,7 +48,7 @@ export default function TabsLayout() {
     ({ color, focused }: { color: string; focused: boolean }) =>
       <Ionicons name={(focused ? name : `${name}-outline`) as any} size={22} color={color} />;
 
-  return (
+  return withHeader(
     <Tabs
       screenOptions={{
         headerShown: false,
@@ -53,6 +63,6 @@ export default function TabsLayout() {
       <Tabs.Screen name="training" options={{ title: t("training"), tabBarIcon: icon("barbell"), tabBarButtonTestID: "tab-training" } as any} />
       <Tabs.Screen name="coach" options={{ title: t("coach"), tabBarIcon: icon("sparkles"), tabBarButtonTestID: "tab-coach" } as any} />
       <Tabs.Screen name="profile" options={{ title: t("profile"), tabBarIcon: icon("person"), tabBarButtonTestID: "tab-profile" } as any} />
-    </Tabs>
+    </Tabs>,
   );
 }

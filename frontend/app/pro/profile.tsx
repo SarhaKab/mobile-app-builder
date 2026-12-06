@@ -99,11 +99,11 @@ export default function ProProfile() {
           </View>
           <Field testID="pro-years-input" label={t("proYears")} value={years} onChangeText={setYears} keyboardType="number-pad" maxLength={2} />
           <Field testID="pro-experience-input" label={t("proExperience")} value={experience} onChangeText={setExperience} multiline maxLength={2000} />
-          <Field testID="pro-rate-input" label={`${t("proRate")}${market ? ` (${market.currency})` : ""}`} value={rate} onChangeText={setRate}
+          <Field testID="pro-rate-input" label={`${t("proRate")}${market ? ` (${[market.currency, market.price_tax_label === "HT" ? t("taxExcl") : ""].filter(Boolean).join(" ")})` : ""}`} value={rate} onChangeText={setRate}
             keyboardType="decimal-pad" maxLength={8} />
           {market && (
             <Text style={s.hint} testID="pro-rate-max">
-              {t("proRateMax")} : {formatMoney(market.max_hourly_rate_cents, market.currency)} {t("perHour")}. {t("proRateNote")}
+              {t("proRateMax")} : {formatMoney(market.max_hourly_rate_cents, market.currency, market.price_tax_label === "HT" ? t("taxExcl") : null)} {t("perHour")}. {t("proRateNote")}
             </Text>
           )}
           <ErrorText msg={err} />

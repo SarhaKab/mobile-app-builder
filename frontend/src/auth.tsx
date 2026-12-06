@@ -10,6 +10,7 @@ import type { Session } from "@supabase/supabase-js";
 import { createContext, ReactNode, useCallback, useContext, useEffect, useRef, useState } from "react";
 
 import { getGoal, setGoal } from "@/src/client-data";
+import { isMarket, MarketCode, storedMarket } from "@/src/country";
 import { Goal } from "@/src/home";
 import { Lang, LANGS, useI18n } from "@/src/i18n";
 import { supabase } from "@/src/supabase";
@@ -18,7 +19,7 @@ export type Role = "client" | "coach" | "support" | "admin";
 
 export type User = {
   user_id: string; email: string; name: string; picture?: string; lang: Lang; role: Role;
-  goal?: Goal; auth_provider: string;
+  goal?: Goal; auth_provider: string; market?: MarketCode;
 };
 
 // "signed_in" : session ouverte. "confirm_email" : compte créé, e-mail à confirmer.
@@ -55,7 +56,7 @@ type Ctx = {
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<RegisterResult>;
   logout: () => Promise<void>;
-  updateProfile: (p: Partial<Pick<User, "name" | "lang" | "goal">>) => Promise<void>;
+  updateProfile: (p: Partial<Pick<User, "name" | "lang" | "goal" | "market">>) => Promise<void>;
   refresh: () => Promise<void>;
 };
 const AuthContext = createContext<Ctx>(null as any);
@@ -72,11 +73,12 @@ async function loadUser(session: Session): Promise<User> {
     auth_provider: "email",
   };
   try {
-    const { data } = await supabase.from("users").select("role, full_name, lang").eq("id", su.id).maybeSingle();
+    const { data } = await supabase.from("users").select("role, full_name, lang, market_code").eq("id", su.id).maybeSingle();
     if (data) {
       base.role = data.role as Role;
       if (data.full_name) base.name = data.full_name;
       if (LANGS.includes(data.lang)) base.lang = data.lang as Lang;
+      if (isMarket(data.market_code)) base.market = data.market_code;
     }
   } catch {
     // profil indisponible : on garde les informations de la session
@@ -123,8 +125,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const register = async (name: string, email: string, password: string): Promise<RegisterResult> => {
+    // Le pays choisi (ou détecté) sur l'écran d'accueil est enregistré dans le profil.
+    const market = await storedMarket();
     const { data, error } = await supabase.auth.signUp({
-      email, password, options: { data: { full_name: name, lang } },
+      email, password, options: { data: { full_name: name, lang, market } },
     });
     if (error) throw toAuthError(error);
     // Adresse déjà utilisée : Supabase renvoie un utilisateur factice sans identité.
@@ -138,11 +142,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   };
 
-  const updateProfile = async (p: Partial<Pick<User, "name" | "lang" | "goal">>) => {
+  const updateProfile = async (p: Partial<Pick<User, "name" | "lang" | "goal" | "market">>) => {
     if (!user) return;
     const row: Record<string, string> = {};
     if (p.name !== undefined) row.full_name = p.name;
     if (p.lang !== undefined) row.lang = p.lang;
+    if (p.market !== undefined) row.market_code = p.market;
     if (Object.keys(row).length) {
       const { error } = await supabase.from("users").update(row).eq("id", user.user_id);
       if (error) throw new Error(error.message);
