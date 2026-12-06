@@ -47,7 +47,7 @@ export default function VideoDetail() {
         <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + spacing.lg }]}>
           <VideoPlayer path={v.storage_path} />
           <Text style={s.meta}>
-            {[loc(v.program?.title, lang), minutesOf(v) ? `${minutesOf(v)} ${t("minutes")}` : null, v.level ? t(v.level) : null,
+            {[loc(v.program?.title, lang), v.coach?.display_name ? `${t("videoBy")} ${v.coach.display_name}` : null, minutesOf(v) ? `${minutesOf(v)} ${t("minutes")}` : null, v.level ? t(v.level) : null,
               v.goal ? t(`goal_${v.goal}` as TKey) : null].filter(Boolean).join(" · ")}
           </Text>
           {!!loc(v.description, lang) && <Text style={s.desc}>{loc(v.description, lang)}</Text>}

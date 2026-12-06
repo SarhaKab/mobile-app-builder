@@ -42,6 +42,12 @@
       "@react-native-vector-icons/ionicons",
       "expo-video",
       [
+        "expo-image-picker",
+        {
+          "photosPermission": "KFIT accède à vos vidéos uniquement lorsque vous choisissez d'en proposer une depuis votre espace coach."
+        }
+      ],
+      [
         "expo-location",
         {
           "locationWhenInUsePermission": "KFIT utilise votre position, uniquement à votre demande, pour trouver des coachs près de vous ou définir votre zone d'intervention."

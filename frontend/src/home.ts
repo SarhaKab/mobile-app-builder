@@ -20,6 +20,7 @@ export type Video = {
   id: string; program_id: string | null; position: number; title: L10n; description: L10n; duration_seconds: number | null;
   level: Level | null; goal: Goal | null; storage_path: string | null; is_premium: boolean; is_published: boolean;
   program?: { title: L10n; cover_path: string | null } | null;
+  coach?: { display_name: string } | null;   // vidéo proposée par un coach partenaire
 };
 export type LevelVariant = { sets?: number | null; reps?: string | null; rest_seconds?: number | null; note?: L10n };
 export type Exercise = {
@@ -125,7 +126,7 @@ export const getProgram = async (id: string) =>
 export const programVideos = async (programId: string) =>
   unwrap<Video[]>(await supabase.from("videos").select(VIDEO_COLS).eq("program_id", programId).eq("is_published", true).order("position"));
 export const getVideo = async (id: string) =>
-  unwrap<Video | null>(await supabase.from("videos").select(`${VIDEO_COLS},program:programs(title,cover_path)`).eq("id", id).maybeSingle() as any);
+  unwrap<Video | null>(await supabase.from("videos").select(`${VIDEO_COLS},program:programs(title,cover_path),coach:coach_profiles(display_name)`).eq("id", id).maybeSingle() as any);
 export const videoExercises = async (videoId: string) =>
   unwrap<VideoExercise[]>(await supabase.from("video_exercises")
     .select("position,sets,reps,exercise:exercises(id,name,level)").eq("video_id", videoId).order("position") as any);

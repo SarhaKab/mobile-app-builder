@@ -31,7 +31,8 @@ export default function Profile() {
     ...(user.role === "admin" ? [["settings-outline", t("adminContent"), "/admin"] as [IconName, string, string]] : []),
     // KFIT ON DEMAND : espace professionnel pour les coachs (ou pour le devenir), vérification des dossiers pour l'équipe.
     ...(user.role === "admin" || user.role === "support"
-      ? [["shield-checkmark-outline", t("adminCoaches"), "/admin/coaches"] as [IconName, string, string]]
+      ? [["shield-checkmark-outline", t("adminCoaches"), "/admin/coaches"] as [IconName, string, string],
+         ["film-outline", t("adminVideos"), "/admin/videos"] as [IconName, string, string]]
       : [["briefcase-outline", t(user.role === "coach" ? "proSpace" : "becomeCoach"), "/pro"] as [IconName, string, string]]),
   ];
 

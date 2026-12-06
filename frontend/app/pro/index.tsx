@@ -169,6 +169,7 @@ export default function ProSpace() {
 
         {coach.status === "approved" && (
           <>
+            <Button testID="pro-videos-link" icon="film-outline" title={t("myVideos")} onPress={() => router.push("/pro/videos" as any)} />
             {coach.is_paused && <Text style={s.meta} testID="pro-paused-note">{t("proPausedNote")}</Text>}
             <Button testID="pro-pause-button" variant="secondary" icon={coach.is_paused ? "play-outline" : "pause-outline"}
               title={t(coach.is_paused ? "proResume" : "proPause")} loading={busy}
