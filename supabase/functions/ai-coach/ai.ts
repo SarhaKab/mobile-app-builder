@@ -1,5 +1,6 @@
 // Outils communs aux fonctions IA de KFIT (copie identique dans ai-coach/ et ai-nutrition/).
-// La clé OpenAI vit uniquement dans les secrets Supabase (OPENAI_API_KEY) : jamais dans l'application.
+// Prestataire d'IA : Anthropic (Claude). La clé vit uniquement dans les secrets Supabase (ANTHROPIC_API_KEY),
+// jamais dans l'application. Modèle réglable avec le secret ANTHROPIC_MODEL.
 import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
 
 export const CORS = {
@@ -49,16 +50,23 @@ export async function consumeQuota(db: SupabaseClient, kind: "coach" | "nutritio
   return "ai_failed";
 }
 
-export const openAiKey = () => Deno.env.get("OPENAI_API_KEY") ?? "";
-export const openAiModel = () => Deno.env.get("OPENAI_MODEL") || "gpt-4o-mini";
+export const aiKey = () => Deno.env.get("ANTHROPIC_API_KEY") ?? "";
+export const aiModel = () => Deno.env.get("ANTHROPIC_MODEL") || "claude-haiku-5-5";
 
-export function openAiRequest(body: Record<string, unknown>) {
-  return fetch("https://api.openai.com/v1/chat/completions", {
+export type ChatMessage = { role: "user" | "assistant"; content: string };
+
+/** Appel à l'API Messages d'Anthropic. Pas de « temperature » : certains modèles récents la refusent. */
+export function aiRequest(body: { system: string; messages: ChatMessage[]; max_tokens: number; stream?: boolean }) {
+  return fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
-    headers: { Authorization: `Bearer ${openAiKey()}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ model: openAiModel(), ...body }),
+    headers: { "x-api-key": aiKey(), "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    body: JSON.stringify({ model: aiModel(), ...body }),
   });
 }
+
+/** Texte d'une réponse complète (blocs « text » uniquement). */
+export const responseText = (data: any): string =>
+  (data?.content ?? []).filter((b: any) => b?.type === "text").map((b: any) => b.text).join("");
 
 // Règles communes à toutes les réponses de l'IA (cahier des charges, section 3.C).
 export const SAFETY_RULES = [

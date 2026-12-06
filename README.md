@@ -37,5 +37,5 @@ Elles peuvent être remplacées par `EXPO_PUBLIC_SUPABASE_URL` et `EXPO_PUBLIC_S
 
 | Nom | Rôle |
 | --- | --- |
-| `OPENAI_API_KEY` | Active l'assistant IA et la nutrition. Sans elle, l'app affiche « assistant pas encore activé ». |
-| `OPENAI_MODEL` | Facultatif : modèle utilisé (par défaut `gpt-4o-mini`). |
+| `ANTHROPIC_API_KEY` | Clé Anthropic (Claude) : active l'assistant IA et la nutrition. Sans elle, l'app affiche « assistant pas encore activé ». |
+| `ANTHROPIC_MODEL` | Facultatif : modèle utilisé (par défaut `claude-haiku-5-5`, le plus rapide et le moins cher ; `claude-sonnet-5-5` pour des réponses plus poussées). |

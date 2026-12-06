@@ -2,7 +2,7 @@
 // Requiert : utilisateur connecté, consentement « ai_assistant », plafond d'utilisation non atteint.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import {
-  consumeQuota, CORS, fail, hasConsent, LANG_NAME, openAiKey, openAiRequest, SAFETY_RULES, serverClient, userContext,
+  aiKey, aiRequest, ChatMessage, consumeQuota, CORS, fail, hasConsent, LANG_NAME, SAFETY_RULES, serverClient, userContext,
 } from "./ai.ts";
 
 const HISTORY = 12;
@@ -20,7 +20,7 @@ Deno.serve(async (req) => {
   if (!message || message.length > 2000) return fail(400, "invalid_input");
 
   if (!(await hasConsent(db, userId, "ai_assistant"))) return fail(403, "consent_required");
-  if (!openAiKey()) return fail(503, "ai_not_configured");
+  if (!aiKey()) return fail(503, "ai_not_configured");
   const quota = await consumeQuota(db, "coach");
   if (quota) return fail(quota === "ai_failed" ? 500 : 429, quota);
 
@@ -50,16 +50,20 @@ Deno.serve(async (req) => {
     health ? `Allergies: ${(health.allergies ?? []).join(", ") || "none declared"}. Dietary preferences: ${(health.dietary_preferences ?? []).join(", ") || "none declared"}.` : "",
   ].filter(Boolean).join("\n");
 
-  const past = (history ?? []).reverse().map((m) => ({ role: m.role, content: m.content }));
+  // L'API exige une alternance utilisateur / assistant commençant par l'utilisateur : on fusionne les messages consécutifs.
+  const past: ChatMessage[] = [];
+  for (const m of (history ?? []).reverse()) {
+    const last = past[past.length - 1];
+    if (last && last.role === m.role) last.content += `\n\n${m.content}`;
+    else if (past.length || m.role === "user") past.push({ role: m.role, content: m.content });
+  }
+  if (past.length && past[past.length - 1].role === "user") past.pop(); // question restée sans réponse
   const server = serverClient();
   await server.from("ai_messages").insert({ user_id: userId, role: "user", content: message });
 
-  const upstream = await openAiRequest({
-    stream: true, temperature: 0.6, max_tokens: 700,
-    messages: [{ role: "system", content: system }, ...past, { role: "user", content: message }],
-  });
+  const upstream = await aiRequest({ stream: true, max_tokens: 2000, system, messages: [...past, { role: "user", content: message }] });
   if (!upstream.ok || !upstream.body) {
-    console.error("openai error", upstream.status, await upstream.text().catch(() => ""));
+    console.error("anthropic error", upstream.status, await upstream.text().catch(() => ""));
     return fail(502, "ai_failed");
   }
 
@@ -80,7 +84,10 @@ Deno.serve(async (req) => {
           for (const line of lines) {
             const data = line.replace(/^data: ?/, "").trim();
             if (!data || data === "[DONE]" || !line.startsWith("data:")) continue;
-            const delta = JSON.parse(data)?.choices?.[0]?.delta?.content;
+            const ev = JSON.parse(data);
+            if (ev?.type === "error") throw new Error(ev?.error?.message ?? "upstream error");
+            // Seul le texte est relayé (les éventuels blocs de réflexion du modèle sont ignorés).
+            const delta = ev?.type === "content_block_delta" && ev?.delta?.type === "text_delta" ? ev.delta.text : "";
             if (delta) { full += delta; send({ delta }); }
           }
         }

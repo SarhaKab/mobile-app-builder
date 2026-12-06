@@ -43,7 +43,7 @@ User choices: Programs + AI Nutrition + Progress + AI Coach + Tulum coaching boo
 
 ## Update 2026-12-06 — Emergent is no longer used
 - Owner decision: the project continues without Emergent. The Emergent-hosted FastAPI/MongoDB server (backend/) and Emergent tooling (.emergent, install guard, test reports) were removed.
-- AI coach and nutrition now run as Supabase Edge Functions (`ai-coach`, `ai-nutrition`, deployed) with OpenAI; key in Supabase secret OPENAI_API_KEY (owner sets it). Docs: docs/AI.md.
+- AI coach and nutrition now run as Supabase Edge Functions (`ai-coach`, `ai-nutrition`, deployed) with Anthropic Claude (owner's choice, Dec 2026); key in Supabase secret ANTHROPIC_API_KEY (owner sets it), model ANTHROPIC_MODEL (default claude-haiku-5-5). Docs: docs/AI.md.
 - Progress, goal, dashboard and "My sessions" read Supabase directly; explicit consents (ai_assistant, health_data) + Privacy screen.
 - App identifier changed to com.t7corp.kfit (before any store submission).
 - Testing without Emergent: Vercel web preview (frontend/vercel.json) and Expo EAS builds later. See README.md.

@@ -3,7 +3,7 @@
 // Ce n'est pas un avis médical ni diététique : l'application affiche l'avertissement correspondant.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import {
-  consumeQuota, CORS, fail, hasConsent, json, LANG_NAME, openAiKey, openAiModel, openAiRequest, SAFETY_RULES, serverClient, userContext,
+  aiKey, aiModel, aiRequest, consumeQuota, CORS, fail, hasConsent, json, LANG_NAME, responseText, SAFETY_RULES, serverClient, userContext,
 } from "./ai.ts";
 
 const DISCLAIMER_VERSION = "v1";
@@ -46,7 +46,7 @@ Deno.serve(async (req) => {
   const input = validate(await req.json().catch(() => null));
   if (!input) return fail(400, "invalid_input");
   if (!(await hasConsent(db, userId, "health_data"))) return fail(403, "consent_required");
-  if (!openAiKey()) return fail(503, "ai_not_configured");
+  if (!aiKey()) return fail(503, "ai_not_configured");
   const quota = await consumeQuota(db, "nutrition");
   if (quota) return fail(quota === "ai_failed" ? 500 : 429, quota);
 
@@ -63,31 +63,29 @@ Deno.serve(async (req) => {
     SAFETY_RULES,
     "Keep daily energy within safe, moderate ranges: never below 1500 kcal for men or 1200 kcal for women, and no more than a moderate deficit or surplus.",
     `All text values must be in ${LANG_NAME[lang] ?? "French"}.`,
-    "Reply ONLY with a JSON object.",
+    "Reply ONLY with one JSON object, without markdown fences or any text before or after it.",
   ].join(" ");
   const prompt = `Profile: ${JSON.stringify(input)}. Allergies (must be strictly excluded): ${allergies.join(", ") || "none declared"}. ` +
     `Dietary preferences: ${[input.diet, ...prefs].join(", ")}. JSON schema: {"calories":int,"protein":int,"carbs":int,"fats":int,` +
     `"summary":string,"meals":[{"name":string,"time":string,"calories":int,"items":[string]}],"tips":[string]} with 4 meals, ` +
     `3 tips (hydration included), macros in grams.`;
 
-  const res = await openAiRequest({
-    temperature: 0.5, max_tokens: 1200, response_format: { type: "json_object" },
-    messages: [{ role: "system", content: system }, { role: "user", content: prompt }],
-  });
+  const res = await aiRequest({ max_tokens: 4000, system, messages: [{ role: "user", content: prompt }] });
   if (!res.ok) {
-    console.error("openai error", res.status, await res.text().catch(() => ""));
+    console.error("anthropic error", res.status, await res.text().catch(() => ""));
     return fail(502, "ai_failed");
   }
   let plan;
   try {
-    plan = clean(JSON.parse((await res.json())?.choices?.[0]?.message?.content ?? "{}"));
+    const text = responseText(await res.json());
+    plan = clean(JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)));
   } catch {
     plan = null;
   }
   if (!plan) return fail(502, "ai_failed");
 
   const { error } = await serverClient().from("nutrition_plans").insert({
-    user_id: userId, input: { ...input, allergies }, plan, disclaimer_version: DISCLAIMER_VERSION, model: openAiModel(),
+    user_id: userId, input: { ...input, allergies }, plan, disclaimer_version: DISCLAIMER_VERSION, model: aiModel(),
   });
   if (error) console.error("save plan failed", error.message);
   return json(200, { plan, input });
