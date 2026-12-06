@@ -29,5 +29,5 @@ Une vidéo publiée apparaît dans KFIT HOME avec le nom du coach ; l'administra
 - Pas de compression ni de conversion côté serveur : la vidéo est diffusée telle qu'envoyée. Pour un rendu adapté au débit de chaque utilisateur, prévoir plus tard un service vidéo dédié (Mux, Cloudflare Stream).
 
 ## État
-- Migration 0008 : **pas encore appliquée** — Supabase a demandé une confirmation (remplacement de la règle de lecture des vidéos). À appliquer dès l'accord de la propriétaire.
+- Migration 0008 : appliquée le 06/12/2026 avec l'accord de la propriétaire. Scénarios testés sur Supabase : coach non validé refusé, dossier d'un autre coach refusé, certification obligatoire, le coach ne peut ni publier ni se valider, vidéo invisible des clients avant validation, refus sans note impossible, correction → retour en validation, visible après validation, notifications et journal d'audit.
 - Application : code vérifié syntaxiquement, pas encore exécuté sur un téléphone. Nouvelle dépendance : `expo-image-picker`.
