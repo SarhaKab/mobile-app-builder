@@ -1,5 +1,5 @@
 // KFIT AI — appels aux fonctions Supabase « ai-coach » et « ai-nutrition ».
-// Remplace l'ancien serveur hébergé par Emergent. La clé OpenAI reste côté serveur (secret Supabase).
+// Remplace l'ancien serveur hébergé par Emergent. La clé Anthropic (Claude) reste côté serveur (secret Supabase ANTHROPIC_API_KEY).
 import { fetch as expoFetch } from "expo/fetch";
 import { Platform } from "react-native";
 
