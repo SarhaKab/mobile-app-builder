@@ -1,4 +1,5 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useState } from "react";
+import { appEn, appEs, appFr } from "@/src/i18n-app";
 import { proEn, proEs, proFr } from "@/src/i18n-pro";
 
 import { storage } from "@/src/utils/storage";
@@ -8,6 +9,7 @@ export const LANGS: Lang[] = ["en", "es", "fr"];
 
 const en = {
   ...proEn,
+  ...appEn,
   tagline: "TRAIN SMARTER. LIVE STRONGER.",
   by: "BY T7 CORP",
   welcomeTitle: "Your tailor-made coaching in Tulum.",
@@ -84,6 +86,7 @@ type Dict = typeof en;
 
 const es: Dict = {
   ...proEs,
+  ...appEs,
   tagline: "ENTRENA MÁS INTELIGENTE. VIVE MÁS FUERTE.", by: "POR T7 CORP",
   welcomeTitle: "Tu coaching a medida en Tulum.",
   f1: "Programas personalizados", f2: "Nutrición inteligente (IA)", f3: "Sigue tu progreso", f4: "Coaching en línea y presencial",
@@ -158,6 +161,7 @@ const es: Dict = {
 
 const fr: Dict = {
   ...proFr,
+  ...appFr,
   tagline: "TRAIN SMARTER. LIVE STRONGER.", by: "BY T7 CORP",
   welcomeTitle: "Ton coaching sur-mesure à Tulum.",
   f1: "Programmes personnalisés", f2: "Nutrition intelligente (IA)", f3: "Suivi de tes progrès", f4: "Coaching en ligne et sur place",

@@ -40,3 +40,10 @@ User choices: Programs + AI Nutrition + Progress + AI Coach + Tulum coaching boo
 - Frontend (NOT yet run on a device): src/coach.ts, src/i18n-pro.ts, app/pro/{index,profile,availability,area,documents}.tsx, app/admin/{coaches,coach}.tsx, profile tab links. New deps: expo-document-picker, expo-location (run yarn install). Docs: docs/ON_DEMAND.md.
 - To test: client → Profile → "Devenir coach KFIT" → 4 steps → submit; admin → Profile → "Vérification des coachs" → open file → approve each required document → approve coach. Also: submit blocked while incomplete, rate above 20 USD refused, pause/resume, appeal after rejection.
 - Next: coach search within market radius + public coach sheet, then session request / mission offers / booking.
+
+## Update 2026-12-06 — Emergent is no longer used
+- Owner decision: the project continues without Emergent. The Emergent-hosted FastAPI/MongoDB server (backend/) and Emergent tooling (.emergent, install guard, test reports) were removed.
+- AI coach and nutrition now run as Supabase Edge Functions (`ai-coach`, `ai-nutrition`, deployed) with OpenAI; key in Supabase secret OPENAI_API_KEY (owner sets it). Docs: docs/AI.md.
+- Progress, goal, dashboard and "My sessions" read Supabase directly; explicit consents (ai_assistant, health_data) + Privacy screen.
+- App identifier changed to com.t7corp.kfit (before any store submission).
+- Testing without Emergent: Vercel web preview (frontend/vercel.json) and Expo EAS builds later. See README.md.

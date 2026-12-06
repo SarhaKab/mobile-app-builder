@@ -1,21 +1,28 @@
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { useEffect, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { api } from "@/src/api";
+import { useAuth } from "@/src/auth";
+import { addProgress, deleteProgress, listProgress, ProgressEntry } from "@/src/client-data";
+import { ConsentCard, useConsent } from "@/src/components/consent";
 import { Button, ErrorText, Field, SectionTitle, StackHeader } from "@/src/components/ui";
 import { useI18n } from "@/src/i18n";
 import { makeStyles, radius, spacing, useTheme } from "@/src/theme";
 
-type Entry = { id: string; date: string; weight: number; body_fat?: number; note?: string };
+type Entry = { id: string; date: string; weight: number; body_fat: number | null; note: string | null };
+const toEntry = (e: ProgressEntry): Entry => ({ id: e.id, date: e.measured_at, weight: Number(e.weight_kg), body_fat: e.body_fat_pct, note: e.note });
+
+// Suivi du poids : données de santé, enregistrées dans Supabase après accord explicite (lisibles par l'utilisateur seul).
 
 export default function Progress() {
   const s = useStyles();
   const { colors } = useTheme();
   const { t } = useI18n();
   const insets = useSafeAreaInsets();
+  const { user } = useAuth();
+  const { granted, grant } = useConsent("health_data");
   const [entries, setEntries] = useState<Entry[]>([]);
   const [weight, setWeight] = useState("");
   const [fat, setFat] = useState("");
@@ -23,18 +30,22 @@ export default function Progress() {
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
-  useEffect(() => { api<Entry[]>("/progress").then(setEntries).catch(() => {}); }, []);
+  useEffect(() => {
+    if (user && granted) listProgress(user.user_id).then((r) => setEntries(r.filter((e) => e.weight_kg != null).map(toEntry))).catch(() => setErr(t("error")));
+  }, [user, granted, t]);
 
   const save = async () => {
     const w = parseFloat(weight.replace(",", ".")), bf = fat ? parseFloat(fat.replace(",", ".")) : undefined;
     if (!(w > 20 && w < 400) || (bf !== undefined && !(bf >= 2 && bf <= 70))) return setErr(t("required"));
     setErr(null); setLoading(true);
     try {
-      const e = await api<Entry>("/progress", { method: "POST", body: { weight: w, body_fat: bf, note: note.trim() || undefined } });
-      setEntries((x) => [e, ...x]); setWeight(""); setFat(""); setNote("");
-    } catch (e: any) { setErr(e.message); } finally { setLoading(false); }
+      const e = await addProgress(user!.user_id, w, bf ?? null, note.trim() || null);
+      setEntries((x) => [toEntry(e), ...x]); setWeight(""); setFat(""); setNote("");
+    } catch { setErr(t("error")); } finally { setLoading(false); }
   };
-  const del = async (id: string) => { await api(`/progress/${id}`, { method: "DELETE" }).catch(() => {}); setEntries((x) => x.filter((e) => e.id !== id)); };
+  const del = async (id: string) => {
+    try { await deleteProgress(id); setEntries((x) => x.filter((e) => e.id !== id)); } catch { setErr(t("error")); }
+  };
 
   const chart = [...entries].slice(0, 10).reverse();
   const min = Math.min(...chart.map((e) => e.weight)), max = Math.max(...chart.map((e) => e.weight));
@@ -43,6 +54,9 @@ export default function Progress() {
   return (
     <View style={s.root} testID="progress-screen">
       <StackHeader title={t("progressTitle")} />
+      {granted === undefined ? <ActivityIndicator color={colors.brandPrimary} style={{ marginTop: 40 }} /> : !granted ? (
+        <View style={s.content}><ConsentCard purpose="health_data" onGrant={grant} /></View>
+      ) : (
       <KeyboardAwareScrollView bottomOffset={24} keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, { paddingBottom: insets.bottom + spacing.lg }]}>
         {chart.length > 0 && (
           <View style={s.card} testID="progress-chart">
@@ -79,6 +93,7 @@ export default function Progress() {
           </View>
         ))}
       </KeyboardAwareScrollView>
+      )}
     </View>
   );
 }

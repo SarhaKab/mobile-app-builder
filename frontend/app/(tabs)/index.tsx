@@ -7,7 +7,7 @@ import { Pressable, RefreshControl, ScrollView, Text, View } from "react-native"
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { api } from "@/src/api";
+import { dashboardStats, formatDateTime } from "@/src/client-data";
 import { useAuth } from "@/src/auth";
 import { Emblem, IconName, SectionTitle, Wordmark } from "@/src/components/ui";
 import { coverUrl, homeSummary, loc, minutesOf } from "@/src/home";
@@ -24,16 +24,16 @@ export default function Home() {
   const { user } = useAuth();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const [data, setData] = useState<any>(null);
+  const [data, setData] = useState<Awaited<ReturnType<typeof dashboardStats>> | null>(null);
   const [home, setHome] = useState<Awaited<ReturnType<typeof homeSummary>> | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const bottomChrome = usesNativeTabs ? insets.bottom : 0;
 
-  // Programme suivi et séances : Supabase (KFIT HOME). Poids, calories, réservation : ancien serveur.
+  // Tout vient de Supabase : programme et séances (KFIT HOME), poids, dernier plan nutrition, prochaine séance réservée.
   const load = useCallback(async () => {
     if (!user) return;
     await Promise.all([
-      api("/dashboard").then(setData).catch(() => {}),
+      dashboardStats(user.user_id).then(setData).catch(() => {}),
       homeSummary(user.user_id).then(setHome).catch(() => {}),
     ]);
   }, [user]);
@@ -113,7 +113,9 @@ export default function Home() {
           <View style={{ flex: 1 }}>
             <Text style={s.small}>{t("nextSession")}</Text>
             <Text style={s.bookText}>
-              {data?.next_booking ? `${data.next_booking.date} · ${data.next_booking.time} · ${t(data.next_booking.type)}` : t("none")}
+              {data?.nextBooking
+                ? `${formatDateTime(data.nextBooking.starts_at, lang)}${data.nextBooking.coach?.display_name ? ` · ${data.nextBooking.coach.display_name}` : ""}`
+                : t("none")}
             </Text>
           </View>
           <Ionicons name="chevron-forward" size={18} color={colors.muted} />

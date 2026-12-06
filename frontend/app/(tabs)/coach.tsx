@@ -4,19 +4,26 @@ import { ActivityIndicator, FlatList, Pressable, ScrollView, Text, TextInput, Vi
 import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { api, streamChat } from "@/src/api";
+import { aiChat, aiErrorKey, clearCoachMessages, CoachMessage, loadCoachMessages } from "@/src/ai";
+import { useAuth } from "@/src/auth";
+import { ConsentCard, useConsent } from "@/src/components/consent";
 import { Emblem, ErrorText } from "@/src/components/ui";
 import { TKey, useI18n } from "@/src/i18n";
 import { usesNativeTabs } from "@/src/navigation";
 import { makeStyles, radius, spacing, useTheme } from "@/src/theme";
 
-type Msg = { id: string; role: "user" | "assistant"; content: string };
+type Msg = CoachMessage;
+
+// KFIT AI — assistant de coaching. Conseils généraux uniquement (pas d'avis médical) ;
+// accord explicite demandé avant le premier message, car les échanges sont traités par un prestataire d'IA.
 
 export default function Coach() {
   const s = useStyles();
   const { colors } = useTheme();
   const { t } = useI18n();
   const insets = useSafeAreaInsets();
+  const { user } = useAuth();
+  const { granted, grant } = useConsent("ai_assistant");
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -24,7 +31,7 @@ export default function Coach() {
   const listRef = useRef<FlatList<Msg>>(null);
   const bottomChrome = usesNativeTabs ? insets.bottom : 0;
 
-  useEffect(() => { api<Msg[]>("/coach/messages").then(setMsgs).catch(() => {}); }, []);
+  useEffect(() => { if (user && granted) loadCoachMessages(user.user_id).then(setMsgs).catch(() => {}); }, [user, granted]);
 
   const send = async (raw?: string) => {
     const m = (raw ?? text).trim();
@@ -33,16 +40,16 @@ export default function Coach() {
     const aid = `a${Date.now()}`;
     setMsgs((x) => [...x, { id: `u${Date.now()}`, role: "user", content: m }, { id: aid, role: "assistant", content: "" }]);
     try {
-      await streamChat(m, (d) => setMsgs((x) => x.map((y) => (y.id === aid ? { ...y, content: y.content + d } : y))));
+      await aiChat(m, (d) => setMsgs((x) => x.map((y) => (y.id === aid ? { ...y, content: y.content + d } : y))));
     } catch (e: any) {
-      setErr(e?.limited ? e.message : t("error"));
+      setErr(t(aiErrorKey(e) as TKey));
       setMsgs((x) => x.filter((y) => y.id !== aid || y.content));
     } finally {
       setBusy(false);
     }
   };
 
-  const clear = async () => { await api("/coach/messages", { method: "DELETE" }).catch(() => {}); setMsgs([]); };
+  const clear = async () => { if (user) await clearCoachMessages(user.user_id).catch(() => {}); setMsgs([]); };
   const suggestions: TKey[] = ["s1", "s2", "s3", "s4"];
 
   return (
@@ -50,10 +57,15 @@ export default function Coach() {
       <View style={[s.header, { paddingTop: insets.top + spacing.sm }]}>
         <Emblem size={28} />
         <Text style={s.title}>{t("coachTitle")}</Text>
-        <Pressable testID="coach-clear-button" onPress={clear} style={s.clearBtn} hitSlop={6}>
-          <Ionicons name="trash-outline" size={20} color={colors.muted} />
-        </Pressable>
+        {granted ? (
+          <Pressable testID="coach-clear-button" onPress={clear} style={s.clearBtn} hitSlop={6}>
+            <Ionicons name="trash-outline" size={20} color={colors.muted} />
+          </Pressable>
+        ) : <View style={s.clearBtn} />}
       </View>
+      {granted === undefined ? <ActivityIndicator color={colors.brandPrimary} style={{ marginTop: 40 }} /> : !granted ? (
+        <ScrollView contentContainerStyle={{ padding: spacing.md }}><ConsentCard purpose="ai_assistant" onGrant={grant} /></ScrollView>
+      ) : (
       <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }} keyboardVerticalOffset={0}>
         <FlatList
           ref={listRef}
@@ -95,6 +107,7 @@ export default function Coach() {
           </Pressable>
         </View>
       </KeyboardAvoidingView>
+      )}
     </View>
   );
 }

@@ -6,6 +6,7 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAuth } from "@/src/auth";
+import { GOALS } from "@/src/home";
 import { Button, Chips, IconName, SectionTitle } from "@/src/components/ui";
 import { Lang, TKey, useI18n } from "@/src/i18n";
 import { usesNativeTabs } from "@/src/navigation";
@@ -24,7 +25,8 @@ export default function Profile() {
 
   const links: [IconName, string, string][] = [
     ["person-outline", t("contactTitle"), "/contact"], ["time-outline", t("workoutHistory"), "/history"],
-    ["calendar-outline", t("myBookings"), "/booking"], ["nutrition-outline", t("nutritionTitle"), "/nutrition"], ["stats-chart-outline", t("progressTitle"), "/progress"],
+    ["calendar-outline", t("bookingsTitle"), "/booking"], ["nutrition-outline", t("nutritionTitle"), "/nutrition"], ["stats-chart-outline", t("progressTitle"), "/progress"],
+    ["lock-closed-outline", t("privacyTitle"), "/privacy"],
     // L'espace d'administration n'est proposé qu'au rôle « admin » (la base applique la même règle).
     ...(user.role === "admin" ? [["settings-outline", t("adminContent"), "/admin"] as [IconName, string, string]] : []),
     // KFIT ON DEMAND : espace professionnel pour les coachs (ou pour le devenir), vérification des dossiers pour l'équipe.
@@ -48,7 +50,7 @@ export default function Profile() {
         </View>
 
         <Chips testID="profile-goal" label={t("goal")} value={user.goal as any} onChange={(g) => updateProfile({ goal: g })}
-          options={(["muscle", "fat_loss", "balance", "endurance"] as const).map((v) => ({ value: v, label: t(v) }))} />
+          options={GOALS.map((v) => ({ value: v, label: t(`goal_${v}` as TKey) }))} />
         <Chips testID="profile-lang" label={t("language")} value={user.lang} onChange={(l: Lang) => updateProfile({ lang: l })}
           options={[{ value: "en", label: "English" }, { value: "es", label: "Español" }, { value: "fr", label: "Français" }]} />
 

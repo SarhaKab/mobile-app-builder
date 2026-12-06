@@ -9,14 +9,14 @@
     "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.emergent.mobileappbuilder.k14l8o"
+      "bundleIdentifier": "com.t7corp.kfit"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#0B0B0B"
       },
-      "package": "com.emergent.mobileappbuilder.k14l8o"
+      "package": "com.t7corp.kfit"
     },
     "web": {
       "bundler": "metro",

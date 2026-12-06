@@ -5,13 +5,12 @@
 // Non intégré (rien n'est simulé) : connexion Google/Apple, réinitialisation du
 // mot de passe. Voir docs/AUTH.md.
 //
-// Transition : les écrans existants (programmes, coach IA, nutrition, réservations)
-// parlent encore à l'ancien serveur FastAPI. Celui-ci accepte désormais le jeton
-// Supabase ; on y lit les champs historiques (objectif, programme en cours).
+// L'objectif sportif est lu dans client_profiles. Plus aucun appel à l'ancien serveur (Emergent).
 import type { Session } from "@supabase/supabase-js";
 import { createContext, ReactNode, useCallback, useContext, useEffect, useRef, useState } from "react";
 
-import { api, setTokenProvider } from "@/src/api";
+import { getGoal, setGoal } from "@/src/client-data";
+import { Goal } from "@/src/home";
 import { Lang, LANGS, useI18n } from "@/src/i18n";
 import { supabase } from "@/src/supabase";
 
@@ -19,7 +18,7 @@ export type Role = "client" | "coach" | "support" | "admin";
 
 export type User = {
   user_id: string; email: string; name: string; picture?: string; lang: Lang; role: Role;
-  goal?: string; program_id?: string; auth_provider: string;
+  goal?: Goal; auth_provider: string;
 };
 
 // "signed_in" : session ouverte. "confirm_email" : compte créé, e-mail à confirmer.
@@ -61,9 +60,6 @@ type Ctx = {
 };
 const AuthContext = createContext<Ctx>(null as any);
 
-const withTimeout = <T,>(p: Promise<T>, ms: number): Promise<T> =>
-  Promise.race([p, new Promise<T>((_, reject) => setTimeout(() => reject(new Error("timeout")), ms))]);
-
 async function loadUser(session: Session): Promise<User> {
   const su = session.user;
   const meta = (su.user_metadata ?? {}) as Record<string, any>;
@@ -86,11 +82,9 @@ async function loadUser(session: Session): Promise<User> {
     // profil indisponible : on garde les informations de la session
   }
   try {
-    const legacy = await withTimeout(api<Partial<User>>("/auth/me"), 6000);
-    base.goal = legacy.goal;
-    base.program_id = legacy.program_id;
+    base.goal = await getGoal(su.id);
   } catch {
-    // ancien serveur indisponible : l'utilisateur reste connecté
+    // objectif indisponible : sans conséquence
   }
   return base;
 }
@@ -114,7 +108,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [setLang]);
 
   useEffect(() => {
-    setTokenProvider(async () => (await supabase.auth.getSession()).data.session?.access_token ?? null);
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       // Un simple renouvellement de jeton ne change pas l'utilisateur.
       if (event === "TOKEN_REFRESHED" && session && currentId.current === session.user.id) return;
@@ -154,8 +147,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const { error } = await supabase.from("users").update(row).eq("id", user.user_id);
       if (error) throw new Error(error.message);
     }
-    // Champs encore gérés par l'ancien serveur (objectif) — au mieux.
-    await api("/profile", { method: "PATCH", body: p }).catch(() => {});
+    if (p.goal !== undefined) await setGoal(user.user_id, p.goal);
     if (p.lang) setLang(p.lang);
     setUser({ ...user, ...p });
   };
