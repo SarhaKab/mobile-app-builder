@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KFIT : ton coaching sportif sur-mesure, chez toi ou en ligne</title>
+  <link rel="icon" type="image/svg+xml" href="/icone-kfit.svg">
 <meta name="description" content="KFIT réunit des coachs sportifs vérifiés qui viennent chez toi, des séances vidéo à la demande et un assistant IA pour t'entraîner et mieux manger. Une application FlexBridge.">
 <link rel="canonical" href="https://kfit.fr/">
 <meta property="og:title" content="KFIT : train smarter, live stronger">
@@ -102,12 +103,13 @@
     .split { grid-template-columns: 1fr; }
     section.block { padding: 72px 0; }
   }
+  @media (max-width: 480px) { .brand small { display: none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="/" aria-label="KFIT, accueil">KFIT<small>par FlexBridge</small></a>
+    <a class="brand" href="/" aria-label="KFIT, accueil" style="display:flex;align-items:center;gap:12px"><img src="/logo-kfit.svg" alt="" width="120" height="40" style="display:block;height:40px;width:auto"><small>par FlexBridge</small></a>
     <nav class="top-links" aria-label="Navigation principale">
       <a href="#univers">L'app</a>
       <a href="#confiance">Nos coachs</a>
