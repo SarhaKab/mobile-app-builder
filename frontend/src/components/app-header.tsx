@@ -42,6 +42,7 @@ export function useMenuSections(): Section[] {
         { icon: "flash-outline" as IconName, label: "missionsTitle" as TKey, href: "/pro/missions" },
         { icon: "alarm-outline" as IconName, label: "proStepAvailability" as TKey, href: "/pro/availability" },
         { icon: "film-outline" as IconName, label: "myVideos" as TKey, href: "/pro/videos" },
+        { icon: "wallet-outline" as IconName, label: "payTitle" as TKey, href: "/pro/payments" },
       ] : []),
     ] });
   } else {

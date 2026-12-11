@@ -144,6 +144,7 @@ export default function ProSpace() {
           <>
             <Button testID="pro-missions-link" icon="flash-outline" title={t("missionsTitle")} onPress={() => router.push("/pro/missions" as any)} />
             <Button testID="pro-sessions-link" variant="secondary" icon="calendar-outline" title={t("bookingsTitle")} onPress={() => router.push("/booking" as any)} />
+            <Button testID="pro-payments-link" variant="secondary" icon="wallet-outline" title={t("payTitle")} onPress={() => router.push("/pro/payments" as any)} />
           </>
         )}
 

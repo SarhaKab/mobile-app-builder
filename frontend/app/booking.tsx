@@ -1,5 +1,5 @@
 import Ionicons from "@react-native-vector-icons/ionicons";
-import { useFocusEffect, useRouter } from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -10,6 +10,7 @@ import { Booking, cancelBooking, formatDateTime, listMyBookings } from "@/src/cl
 import { formatMoney } from "@/src/coach";
 import { Button, ErrorText, SectionTitle, StackHeader } from "@/src/components/ui";
 import { TKey, useI18n } from "@/src/i18n";
+import { checkoutUrl, onlinePaymentsEnabled, openStripePage, payErrorKey, PaymentState, paymentStates } from "@/src/payments";
 import { makeStyles, radius, spacing, useTheme } from "@/src/theme";
 
 // Mes séances — réservations KFIT ON DEMAND (table bookings).
@@ -28,6 +29,9 @@ export default function MySessions() {
   const [coachList, setCoachList] = useState<CoachBooking[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [pay, setPay] = useState<Record<string, PaymentState>>({});
+  const [payOpen, setPayOpen] = useState(false);
+  const { paid } = useLocalSearchParams<{ paid?: string }>();
 
   const load = useCallback(async () => {
     if (!user) return;
@@ -38,10 +42,30 @@ export default function MySessions() {
         isCoach ? listCoachBookings(user.user_id) : Promise.resolve([] as CoachBooking[]),
       ]);
       setList(mine); setPending(open); setCoachList(asCoach);
+      // État de paiement : seule la confirmation signée de Stripe (webhook) passe une séance à « payée ».
+      const [states, enabled] = await Promise.all([
+        paymentStates([...mine, ...asCoach].map((b) => b.id)),
+        onlinePaymentsEnabled(user.market ?? "fr"),
+      ]);
+      setPay(states); setPayOpen(enabled);
+      if (paid === "1") setMsg({ ok: true, text: t("payReturned") });
     } catch {
       setList((l) => l ?? []); setMsg({ ok: false, text: t("error") });
     }
-  }, [user, isCoach, t]);
+  }, [user, isCoach, t, paid]);
+
+  const payNow = async (id: string) => {
+    setBusy(`pay-${id}`); setMsg(null);
+    try { await openStripePage(await checkoutUrl(id)); await load(); }
+    catch (e) { setMsg({ ok: false, text: t(payErrorKey(e) as TKey) }); }
+    finally { setBusy(null); }
+  };
+  const payBadge = (id: string, status: string) => {
+    const st = pay[id];
+    if (!st || (st === "unpaid" && status !== "confirmed")) return null;
+    const tone = st === "paid" ? colors.success : st === "unpaid" ? colors.warning : colors.muted;
+    return <Text style={[s.payBadge, { color: tone }]} testID={`pay-state-${id}`}>{t(`payBk_${st}` as TKey)}</Text>;
+  };
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
   const act = async (id: string, fn: () => Promise<unknown>, okKey: TKey) => {
@@ -66,7 +90,13 @@ export default function MySessions() {
       <Text style={s.meta}>
         {b.duration_minutes} {t("minutes")}{b.coach?.display_name ? ` · ${t("withCoach")} ${b.coach.display_name}` : ""} · {formatMoney(b.session_price_cents, b.currency)}
       </Text>
-      {b.status === "confirmed" && new Date(b.starts_at).getTime() > now && (
+      {payBadge(b.id, b.status)}
+      {payOpen && b.status === "confirmed" && new Date(b.starts_at).getTime() > now && pay[b.id] !== "paid" && pay[b.id] !== "refunded" && (
+        <Button testID={`booking-pay-${b.id}`} icon="card-outline" title={t("payNow")} loading={busy === `pay-${b.id}`}
+          disabled={busy !== null} onPress={() => payNow(b.id)} />
+      )}
+      {pay[b.id] === "paid" && b.status === "confirmed" && <Text style={s.meta}>{t("payCancelSupport")}</Text>}
+      {b.status === "confirmed" && new Date(b.starts_at).getTime() > now && pay[b.id] !== "paid" && (
         <Pressable testID={`booking-cancel-${b.id}`} onPress={() => act(b.id, () => cancelBooking(b.id), "sessionCancelled")} disabled={busy !== null} style={s.action}>
           {busy === b.id ? <ActivityIndicator color={colors.error} /> : <Text style={s.cancel}>{t("cancelSession")}</Text>}
         </Pressable>
@@ -84,7 +114,9 @@ export default function MySessions() {
       <Text style={s.meta}>
         {t("clientLabel")} : {b.client?.full_name || "—"} · {b.duration_minutes} {t("minutes")} · {formatMoney(b.session_price_cents, b.currency)}
       </Text>
-      {b.status === "confirmed" && new Date(b.starts_at).getTime() > now && (
+      {payBadge(b.id, b.status)}
+      {pay[b.id] === "paid" && b.status === "confirmed" && <Text style={s.meta}>{t("payCancelSupport")}</Text>}
+      {b.status === "confirmed" && new Date(b.starts_at).getTime() > now && pay[b.id] !== "paid" && (
         <Pressable testID={`coach-booking-cancel-${b.id}`} onPress={() => act(b.id, () => cancelBooking(b.id), "sessionCancelled")} disabled={busy !== null} style={s.action}>
           {busy === b.id ? <ActivityIndicator color={colors.error} /> : <Text style={s.cancel}>{t("cancelSession")}</Text>}
         </Pressable>
@@ -156,6 +188,7 @@ const useStyles = makeStyles((c) => ({
   action: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start" },
   cancel: { color: c.error, fontSize: 14, fontWeight: "600" },
   ok: { color: c.success, fontSize: 14, fontWeight: "600" },
+  payBadge: { fontSize: 13, fontWeight: "600" },
   empty: { alignItems: "center", gap: spacing.sm, marginTop: spacing.xl, paddingHorizontal: spacing.lg },
   emptyText: { color: c.onSurface, fontSize: 16, fontWeight: "600", textAlign: "center" },
 }));

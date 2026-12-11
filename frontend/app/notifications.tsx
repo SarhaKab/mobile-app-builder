@@ -14,6 +14,7 @@ import { makeStyles, radius, spacing, useTheme } from "@/src/theme";
 const ICONS: Record<string, IconName> = {
   coach_status: "shield-checkmark-outline", video_review: "film-outline", booking_confirmed: "calendar-outline",
   booking_cancelled: "close-circle-outline", mission_offer: "flash-outline",
+  payment_confirmed: "card-outline", payment_received: "wallet-outline",
 };
 
 export default function Notifications() {
@@ -46,6 +47,8 @@ export default function Notifications() {
       case "booking_confirmed": return t("notif_booking_confirmed");
       case "booking_cancelled": return t("notif_booking_cancelled");
       case "mission_offer": return t("notif_mission_offer");
+      case "payment_confirmed": return t("notif_payment_confirmed");
+      case "payment_received": return t("notif_payment_received");
       default: return t("notif_generic");
     }
   };
