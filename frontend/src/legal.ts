@@ -70,8 +70,8 @@ const FR: Record<LegalDoc, Section[]> = {
       "Aucune donnée n'est vendue ni utilisée à des fins publicitaires. Aucun suivi publicitaire n'est installé.",
     ] },
     { title: "Destinataires et hébergement", paragraphs: [
-      "Le coach ou le client d'une séance (uniquement ce qui est nécessaire à la séance), l'équipe KFIT, et nos prestataires : Supabase (base de données et fichiers, serveurs aux États-Unis), Vercel (site web), Stripe (paiements), Anthropic (assistant IA, États-Unis), Expo (application mobile).",
-      "Les transferts hors de l'Union européenne sont encadrés par les clauses contractuelles types de la Commission européenne.",
+      "Le coach ou le client d'une séance (uniquement ce qui est nécessaire à la séance), l'équipe KFIT, et nos prestataires : Supabase (base de données et fichiers, serveurs à Paris, Union européenne), Vercel (site web), Stripe (paiements), Anthropic (assistant IA, États-Unis), Expo (application mobile).",
+      "Vos données sont hébergées dans l'Union européenne. Les seuls transferts hors de l'Union (assistant IA, site web) sont encadrés par les clauses contractuelles types de la Commission européenne.",
     ] },
     { title: "Durée de conservation", paragraphs: [
       "Pendant la durée du compte. À la suppression du compte, les données personnelles sont effacées ; les séances et paiements sont conservés sans lien avec votre identité pour les obligations comptables (10 ans). Les justificatifs d'un coach refusé sont supprimés sur demande.",
@@ -84,7 +84,7 @@ const FR: Record<LegalDoc, Section[]> = {
   notice: [
     { title: "Éditeur", paragraphs: [`KFIT est éditée par ${EDITOR}.`, `Contact : ${SUPPORT_EMAIL}.`] },
     { title: "Hébergement", paragraphs: [
-      "Données et fichiers : Supabase Inc. (États-Unis). Site web : Vercel Inc. (États-Unis). Paiements : Stripe Payments Europe Ltd (Irlande).",
+      "Données et fichiers : Supabase Inc., serveurs à Paris (Union européenne). Site web : Vercel Inc. (États-Unis). Paiements : Stripe Payments Europe Ltd (Irlande).",
     ] },
   ],
 };
@@ -139,8 +139,8 @@ const EN: Record<LegalDoc, Section[]> = {
       "No data is sold or used for advertising. No advertising tracking is installed.",
     ] },
     { title: "Recipients and hosting", paragraphs: [
-      "The coach or client of a session (only what the session requires), the KFIT team, and our providers: Supabase (database and files, servers in the United States), Vercel (website), Stripe (payments), Anthropic (AI assistant, United States), Expo (mobile app).",
-      "Transfers outside the European Union are covered by the European Commission's standard contractual clauses.",
+      "The coach or client of a session (only what the session requires), the KFIT team, and our providers: Supabase (database and files, servers in Paris, European Union), Vercel (website), Stripe (payments), Anthropic (AI assistant, United States), Expo (mobile app).",
+      "Your data is hosted in the European Union. The only transfers outside the Union (AI assistant, website) are covered by the European Commission's standard contractual clauses.",
     ] },
     { title: "Retention", paragraphs: ["For the life of the account. When the account is deleted, personal data is erased; sessions and payments are kept without any link to your identity for accounting obligations (10 years). Documents of a rejected coach are deleted on request."] },
     { title: "Your rights", paragraphs: [`You can access, correct or delete your data (including by deleting your account from your profile), withdraw a consent, object to processing or request portability by writing to ${SUPPORT_EMAIL}. You can also contact the CNIL (cnil.fr).`] },
@@ -148,7 +148,7 @@ const EN: Record<LegalDoc, Section[]> = {
   ],
   notice: [
     { title: "Publisher", paragraphs: [`KFIT is published by ${EDITOR}.`, `Contact: ${SUPPORT_EMAIL}.`] },
-    { title: "Hosting", paragraphs: ["Data and files: Supabase Inc. (United States). Website: Vercel Inc. (United States). Payments: Stripe Payments Europe Ltd (Ireland)."] },
+    { title: "Hosting", paragraphs: ["Data and files: Supabase Inc., servers in Paris (European Union). Website: Vercel Inc. (United States). Payments: Stripe Payments Europe Ltd (Ireland)."] },
   ],
 };
 
@@ -202,8 +202,8 @@ const ES: Record<LegalDoc, Section[]> = {
       "Ningún dato se vende ni se usa con fines publicitarios. No se instala ningún seguimiento publicitario.",
     ] },
     { title: "Destinatarios y alojamiento", paragraphs: [
-      "El coach o el cliente de una sesión (solo lo necesario para la sesión), el equipo KFIT y nuestros proveedores: Supabase (base de datos y archivos, servidores en Estados Unidos), Vercel (sitio web), Stripe (pagos), Anthropic (asistente IA, Estados Unidos), Expo (aplicación móvil).",
-      "Las transferencias fuera de la Unión Europea se rigen por las cláusulas contractuales tipo de la Comisión Europea.",
+      "El coach o el cliente de una sesión (solo lo necesario para la sesión), el equipo KFIT y nuestros proveedores: Supabase (base de datos y archivos, servidores en París, Unión Europea), Vercel (sitio web), Stripe (pagos), Anthropic (asistente IA, Estados Unidos), Expo (aplicación móvil).",
+      "Tus datos se alojan en la Unión Europea. Las únicas transferencias fuera de la Unión (asistente IA, sitio web) se rigen por las cláusulas contractuales tipo de la Comisión Europea.",
     ] },
     { title: "Conservación", paragraphs: ["Mientras dure la cuenta. Al eliminarla, los datos personales se borran; las sesiones y los pagos se conservan sin vínculo con tu identidad por obligaciones contables (10 años). Los documentos de un coach rechazado se eliminan a petición."] },
     { title: "Tus derechos", paragraphs: [`Puedes acceder a tus datos, rectificarlos, eliminarlos (también eliminando tu cuenta desde tu perfil), retirar un consentimiento, oponerte a un tratamiento o solicitar la portabilidad escribiendo a ${SUPPORT_EMAIL}. También puedes acudir a la CNIL (cnil.fr).`] },
@@ -211,7 +211,7 @@ const ES: Record<LegalDoc, Section[]> = {
   ],
   notice: [
     { title: "Editor", paragraphs: [`KFIT es editada por ${EDITOR}.`, `Contacto: ${SUPPORT_EMAIL}.`] },
-    { title: "Alojamiento", paragraphs: ["Datos y archivos: Supabase Inc. (Estados Unidos). Sitio web: Vercel Inc. (Estados Unidos). Pagos: Stripe Payments Europe Ltd (Irlanda)."] },
+    { title: "Alojamiento", paragraphs: ["Datos y archivos: Supabase Inc., servidores en París (Unión Europea). Sitio web: Vercel Inc. (Estados Unidos). Pagos: Stripe Payments Europe Ltd (Irlanda)."] },
   ],
 };
 

@@ -8,9 +8,9 @@ import * as SecureStore from "expo-secure-store";
 import { AppState, Platform } from "react-native";
 
 export const SUPABASE_URL =
-  process.env.EXPO_PUBLIC_SUPABASE_URL ?? "https://soaivvemysgzmjntmkta.supabase.co";
+  process.env.EXPO_PUBLIC_SUPABASE_URL ?? "https://kdzwlzdnxngnnracwphz.supabase.co";
 export const SUPABASE_PUBLISHABLE_KEY =
-  process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "sb_publishable_MgI2Me489KLXdfeANIVnkQ_GKMdHeRy";
+  process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "sb_publishable_DtoehLwY1u1QZrOSyrP8sg_zdiD8aGC";
 
 // Sur téléphone, la session est rangée dans le trousseau sécurisé (Keychain / Keystore).
 // SecureStore limite chaque valeur à ~2 Ko alors qu'une session en fait davantage :

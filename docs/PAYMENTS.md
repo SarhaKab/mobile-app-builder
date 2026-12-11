@@ -20,7 +20,7 @@ Les fonctions refusent toute clé réelle (`sk_live_` / `rk_live_`) tant que le 
 2. Développeurs → Clés API → copier la **clé secrète de test** (`sk_test_…`).
 3. Supabase → Edge Functions → Secrets → ajouter `STRIPE_SECRET_KEY` = la clé de test.
 4. Stripe → Développeurs → Webhooks → ajouter une destination :
-   URL `https://soaivvemysgzmjntmkta.supabase.co/functions/v1/stripe-webhook`,
+   URL `https://kdzwlzdnxngnnracwphz.supabase.co/functions/v1/stripe-webhook`,
    événements de **votre compte** : `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
    `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`.
    Copier son secret de signature (`whsec_…`) dans le secret Supabase `STRIPE_WEBHOOK_SECRET`.

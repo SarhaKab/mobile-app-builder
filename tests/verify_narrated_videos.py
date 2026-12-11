@@ -20,7 +20,7 @@ import re
 import sys
 import requests
 
-SUPABASE_URL = "https://soaivvemysgzmjntmkta.supabase.co"
+SUPABASE_URL = "https://kdzwlzdnxngnnracwphz.supabase.co"
 APIKEY = "sb_publishable_MgI2Me489KLXdfeANIVnkQ_GKMdHeRy"
 EMAIL = os.environ["KFIT_TEST_EMAIL"]
 PASSWORD = os.environ["KFIT_TEST_PASSWORD"]

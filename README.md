@@ -10,7 +10,7 @@ Depuis décembre 2026, le projet n'utilise plus Emergent : l'application est une
 | Dossier | Contenu |
 | --- | --- |
 | `frontend/` | Application Expo (iOS, Android, web). Écrans dans `app/`, logique dans `src/`. |
-| `supabase/migrations/` | Base de données : tables, règles de sécurité (RLS), fonctions. Déjà appliquées sur le projet Supabase « KFIT ». |
+| `supabase/migrations/` | Base de données : tables, règles de sécurité (RLS), fonctions. Déjà appliquées sur le projet Supabase « KFIT Europe » (`kdzwlzdnxngnnracwphz`, Paris). L'ancien projet « KFIT » (États-Unis) ne sert plus. |
 | `supabase/functions/` | Fonctions serveur : `ai-coach` (assistant IA) et `ai-nutrition` (suggestions de repas). |
 | `docs/` | Documentation par module : `AUTH.md`, `KFIT_HOME.md`, `ON_DEMAND.md`, `AI.md`, `VIDEOS.md`. |
 

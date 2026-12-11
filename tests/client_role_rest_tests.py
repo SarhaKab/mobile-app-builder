@@ -11,7 +11,7 @@ import uuid
 import pytest
 import requests
 
-SUPABASE_URL = "https://soaivvemysgzmjntmkta.supabase.co"
+SUPABASE_URL = "https://kdzwlzdnxngnnracwphz.supabase.co"
 SUPABASE_KEY = "sb_publishable_MgI2Me489KLXdfeANIVnkQ_GKMdHeRy"
 BACKEND_URL = os.environ["EXPO_PUBLIC_BACKEND_URL"].rstrip("/") if os.environ.get("EXPO_PUBLIC_BACKEND_URL") else None
 if not BACKEND_URL:

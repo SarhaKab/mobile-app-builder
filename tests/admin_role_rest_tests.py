@@ -5,7 +5,7 @@ import os
 import pytest
 import requests
 
-SUPABASE_URL = "https://soaivvemysgzmjntmkta.supabase.co"
+SUPABASE_URL = "https://kdzwlzdnxngnnracwphz.supabase.co"
 SUPABASE_KEY = "sb_publishable_MgI2Me489KLXdfeANIVnkQ_GKMdHeRy"
 
 ADMIN_EMAIL = os.environ.get("KFIT_TEST_EMAIL")

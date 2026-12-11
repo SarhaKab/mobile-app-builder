@@ -51,3 +51,5 @@ User choices: Programs + AI Nutrition + Progress + AI Coach + Tulum coaching boo
 ## Décembre 2026 — propriétaire
 - KFIT appartient à FlexBridge (et non plus T7 CORP) : mentions, certification des droits vidéo (version 2026-12-v2),
   slogan « BY FLEXBRIDGE » et identifiant d'app com.flexbridge.kfit (avant toute publication sur les stores).
+- Hébergement déplacé en Europe (11/12/2026) : nouveau projet Supabase « KFIT Europe » (kdzwlzdnxngnnracwphz, Paris).
+  Schéma rejoué (migrations 0001 à 0012), données, comptes et fichiers copiés à l'identique ; ancien projet (us-east-1) à mettre en pause.

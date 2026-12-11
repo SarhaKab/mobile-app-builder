@@ -1,6 +1,6 @@
 # Publication de KFIT sur l'App Store et Google Play
 
-Éditeur : FlexBridge. Identifiant d'application : `com.flexbridge.kfit` (iOS et Android). Compte Expo : `sk.t7` (comme Relève).
+Éditeur : FlexBridge. Base de données et fichiers : Supabase, projet « KFIT Europe » (`kdzwlzdnxngnnracwphz`), Paris (eu-west-3). Identifiant d'application : `com.flexbridge.kfit` (iOS et Android). Compte Expo : `sk.t7` (comme Relève).
 
 ## Ce que l'application contient déjà (exigences des stores)
 
@@ -33,7 +33,7 @@
 
 ## Réglage Supabase à faire (mot de passe oublié)
 
-Supabase › Authentication › URL Configuration › Redirect URLs : ajouter
+Supabase (projet KFIT Europe) › Authentication › URL Configuration : Site URL `https://mobile-app-builder-zeta.vercel.app`, et Redirect URLs : ajouter
 `https://mobile-app-builder-zeta.vercel.app/reset-password` (ou `https://mobile-app-builder-zeta.vercel.app/**`).
 
 ## Fiche « Sécurité des données » (Google Play) et « Confidentialité de l'app » (Apple)
@@ -71,6 +71,4 @@ Depuis `frontend/` : `eas init` (une fois, crée le projet Expo KFIT), puis
 
 - Relecture des CGU et de la politique de confidentialité par un avocat (`frontend/src/legal.ts`).
 - Désignation d'un médiateur de la consommation (obligatoire pour la vente aux particuliers en France).
-- Données hébergées aux États-Unis (Supabase us-east-1) : acceptable avec les clauses contractuelles types,
-  mais un hébergement dans l'Union européenne est préférable pour des données de santé d'utilisateurs français.
 - Mise à jour de l'éditeur (raison sociale, SIRET, adresse) quand la société FlexBridge sera immatriculée.
