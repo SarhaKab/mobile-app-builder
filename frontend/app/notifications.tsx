@@ -15,6 +15,7 @@ const ICONS: Record<string, IconName> = {
   coach_status: "shield-checkmark-outline", video_review: "film-outline", booking_confirmed: "calendar-outline",
   booking_cancelled: "close-circle-outline", mission_offer: "flash-outline",
   payment_confirmed: "card-outline", payment_received: "wallet-outline",
+  identity_verified: "checkmark-circle-outline", identity_failed: "alert-circle-outline",
 };
 
 export default function Notifications() {
@@ -49,6 +50,8 @@ export default function Notifications() {
       case "mission_offer": return t("notif_mission_offer");
       case "payment_confirmed": return t("notif_payment_confirmed");
       case "payment_received": return t("notif_payment_received");
+      case "identity_verified": return t("notif_identity_verified");
+      case "identity_failed": return t("notif_identity_failed");
       default: return t("notif_generic");
     }
   };

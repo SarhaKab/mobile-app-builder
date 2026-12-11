@@ -63,10 +63,11 @@ const FR: Record<LegalDoc, Section[]> = {
       "Coachs : présentation, spécialités, tarif, disponibilités, zone d'intervention, justificatifs (identité, diplôme, assurance, premiers secours, statut, carte professionnelle) et vidéos proposées.",
       "Séances : demandes, réservations, adresse de la séance, signalements, messages au support.",
       "Paiement : traité par Stripe ; KFIT ne voit ni les numéros de carte ni l'IBAN des coachs.",
+      "Vérification d'identité (obligatoire pour les coachs, et pour les clients avant leur première demande de séance), uniquement avec votre accord explicite : Stripe compare un selfie pris en direct à votre pièce d'identité (reconnaissance faciale). KFIT ne reçoit pas la pièce d'identité : nous conservons seulement le résultat et le selfie vérifié, qui devient votre photo de profil, visible des coachs ou clients avec qui vous avez une séance (et des clients qui recherchent un coach, pour les coachs validés). Ils sont effacés avec votre compte.",
       "Assistant KFIT IA, uniquement avec votre accord : vos messages et le contexte utile (objectifs, niveau et, si vous l'avez accepté, allergies) sont transmis à Anthropic pour générer les réponses.",
     ] },
     { title: "Pourquoi (finalités et bases légales)", paragraphs: [
-      "Fournir le service (compte, vidéos, réservations, paiements, notifications) : exécution du contrat. Vérifier les coachs, prévenir la fraude et traiter les signalements : intérêt légitime et obligations légales. Données de santé et assistant IA : votre consentement, que vous pouvez retirer à tout moment dans « Confidentialité ». Obligations comptables : obligation légale.",
+      "Fournir le service (compte, vidéos, réservations, paiements, notifications) : exécution du contrat. Vérifier les coachs, prévenir la fraude et traiter les signalements : intérêt légitime et obligations légales. Données de santé, vérification d'identité par reconnaissance faciale et assistant IA : votre consentement, que vous pouvez retirer à tout moment dans « Confidentialité ». Obligations comptables : obligation légale.",
       "Aucune donnée n'est vendue ni utilisée à des fins publicitaires. Aucun suivi publicitaire n'est installé.",
     ] },
     { title: "Destinataires et hébergement", paragraphs: [
@@ -132,10 +133,11 @@ const EN: Record<LegalDoc, Section[]> = {
       "Coaches: presentation, specialties, rate, availability, service area, documents (identity, diploma, insurance, first aid, status, professional card) and submitted videos.",
       "Sessions: requests, bookings, session address, reports, messages to support.",
       "Payment: handled by Stripe; KFIT sees neither card numbers nor coaches' bank details.",
+      "Identity verification (mandatory for coaches, and for clients before their first session request), only with your explicit consent: Stripe compares a selfie taken live with your identity document (facial recognition). KFIT does not receive the identity document: we only keep the result and the verified selfie, which becomes your profile photo, visible to the coaches or clients you have a session with (and to clients looking for a coach, for approved coaches). They are deleted with your account.",
       "KFIT AI assistant, only with your consent: your messages and useful context (goals, level and, if accepted, allergies) are sent to Anthropic to generate answers.",
     ] },
     { title: "Purposes and legal bases", paragraphs: [
-      "Providing the service (account, videos, bookings, payments, notifications): performance of the contract. Checking coaches, preventing fraud and handling reports: legitimate interest and legal obligations. Health data and AI assistant: your consent, which you can withdraw at any time in \"Privacy\". Accounting: legal obligation.",
+      "Providing the service (account, videos, bookings, payments, notifications): performance of the contract. Checking coaches, preventing fraud and handling reports: legitimate interest and legal obligations. Health data, identity verification by facial recognition and AI assistant: your consent, which you can withdraw at any time in \"Privacy\". Accounting: legal obligation.",
       "No data is sold or used for advertising. No advertising tracking is installed.",
     ] },
     { title: "Recipients and hosting", paragraphs: [
@@ -195,10 +197,11 @@ const ES: Record<LegalDoc, Section[]> = {
       "Coaches: presentación, especialidades, tarifa, disponibilidad, zona de trabajo, documentos (identidad, título, seguro, primeros auxilios, estatus, tarjeta profesional) y vídeos enviados.",
       "Sesiones: solicitudes, reservas, dirección de la sesión, denuncias, mensajes al soporte.",
       "Pago: gestionado por Stripe; KFIT no ve los números de tarjeta ni los datos bancarios de los coaches.",
+      "Verificación de identidad (obligatoria para los coaches, y para los clientes antes de su primera solicitud de sesión), solo con tu consentimiento explícito: Stripe compara un selfie tomado en directo con tu documento de identidad (reconocimiento facial). KFIT no recibe el documento de identidad: solo conservamos el resultado y el selfie verificado, que se convierte en tu foto de perfil, visible para los coaches o clientes con los que tienes una sesión (y para los clientes que buscan un coach, en el caso de los coaches validados). Se borran con tu cuenta.",
       "Asistente KFIT IA, solo con tu consentimiento: tus mensajes y el contexto útil (objetivos, nivel y, si lo aceptaste, alergias) se envían a Anthropic para generar las respuestas.",
     ] },
     { title: "Finalidades y bases legales", paragraphs: [
-      "Prestar el servicio (cuenta, vídeos, reservas, pagos, notificaciones): ejecución del contrato. Verificar a los coaches, prevenir el fraude y tratar las denuncias: interés legítimo y obligaciones legales. Datos de salud y asistente IA: tu consentimiento, que puedes retirar en cualquier momento en «Privacidad». Contabilidad: obligación legal.",
+      "Prestar el servicio (cuenta, vídeos, reservas, pagos, notificaciones): ejecución del contrato. Verificar a los coaches, prevenir el fraude y tratar las denuncias: interés legítimo y obligaciones legales. Datos de salud, verificación de identidad por reconocimiento facial y asistente IA: tu consentimiento, que puedes retirar en cualquier momento en «Privacidad». Contabilidad: obligación legal.",
       "Ningún dato se vende ni se usa con fines publicitarios. No se instala ningún seguimiento publicitario.",
     ] },
     { title: "Destinatarios y alojamiento", paragraphs: [

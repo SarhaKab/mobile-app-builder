@@ -16,6 +16,7 @@ import { makeStyles, radius, spacing, useTheme } from "@/src/theme";
 // Espace professionnel coach — tableau de bord du dossier.
 // Un coach n'est visible des clients et ne reçoit de missions qu'après validation humaine par KFIT.
 const STEPS: { key: TKey; icon: IconName; href: string; needs: (m: string[]) => boolean }[] = [
+  { key: "proStepIdentity", icon: "id-card-outline", href: "/verification", needs: (m) => m.includes("identity") },
   { key: "proStepProfile", icon: "person-circle-outline", href: "/pro/profile", needs: (m) => ["display_name", "bio", "specialties", "hourly_rate"].some((k) => m.includes(k)) },
   { key: "proStepAvailability", icon: "calendar-outline", href: "/pro/availability", needs: (m) => m.includes("availability") },
   { key: "proStepArea", icon: "location-outline", href: "/pro/area", needs: (m) => m.includes("service_area") },

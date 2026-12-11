@@ -3,6 +3,7 @@ import { appEn, appEs, appFr } from "@/src/i18n-app";
 import { uiEn, uiEs, uiFr } from "@/src/i18n-ui";
 import { payEn, payEs, payFr } from "@/src/i18n-pay";
 import { storeEn, storeEs, storeFr } from "@/src/i18n-store";
+import { idEn, idEs, idFr } from "@/src/i18n-id";
 import { proEn, proEs, proFr } from "@/src/i18n-pro";
 
 import { storage } from "@/src/utils/storage";
@@ -16,6 +17,7 @@ const en = {
   ...uiEn,
   ...payEn,
   ...storeEn,
+  ...idEn,
   tagline: "TRAIN SMARTER. LIVE STRONGER.",
   by: "BY FLEXBRIDGE",
   welcomeTitle: "Your tailor-made coaching in Tulum.",
@@ -96,6 +98,7 @@ const es: Dict = {
   ...uiEs,
   ...payEs,
   ...storeEs,
+  ...idEs,
   tagline: "ENTRENA MÁS INTELIGENTE. VIVE MÁS FUERTE.", by: "POR FLEXBRIDGE",
   welcomeTitle: "Tu coaching a medida en Tulum.",
   f1: "Programas personalizados", f2: "Nutrición inteligente (IA)", f3: "Sigue tu progreso", f4: "Coaching en línea y presencial",
@@ -174,6 +177,7 @@ const fr: Dict = {
   ...uiFr,
   ...payFr,
   ...storeFr,
+  ...idFr,
   tagline: "TRAIN SMARTER. LIVE STRONGER.", by: "BY FLEXBRIDGE",
   welcomeTitle: "Ton coaching sur-mesure à Tulum.",
   f1: "Programmes personnalisés", f2: "Nutrition intelligente (IA)", f3: "Suivi de tes progrès", f4: "Coaching en ligne et sur place",

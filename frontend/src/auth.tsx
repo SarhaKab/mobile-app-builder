@@ -15,11 +15,12 @@ import { Goal } from "@/src/home";
 import { Lang, LANGS, useI18n } from "@/src/i18n";
 import { TERMS_VERSION } from "@/src/legal";
 import { supabase } from "@/src/supabase";
+import { photoUrl } from "@/src/identity";
 
 export type Role = "client" | "coach" | "support" | "admin";
 
 export type User = {
-  user_id: string; email: string; name: string; picture?: string; lang: Lang; role: Role;
+  user_id: string; email: string; name: string; picture?: string; identityVerified?: boolean; lang: Lang; role: Role;
   goal?: Goal; auth_provider: string; market?: MarketCode;
 };
 
@@ -75,12 +76,15 @@ async function loadUser(session: Session): Promise<User> {
     auth_provider: "email",
   };
   try {
-    const { data } = await supabase.from("users").select("role, full_name, lang, market_code").eq("id", su.id).maybeSingle();
+    const { data } = await supabase.from("users").select("role, full_name, lang, market_code, avatar_path, identity_verified_at").eq("id", su.id).maybeSingle();
     if (data) {
       base.role = data.role as Role;
       if (data.full_name) base.name = data.full_name;
       if (LANGS.includes(data.lang)) base.lang = data.lang as Lang;
       if (isMarket(data.market_code)) base.market = data.market_code;
+      // Photo de profil = selfie vérifié par Stripe Identity (lien temporaire vers le stockage privé).
+      base.identityVerified = !!data.identity_verified_at && !!data.avatar_path;
+      base.picture = (await photoUrl(data.avatar_path)) ?? undefined;
     }
   } catch {
     // profil indisponible : on garde les informations de la session

@@ -1,3 +1,4 @@
+import { Image } from "expo-image";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import * as Location from "expo-location";
 import { useRouter } from "expo-router";
@@ -7,6 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAuth } from "@/src/auth";
 import { CoachResult, searchCoaches } from "@/src/booking-data";
+import { photoUrls } from "@/src/identity";
 import { ReportSheet } from "@/src/components/report-sheet";
 import { formatMoney } from "@/src/coach";
 import { ConsentCard, useConsent } from "@/src/components/consent";
@@ -30,6 +32,7 @@ export default function FindCoach() {
   const [pos, setPos] = useState<{ lat: number; lng: number } | null>(null);
   const [coaches, setCoaches] = useState<CoachResult[] | null>(null);
   const [reporting, setReporting] = useState<CoachResult | null>(null);
+  const [photos, setPhotos] = useState<Record<string, string>>({});
   const market = user?.market || "fr";
 
   const locate = async () => {
@@ -40,7 +43,10 @@ export default function FindCoach() {
       const p = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
       const here = { lat: p.coords.latitude, lng: p.coords.longitude };
       setPos(here);
-      setCoaches(await searchCoaches(here.lat, here.lng, market));
+      const found = await searchCoaches(here.lat, here.lng, market);
+      setCoaches(found);
+      // Photos vérifiées (selfie Stripe Identity) des coachs trouvés : liens temporaires.
+      setPhotos(await photoUrls(Object.fromEntries(found.map((c) => [c.coach_id, c.photo_path]))));
     } catch {
       setErr(t("error"));
     } finally {
@@ -78,7 +84,8 @@ export default function FindCoach() {
               {coaches?.map((c) => (
                 <Pressable key={c.coach_id} testID={`coach-${c.coach_id}`} onPress={() => open(c)}
                   style={({ pressed }) => [s.card, pressed && { opacity: 0.85 }]}>
-                  <View style={s.avatar}><Text style={s.initial}>{c.display_name?.[0]?.toUpperCase() ?? "K"}</Text></View>
+                  {photos[c.coach_id] ? <Image source={photos[c.coach_id]} style={s.avatar} contentFit="cover" testID={`coach-photo-${c.coach_id}`} />
+                    : <View style={s.avatar}><Text style={s.initial}>{c.display_name?.[0]?.toUpperCase() ?? "K"}</Text></View>}
                   <View style={{ flex: 1, gap: 3 }}>
                     <Text style={s.name}>{c.display_name}</Text>
                     {!!c.headline && <Text style={s.meta} numberOfLines={2}>{c.headline}</Text>}

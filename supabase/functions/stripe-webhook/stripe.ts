@@ -1,4 +1,4 @@
-// Outils Stripe communs (copie identique dans payments/ et stripe-webhook/).
+// Outils Stripe communs (copie identique dans payments/, identity/ et stripe-webhook/).
 // Compte plateforme : FlexBridge. La clé secrète vit uniquement dans les secrets Supabase (STRIPE_SECRET_KEY),
 // jamais dans l'application. Phase de test : une clé réelle (sk_live_/rk_live_) est refusée tant que le secret
 // STRIPE_ALLOW_LIVE n'est pas mis à « true ».
@@ -15,7 +15,8 @@ export const json = (status: number, body: unknown) =>
 // Codes d'erreur traduits côté application (clés payErr_*).
 export type PayError =
   | "payments_not_configured" | "live_mode_blocked" | "payments_disabled" | "unauthorized" | "not_found"
-  | "coach_not_ready" | "already_paid" | "not_payable" | "invalid_input" | "stripe_failed";
+  | "coach_not_ready" | "already_paid" | "not_payable" | "invalid_input" | "stripe_failed"
+  | "identity_not_configured";
 export const fail = (status: number, code: PayError) => json(status, { error: code });
 
 export class PayFailure extends Error {
@@ -46,8 +47,15 @@ function encode(params: Record<string, unknown>, prefix = "", out = new URLSearc
 }
 
 /** Appel à l'API Stripe v1. */
-export async function stripe(method: "GET" | "POST", path: string, params?: Record<string, unknown>, idempotencyKey?: string) {
-  const key = stripeKey();
+export const stripe = (method: "GET" | "POST", path: string, params?: Record<string, unknown>, idempotencyKey?: string) =>
+  stripeAs(stripeKey(), method, path, params, idempotencyKey);
+
+/** Clé restreinte Stripe Identity (secret STRIPE_IDENTITY_KEY) : seule clé autorisée à lire le selfie vérifié. */
+export const identityKey = () => Deno.env.get("STRIPE_IDENTITY_KEY") ?? "";
+
+/** Appel à l'API Stripe v1 avec une clé donnée. */
+export async function stripeAs(key: string, method: "GET" | "POST", path: string, params?: Record<string, unknown>, idempotencyKey?: string) {
+  if (key.includes("_live_") && !liveAllowed()) throw new PayFailure("live_mode_blocked", 503);
   const body = params ? encode(params).toString() : undefined;
   const url = method === "GET" && body ? `https://api.stripe.com/v1/${path}?${body}` : `https://api.stripe.com/v1/${path}`;
   const res = await fetch(url, {

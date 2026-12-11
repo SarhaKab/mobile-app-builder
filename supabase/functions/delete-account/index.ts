@@ -2,7 +2,7 @@
 // 1. Vérifie l'utilisateur (jeton de connexion) et la confirmation « DELETE ».
 // 2. anonymize_account() : refuse s'il reste une séance à venir ou en cours, sinon efface les données
 //    personnelles (séances et paiements conservés sans lien avec la personne, obligations comptables).
-// 3. Efface les justificatifs du coach du stockage privé.
+// 3. Efface les justificatifs du coach et la photo de profil du stockage privé.
 // 4. Remplace l'e-mail de connexion et bloque définitivement l'accès.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -44,6 +44,13 @@ Deno.serve(async (req) => {
   for (let i = 0; i < files.length; i += 100) {
     const { error: e } = await admin.storage.from("coach-documents").remove(files.slice(i, i + 100));
     if (e) console.error("document removal failed", user.id, e.message);
+  }
+
+  // Photo de profil (selfie vérifié) : effacée du stockage privé.
+  const { data: photos } = await admin.storage.from("profile-photos").list(user.id, { limit: 100 });
+  if (photos?.length) {
+    const { error: e } = await admin.storage.from("profile-photos").remove(photos.map((f) => `${user.id}/${f.name}`));
+    if (e) console.error("profile photo removal failed", user.id, e.message);
   }
 
   const { error: authErr } = await admin.auth.admin.updateUserById(user.id, {

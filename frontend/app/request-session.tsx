@@ -73,7 +73,8 @@ export default function RequestSession() {
       setMsg({ ok: true, text: t("requestSent") });
       setTimeout(() => router.replace("/booking" as any), 1500);
     } catch (e) {
-      setMsg({ ok: false, text: t((e as Error).message === "coach_unavailable" ? "coachUnavailable" : "error") });
+      const code = (e as Error).message;
+      setMsg({ ok: false, text: t(code === "coach_unavailable" ? "coachUnavailable" : code.includes("identity_verification_required") ? "idRequiredBooking" : "error") });
     } finally {
       setBusy(false);
     }
@@ -126,8 +127,18 @@ export default function RequestSession() {
           )}
 
           {msg && (msg.ok ? <Text style={s.ok} testID="request-sent">{msg.text}</Text> : <ErrorText msg={msg.text} />)}
-          <Button testID="request-send" icon="send-outline" title={t("sendRequest")} loading={busy}
-            disabled={!start || address.trim().length < 4 || msg?.ok === true} onPress={send} />
+          {/* Identité vérifiée obligatoire avant la première demande (la base le vérifie aussi). */}
+          {!user?.identityVerified ? (
+            <View style={s.card} testID="request-identity-required">
+              <Text style={s.label}>{t("idRequiredTitle")}</Text>
+              <Text style={s.meta}>{t("idRequiredBooking")}</Text>
+              <Button testID="request-verify" icon="shield-checkmark-outline" title={t("idStart")}
+                onPress={() => router.push({ pathname: "/verification", params: { next: "1" } } as any)} />
+            </View>
+          ) : (
+            <Button testID="request-send" icon="send-outline" title={t("sendRequest")} loading={busy}
+              disabled={!start || address.trim().length < 4 || msg?.ok === true} onPress={send} />
+          )}
         </KeyboardAwareScrollView>
       )}
     </View>

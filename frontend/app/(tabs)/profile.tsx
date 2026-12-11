@@ -57,6 +57,16 @@ export default function Profile() {
           </View>
         </View>
 
+        {/* Photo de profil = selfie vérifié avec la pièce d'identité (Stripe Identity). */}
+        <Pressable testID="profile-identity" onPress={() => router.push("/verification")} style={s.idRow}>
+          <Ionicons name={user.identityVerified ? "checkmark-circle" : "id-card-outline"} size={20}
+            color={user.identityVerified ? colors.success : colors.warning} />
+          <Text style={[s.linkText, { flex: 1, color: user.identityVerified ? colors.success : colors.warning }]}>
+            {t(user.identityVerified ? "idProfileDone" : "idProfileTodo")}
+          </Text>
+          <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+        </Pressable>
+
         <Chips testID="profile-goal" label={t("goal")} value={user.goal as any} onChange={(g) => updateProfile({ goal: g })}
           options={GOALS.map((v) => ({ value: v, label: t(`goal_${v}` as TKey) }))} />
         <Chips testID="profile-lang" label={t("language")} value={user.lang} onChange={(l: Lang) => updateProfile({ lang: l })}
@@ -104,6 +114,7 @@ const useStyles = makeStyles((c) => ({
   row: { flexDirection: "row", alignItems: "center", gap: spacing.md, paddingHorizontal: spacing.md, minHeight: 56 },
   rowText: { flex: 1, color: c.onSurface, fontSize: 15 },
   secure: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
+  idRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm, padding: spacing.md, borderRadius: radius.md, borderWidth: 1, borderColor: c.border, backgroundColor: c.surfaceSecondary },
   links: { gap: 2, marginTop: spacing.sm },
   link: { flexDirection: "row", alignItems: "center", gap: spacing.sm, minHeight: 44 },
   linkText: { color: c.onSurfaceSecondary, fontSize: 14 },

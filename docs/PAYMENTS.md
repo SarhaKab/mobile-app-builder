@@ -32,3 +32,17 @@ Cartes de test : `4242 4242 4242 4242`, date future, n'importe quel code.
 ## Passage au réel (plus tard, après validation juridique et CGV)
 Clé `sk_live_…` dans `STRIPE_SECRET_KEY`, nouveaux webhooks en mode réel, puis `STRIPE_ALLOW_LIVE = true`.
 Les comptes coachs créés en test ne servent pas en réel : chaque coach refait sa configuration.
+
+## Vérification d'identité et photo de profil (Stripe Identity)
+
+- Obligatoire pour les coachs (exigence `identity` du dossier) et pour les clients avant leur première demande de séance
+  (la base refuse la demande : `identity_verification_required`).
+- Fonction `identity` (`start`, `status`) : ouvre une session Stripe Identity « document + selfie en direct comparé au visage ».
+- Webhook `identity.verification_session.*` : seul `verified` marque l'identité comme vérifiée ; le selfie vérifié est copié
+  dans le stockage privé `profile-photos/<user>/` et devient la photo de profil (non modifiable depuis l'application).
+- Secret à ajouter : `STRIPE_IDENTITY_KEY`, clé restreinte Stripe avec les permissions **Files : lecture** et
+  **Recent Detailed Verification Results : lecture** (seule clé autorisée à lire le selfie).
+- Événements à ajouter à la destination webhook « KFIT paiements » : `identity.verification_session.verified`,
+  `identity.verification_session.requires_input`, `identity.verification_session.processing`,
+  `identity.verification_session.canceled`.
+- Stripe Identity doit être activé dans le tableau de bord Stripe (Identity → activer).
