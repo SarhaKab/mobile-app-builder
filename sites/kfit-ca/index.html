@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KFIT Canada: personal training with verified coaches and AI</title>
+<title>KFIT Canada: personal training with certified coaches and AI</title>
   <link rel="icon" type="image/svg+xml" href="/icone-kfit.svg">
-<meta name="description" content="KFIT is coming to Canada: verified personal trainers who come to you, on-demand workouts and an AI assistant for training and nutrition. Join the waitlist.">
+<meta name="description" content="KFIT is coming to Canada: certified personal trainers who come to you, on-demand workouts and an AI assistant for training and nutrition. Join the waitlist.">
 <link rel="canonical" href="https://kfitai.com/">
 <meta property="og:title" content="KFIT is coming to Canada">
 <meta property="og:url" content="https://kfitai.com/">
@@ -102,8 +102,8 @@
   <section class="hero">
     <div>
       <h1 data-en="Coming to Canada." data-fr="Bientôt au Canada.">Coming to Canada.</h1>
-      <p data-en="KFIT is personal training made to measure: verified coaches who come to your home or meet you outdoors, on-demand workouts, and an AI assistant for training and nutrition."
-         data-fr="KFIT, c'est le coaching sportif sur-mesure : des coachs vérifiés qui viennent chez toi ou en extérieur, des séances vidéo à la demande et un assistant IA pour l'entraînement et la nutrition.">KFIT is personal training made to measure: verified coaches who come to your home or meet you outdoors, on-demand workouts, and an AI assistant for training and nutrition.</p>
+      <p data-en="KFIT is personal training made to measure: certified coaches who come to your home or meet you outdoors, on-demand workouts, and an AI assistant for training and nutrition."
+         data-fr="KFIT, c'est le coaching sportif sur-mesure : des coachs certifiés qui viennent chez toi ou en extérieur, des séances vidéo à la demande et un assistant IA pour l'entraînement et la nutrition.">KFIT is personal training made to measure: certified coaches who come to your home or meet you outdoors, on-demand workouts, and an AI assistant for training and nutrition.</p>
       <p data-en="Join the waitlist and we will email you when KFIT opens in your city."
          data-fr="Inscris-toi sur la liste d'attente : on t'écrit dès que KFIT ouvre dans ta ville.">Join the waitlist and we will email you when KFIT opens in your city.</p>
       <small data-en="Already live in France at kfit.fr." data-fr="Déjà disponible en France sur kfit.fr.">Already live in France at kfit.fr.</small>
@@ -180,7 +180,7 @@
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-en]").forEach((el) => { el.textContent = el.dataset[lang]; });
     document.querySelectorAll("[data-set-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setLang === lang)));
-    document.title = lang === "fr" ? "KFIT Canada : coaching sportif avec des coachs vérifiés et l'IA" : "KFIT Canada: personal training with verified coaches and AI";
+    document.title = lang === "fr" ? "KFIT Canada : coaching sportif avec des coachs certifiés et l'IA" : "KFIT Canada: personal training with certified coaches and AI";
     try { localStorage.setItem("kfit-lang", lang); } catch {}
   }
   document.querySelectorAll("[data-set-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.setLang)));
