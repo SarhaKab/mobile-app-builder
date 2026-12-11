@@ -125,6 +125,34 @@
     section.band { padding: 72px 0; }
   }
 
+
+  /* Compte à rebours et liste d'attente */
+  .countdown { margin-top: 26px; }
+  .cd { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .cd div { min-width: 74px; padding: 12px 10px; border-radius: 14px; background: var(--violet-soft); text-align: center; }
+  .cd strong { display: block; font: 800 30px/1 var(--font); color: var(--violet-deep); font-variant-numeric: tabular-nums; }
+  .cd span { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .cd-live { font: 800 22px/1.2 var(--font); color: var(--violet); }
+  .waitlist { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start; }
+  .waitlist form { background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 30px; display: grid; gap: 16px; box-shadow: 0 20px 40px -28px rgba(62,27,94,.35); }
+  .waitlist .roles { border: 0; padding: 0; margin: 0; display: flex; gap: 10px; flex-wrap: wrap; }
+  .waitlist .roles legend { font-weight: 600; margin-bottom: 8px; font-size: 15.5px; }
+  .waitlist .roles label { flex: 1 1 160px; display: flex; align-items: center; justify-content: center; min-height: 50px; border: 2px solid var(--line); border-radius: 14px; font-weight: 600; cursor: pointer; }
+  .waitlist .roles input { position: absolute; opacity: 0; pointer-events: none; }
+  .waitlist .roles label:has(input:checked) { border-color: var(--violet); background: var(--violet-soft); color: var(--violet-deep); }
+  .waitlist .roles label:has(input:focus-visible) { outline: 3px solid var(--brown); outline-offset: 2px; }
+  .waitlist .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .waitlist .field label { display: block; font-weight: 600; font-size: 15.5px; margin-bottom: 6px; }
+  .waitlist .field input { width: 100%; box-sizing: border-box; min-height: 50px; padding: 0 14px; border: 1.5px solid #CFC0DC; border-radius: 12px; font: 400 17px var(--font); color: var(--ink); }
+  .waitlist .field input:focus { outline: 3px solid var(--violet-soft); border-color: var(--violet); }
+  .waitlist .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #4A3D55; }
+  .waitlist .check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--violet); }
+  .waitlist .hp { position: absolute; left: -9999px; }
+  .waitlist button { cursor: pointer; width: 100%; }
+  .waitlist .status { margin: 0; font-weight: 600; }
+  .waitlist .status.ok { color: #2F6B3F; } .waitlist .status.err { color: #A2402F; }
+  @media (max-width: 860px) { .waitlist { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .waitlist .two { grid-template-columns: 1fr; } .cd div { min-width: 64px; } .cd strong { font-size: 26px; } }
   /* Lisibilité (textes courants uniquement, noms de marque et logos inchangés) */
   body { font-size: 18px; line-height: 1.65; }
   .hero p { color: #3A2E44; }
@@ -146,6 +174,7 @@
       <a href="#etablissements">Établissements</a>
       <a href="#talents">Talents</a>
       <a href="#tarifs">Tarifs</a>
+      <a href="#liste-attente">Liste d'attente</a>
       <a class="btn btn-solid" href="mailto:support.flexbridge@gmail.com?subject=Rel%C3%A8ve%20%3A%20offre%20pilote">Nous contacter</a>
     </nav>
   </header>
@@ -158,7 +187,16 @@
         <a class="btn btn-solid" href="#etablissements">Je recrute pour mon établissement</a>
         <a class="btn" href="#talents">Je cherche des missions</a>
       </div>
-      <p class="launch">Sortie le 1er janvier 2027, d'abord en région Centre-Val de Loire.</p>
+      <div class="countdown">
+        <p class="launch">Sortie le 1er janvier 2027, d'abord en région Centre-Val de Loire.</p>
+        <div class="cd" id="countdown" role="timer" aria-label="Temps restant avant la sortie de Relève">
+          <div><strong id="cd-j">--</strong><span>jours</span></div>
+          <div><strong id="cd-h">--</strong><span>heures</span></div>
+          <div><strong id="cd-m">--</strong><span>minutes</span></div>
+          <div><strong id="cd-s">--</strong><span>secondes</span></div>
+        </div>
+        <p style="margin:18px 0 0"><a class="btn btn-brown" href="#liste-attente">Rejoindre la liste d'attente</a></p>
+      </div>
     </div>
 
     <article class="mission" aria-label="Exemple de mission">
@@ -235,6 +273,33 @@
   </div>
 </section>
 
+<section class="band" id="liste-attente" style="background: var(--violet-soft)">
+  <div class="wrap waitlist">
+    <div>
+      <h2 class="title">Soyez prévenu le jour de la sortie</h2>
+      <p class="lead">Inscrivez-vous sur la liste d'attente : vous recevrez un seul e-mail le 1er janvier 2027, avec le lien pour télécharger Relève.</p>
+      <p class="lead" style="font-size:17px">Établissements, talents : les premiers inscrits de la région Centre-Val de Loire seront les premiers servis.</p>
+    </div>
+    <form id="wait" novalidate>
+      <fieldset class="roles">
+        <legend>Je suis</legend>
+        <label><input type="radio" name="profil" value="etablissement" checked><span>Un établissement</span></label>
+        <label><input type="radio" name="profil" value="talent"><span>Un talent</span></label>
+      </fieldset>
+      <div class="two">
+        <div class="field"><label for="w-nom">Nom et prénom</label><input id="w-nom" autocomplete="name" maxlength="120"></div>
+        <div class="field"><label for="w-ville">Ville</label><input id="w-ville" autocomplete="address-level2" required maxlength="120"></div>
+      </div>
+      <div class="field" id="w-structure-field"><label for="w-structure">Nom de l'établissement</label><input id="w-structure" autocomplete="organization" maxlength="160"></div>
+      <div class="field"><label for="w-email">E-mail</label><input id="w-email" type="email" autocomplete="email" required maxlength="254"></div>
+      <div class="hp" aria-hidden="true"><label for="w-site">Laisser vide</label><input id="w-site" tabindex="-1" autocomplete="off"></div>
+      <label class="check"><input type="checkbox" id="w-consent" required><span>J'accepte que Relève m'écrive au sujet de sa sortie. Je peux demander la suppression de mes informations à tout moment (<a href="/mentions-legales#donnees">en savoir plus</a>).</span></label>
+      <button class="btn btn-solid" type="submit">M'inscrire sur la liste d'attente</button>
+      <p class="status" id="w-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
 <section class="band">
   <div class="wrap">
     <h2 class="title">Des règles claires pour tout le monde</h2>
@@ -258,5 +323,56 @@
     </nav>
   </div>
 </footer>
+<script>
+  // Compte à rebours jusqu'à la sortie : 1er janvier 2027, 00 h 00, heure de Paris.
+  (function () {
+    var fin = new Date("2027-01-01T00:00:00+01:00").getTime();
+    var box = document.getElementById("countdown");
+    var el = { j: document.getElementById("cd-j"), h: document.getElementById("cd-h"), m: document.getElementById("cd-m"), s: document.getElementById("cd-s") };
+    var deux = function (n) { return n < 10 ? "0" + n : String(n); };
+    function tick() {
+      var reste = fin - Date.now();
+      if (reste <= 0) { box.outerHTML = '<p class="cd-live">Relève est disponible !</p>'; return; }
+      var t = Math.floor(reste / 1000);
+      el.j.textContent = Math.floor(t / 86400); el.h.textContent = deux(Math.floor(t % 86400 / 3600));
+      el.m.textContent = deux(Math.floor(t % 3600 / 60)); el.s.textContent = deux(t % 60);
+      setTimeout(tick, 1000 - (Date.now() % 1000));
+    }
+    tick();
+  })();
+
+  // Liste d'attente : enregistrée dans la base Relève (hébergée à Paris). Clé publique par conception.
+  (function () {
+    var API = "https://judrezukopidnhibodek.supabase.co/rest/v1/liste_attente";
+    var KEY = "sb_publishable_LNINzM8_woAJq6PDPPeduA_tUxIHe6P";
+    var form = document.getElementById("wait"), status = document.getElementById("w-status");
+    var structure = document.getElementById("w-structure-field");
+    function majProfil() { structure.hidden = form.profil.value !== "etablissement"; }
+    form.querySelectorAll('input[name="profil"]').forEach(function (r) { r.addEventListener("change", majProfil); });
+    majProfil();
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      status.className = "status"; status.textContent = "";
+      if (document.getElementById("w-site").value) return;
+      var email = document.getElementById("w-email").value.trim(), ville = document.getElementById("w-ville").value.trim();
+      if (!ville || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { status.className = "status err"; status.textContent = "Indiquez votre ville et une adresse e-mail valide."; return; }
+      if (!document.getElementById("w-consent").checked) { status.className = "status err"; status.textContent = "Cochez la case pour que nous puissions vous écrire."; return; }
+      var btn = form.querySelector("button"), label = btn.textContent; btn.disabled = true; btn.textContent = "Envoi…";
+      try {
+        var profil = form.profil.value;
+        var res = await fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+          body: JSON.stringify({ profil: profil, nom: document.getElementById("w-nom").value.trim() || null,
+            structure: profil === "etablissement" ? (document.getElementById("w-structure").value.trim() || null) : null,
+            ville: ville, email: email, consentement: true }) });
+        if (!res.ok && res.status !== 409) throw new Error(String(res.status));
+        form.reset(); majProfil();
+        status.className = "status ok";
+        status.textContent = res.status === 409 ? "Vous êtes déjà inscrit sur la liste d'attente." : "C'est noté ! Nous vous écrirons le 1er janvier 2027.";
+      } catch (err) {
+        status.className = "status err"; status.textContent = "L'envoi n'a pas fonctionné. Réessayez, ou écrivez à support.flexbridge@gmail.com.";
+      } finally { btn.disabled = false; btn.textContent = label; }
+    });
+  })();
+</script>
 </body>
 </html>

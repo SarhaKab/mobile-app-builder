@@ -105,6 +105,30 @@
   }
   @media (max-width: 480px) { .brand small { display: none; } }
 
+
+  /* Liste d'attente (même présentation que kfitai.com) */
+  .waitwrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: start; }
+  .waitwrap .intro h2 { margin: 0 0 14px; font: 500 clamp(32px, 4.4vw, 50px)/1.1 var(--display); }
+  .waitwrap .intro p { color: #E1DBCF; margin: 0 0 12px; }
+  form.wait { background: var(--forest-2); border: 1px solid var(--line); border-radius: 24px; padding: 32px; display: grid; gap: 16px; }
+  form.wait > p { margin: 0; color: #D6D0C4; font-size: 15px; }
+  .roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border: 0; margin: 0; padding: 0; }
+  .roles legend { font-weight: 700; font-size: 15.5px; margin-bottom: 8px; }
+  .roles label { display: block; text-align: center; border: 1px solid var(--line); border-radius: 12px; padding: 12px 6px; cursor: pointer; font-size: 15.5px; }
+  .roles input { position: absolute; opacity: 0; pointer-events: none; }
+  .roles label:has(input:checked) { background: var(--sage); border-color: var(--sage); color: var(--forest); font-weight: 700; }
+  .roles label:has(input:focus-visible) { outline: 2px solid var(--sand); outline-offset: 2px; }
+  .field { display: grid; gap: 6px; }
+  .field label { font-weight: 700; font-size: 15.5px; }
+  .field input { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--forest); color: var(--paper); width: 100%; box-sizing: border-box; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #D6D0C4; }
+  .check input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--sage); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  form.wait .btn { cursor: pointer; width: 100%; }
+  .status { margin: 0; min-height: 1.4em; font-size: 15px; }
+  .status.ok { color: var(--sage); font-weight: 700; } .status.err { color: #E6907F; }
+  @media (max-width: 860px) { .waitwrap { grid-template-columns: 1fr; } .two { grid-template-columns: 1fr; } }
   /* Lisibilité (textes courants uniquement, noms de marque et logos inchangés) */
   body { font-size: 18px; line-height: 1.7; }
   .hero-text p, .hero p { color: #E6E0D4; }
@@ -124,6 +148,7 @@
     <nav class="top-links" aria-label="Navigation principale">
       <a href="#univers">L'app</a>
       <a href="#confiance">Nos coachs</a>
+      <a href="#liste-attente">Liste d'attente</a>
       <a href="https://kfit.pro">Espace pros</a>
       <a class="btn btn-ghost" href="https://app.kfit.fr">Ouvrir l'app</a>
     </nav>
@@ -210,6 +235,33 @@
   </div>
 </section>
 
+<section class="block" id="liste-attente">
+  <div class="wrap waitwrap">
+    <div class="intro">
+      <h2>Rejoins la liste d'attente</h2>
+      <p>Les applications iPhone et Android de KFIT arrivent bientôt. Inscris-toi pour être prévenu·e en premier, avec un seul e-mail à la sortie.</p>
+      <p>Coachs et salles de sport : inscrivez-vous aussi, les premiers partenaires démarrent à Tours.</p>
+    </div>
+    <form class="wait" id="wait" novalidate>
+      <fieldset class="roles">
+        <legend>Je suis</legend>
+        <label><input type="radio" name="role" value="client" checked><span>Un client</span></label>
+        <label><input type="radio" name="role" value="coach"><span>Un coach</span></label>
+        <label><input type="radio" name="role" value="gym"><span>Une salle</span></label>
+      </fieldset>
+      <div class="two">
+        <div class="field"><label for="name">Nom</label><input id="name" autocomplete="name" maxlength="120"></div>
+        <div class="field"><label for="city">Ville</label><input id="city" autocomplete="address-level2" required maxlength="120"></div>
+      </div>
+      <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required maxlength="254"></div>
+      <div class="hp" aria-hidden="true"><label for="website">Laisser vide</label><input id="website" tabindex="-1" autocomplete="off"></div>
+      <label class="check"><input type="checkbox" id="consent" required><span>J'accepte que KFIT m'écrive au sujet de sa sortie. Je peux demander la suppression de mes informations à tout moment (<a href="/mentions-legales">en savoir plus</a>).</span></label>
+      <button class="btn btn-solid" type="submit">M'inscrire</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
 <footer>
   <div class="wrap row">
     <span>KFIT, une application FlexBridge</span>
@@ -221,5 +273,31 @@
     </nav>
   </div>
 </footer>
+<script>
+  // Liste d'attente KFIT France : même table que kfitai.com (base KFIT hébergée à Paris). Clé publique par conception.
+  (function () {
+    var API = "https://kdzwlzdnxngnnracwphz.supabase.co/rest/v1/site_leads";
+    var KEY = "sb_publishable_DtoehLwY1u1QZrOSyrP8sg_zdiD8aGC";
+    var form = document.getElementById("wait"), status = document.getElementById("status");
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      status.className = "status"; status.textContent = "";
+      if (document.getElementById("website").value) return;
+      var email = document.getElementById("email").value.trim(), city = document.getElementById("city").value.trim();
+      if (!city || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { status.className = "status err"; status.textContent = "Indique ta ville et une adresse e-mail valide."; return; }
+      if (!document.getElementById("consent").checked) { status.className = "status err"; status.textContent = "Coche la case pour qu'on puisse t'écrire."; return; }
+      var btn = form.querySelector("button"), label = btn.textContent; btn.disabled = true; btn.textContent = "Envoi…";
+      try {
+        var res = await fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+          body: JSON.stringify({ site: "kfit-fr", role: form.role.value, name: document.getElementById("name").value.trim() || null, email: email, city: city, lang: "fr", consent: true }) });
+        if (!res.ok && res.status !== 409) throw new Error(String(res.status));
+        form.reset();
+        status.className = "status ok"; status.textContent = res.status === 409 ? "Tu es déjà inscrit·e." : "C'est noté ! On t'écrit dès la sortie de KFIT.";
+      } catch (err) {
+        status.className = "status err"; status.textContent = "L'envoi n'a pas fonctionné. Réessaie, ou écris à supportkfit@gmail.com.";
+      } finally { btn.disabled = false; btn.textContent = label; }
+    });
+  })();
+</script>
 </body>
 </html>
