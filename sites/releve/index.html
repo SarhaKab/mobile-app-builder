@@ -148,6 +148,9 @@
   .waitlist .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #4A3D55; }
   .waitlist .check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--violet); }
   .waitlist .hp { position: absolute; left: -9999px; }
+  #w-etab { display: grid; gap: 14px; }
+  #w-etab[hidden] { display: none; }
+  .waitlist .check.pilote { padding: 14px 16px; border-radius: 14px; background: var(--brown-soft); color: #3F2E25; }
   .waitlist button { cursor: pointer; width: 100%; }
   .waitlist .status { margin: 0; font-weight: 600; }
   .waitlist .status.ok { color: #2F6B3F; } .waitlist .status.err { color: #A2402F; }
@@ -290,7 +293,10 @@
         <div class="field"><label for="w-nom">Nom et prénom</label><input id="w-nom" autocomplete="name" maxlength="120"></div>
         <div class="field"><label for="w-ville">Ville</label><input id="w-ville" autocomplete="address-level2" required maxlength="120"></div>
       </div>
-      <div class="field" id="w-structure-field"><label for="w-structure">Nom de l'établissement</label><input id="w-structure" autocomplete="organization" maxlength="160"></div>
+      <div id="w-etab">
+        <div class="field"><label for="w-structure">Nom de l'établissement</label><input id="w-structure" autocomplete="organization" maxlength="160"></div>
+        <label class="check pilote"><input type="checkbox" id="w-pilote"><span><strong>Je veux profiter de l'offre pilote</strong> : frais de service offerts pendant 2 mois, réservés aux 10 premiers établissements de la région Centre-Val de Loire.</span></label>
+      </div>
       <div class="field"><label for="w-email">E-mail</label><input id="w-email" type="email" autocomplete="email" required maxlength="254"></div>
       <div class="hp" aria-hidden="true"><label for="w-site">Laisser vide</label><input id="w-site" tabindex="-1" autocomplete="off"></div>
       <label class="check"><input type="checkbox" id="w-consent" required><span>J'accepte que Relève m'écrive au sujet de sa sortie. Je peux demander la suppression de mes informations à tout moment (<a href="/mentions-legales#donnees">en savoir plus</a>).</span></label>
@@ -341,33 +347,41 @@
     tick();
   })();
 
-  // Liste d'attente : enregistrée dans la base Relève (hébergée à Paris). Clé publique par conception.
+  // Liste d'attente : la fonction « liste-attente » de Relève enregistre l'inscription (base à Paris),
+  // envoie l'e-mail de confirmation et compte les places de l'offre pilote. Clé publique par conception.
   (function () {
-    var API = "https://judrezukopidnhibodek.supabase.co/rest/v1/liste_attente";
+    var API = "https://judrezukopidnhibodek.supabase.co/functions/v1/liste-attente";
     var KEY = "sb_publishable_LNINzM8_woAJq6PDPPeduA_tUxIHe6P";
     var form = document.getElementById("wait"), status = document.getElementById("w-status");
-    var structure = document.getElementById("w-structure-field");
-    function majProfil() { structure.hidden = form.profil.value !== "etablissement"; }
+    var etab = document.getElementById("w-etab");
+    function majProfil() { etab.hidden = form.profil.value !== "etablissement"; }
     form.querySelectorAll('input[name="profil"]').forEach(function (r) { r.addEventListener("change", majProfil); });
     majProfil();
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
       status.className = "status"; status.textContent = "";
-      if (document.getElementById("w-site").value) return;
       var email = document.getElementById("w-email").value.trim(), ville = document.getElementById("w-ville").value.trim();
       if (!ville || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { status.className = "status err"; status.textContent = "Indiquez votre ville et une adresse e-mail valide."; return; }
       if (!document.getElementById("w-consent").checked) { status.className = "status err"; status.textContent = "Cochez la case pour que nous puissions vous écrire."; return; }
       var btn = form.querySelector("button"), label = btn.textContent; btn.disabled = true; btn.textContent = "Envoi…";
       try {
         var profil = form.profil.value;
-        var res = await fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
-          body: JSON.stringify({ profil: profil, nom: document.getElementById("w-nom").value.trim() || null,
-            structure: profil === "etablissement" ? (document.getElementById("w-structure").value.trim() || null) : null,
-            ville: ville, email: email, consentement: true }) });
-        if (!res.ok && res.status !== 409) throw new Error(String(res.status));
+        var res = await fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ profil: profil, nom: document.getElementById("w-nom").value.trim(),
+            structure: profil === "etablissement" ? document.getElementById("w-structure").value.trim() : "",
+            ville: ville, email: email, consentement: true,
+            offre_pilote: profil === "etablissement" && document.getElementById("w-pilote").checked,
+            site_web: document.getElementById("w-site").value }) });
+        var r = await res.json().catch(function () { return {}; });
+        if (!res.ok) throw new Error(String(res.status));
         form.reset(); majProfil();
         status.className = "status ok";
-        status.textContent = res.status === 409 ? "Vous êtes déjà inscrit sur la liste d'attente." : "C'est noté ! Nous vous écrirons le 1er janvier 2027.";
+        if (r.statut === "deja") { status.textContent = "Vous êtes déjà inscrit sur la liste d'attente."; return; }
+        var msg = "C'est noté ! " + (r.email_envoye ? "Un e-mail de confirmation vient de vous être envoyé." : "Nous vous écrirons le 1er janvier 2027.");
+        if (r.pilote) msg += r.pilote.obtenue
+          ? " Offre pilote : votre place est réservée. Il reste " + r.pilote.restantes + " place" + (r.pilote.restantes > 1 ? "s" : "") + " sur " + r.pilote.places + "."
+          : " Offre pilote : les " + r.pilote.places + " places sont prises, vous êtes sur sa liste d'attente.";
+        status.textContent = msg;
       } catch (err) {
         status.className = "status err"; status.textContent = "L'envoi n'a pas fonctionné. Réessayez, ou écrivez à support.flexbridge@gmail.com.";
       } finally { btn.disabled = false; btn.textContent = label; }

@@ -179,9 +179,9 @@
   // Langue : anglais par défaut, français si le navigateur est en français ou si la personne l'a choisi.
   const MSG = {
     en: { invalid: "Enter your city and a valid email address.", consent: "Tick the box so we can email you.", sending: "Sending…",
-          ok: "You're on the list. We'll email you when KFIT launches near you.", dup: "You're already on the list.", fail: "That didn't work. Try again, or email supportkfit@gmail.com." },
+          ok: "You're on the list. We'll email you when KFIT launches near you.", okMail: "You're on the list. A confirmation email is on its way.", dup: "You're already on the list.", fail: "That didn't work. Try again, or email supportkfit@gmail.com." },
     fr: { invalid: "Indique ta ville et une adresse e-mail valide.", consent: "Coche la case pour qu'on puisse t'écrire.", sending: "Envoi…",
-          ok: "C'est noté. On t'écrit dès que KFIT ouvre près de chez toi.", dup: "Tu es déjà inscrit·e.", fail: "L'envoi n'a pas fonctionné. Réessaie, ou écris à supportkfit@gmail.com." },
+          ok: "C'est noté. On t'écrit dès que KFIT ouvre près de chez toi.", okMail: "C'est noté. Un e-mail de confirmation vient de t'être envoyé.", dup: "Tu es déjà inscrit·e.", fail: "L'envoi n'a pas fonctionné. Réessaie, ou écris à supportkfit@gmail.com." },
   };
   let saved = null;
   try { saved = localStorage.getItem("kfit-lang"); } catch {}
@@ -197,7 +197,7 @@
   document.querySelectorAll("[data-set-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.setLang)));
   setLang(lang);
 
-  const API = "https://kdzwlzdnxngnnracwphz.supabase.co/rest/v1/site_leads";
+  const API = "https://kdzwlzdnxngnnracwphz.supabase.co/functions/v1/waitlist"; // enregistre et envoie l'e-mail de confirmation
   const KEY = "sb_publishable_DtoehLwY1u1QZrOSyrP8sg_zdiD8aGC"; // clé publique par conception
   const form = document.getElementById("wait");
   const status = document.getElementById("status");
@@ -213,13 +213,14 @@
     try {
       const res = await fetch(API, {
         method: "POST",
-        headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
-        body: JSON.stringify({ site: "kfit-ca", role: form.role.value, name: document.getElementById("name").value.trim() || null,
-          email, city, lang, consent: true }),
+        headers: { apikey: KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ site: "kfit-ca", role: form.role.value, name: document.getElementById("name").value.trim(),
+          email, city, lang, consent: true, website: document.getElementById("website").value }),
       });
-      if (!res.ok && res.status !== 409) throw new Error(String(res.status));
+      const r = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(String(res.status));
       form.reset();
-      status.className = "status ok"; status.textContent = res.status === 409 ? m.dup : m.ok;
+      status.className = "status ok"; status.textContent = r.status === "duplicate" ? m.dup : (r.email_sent ? m.okMail : m.ok);
     } catch {
       status.className = "status err"; status.textContent = m.fail;
     } finally { btn.disabled = false; btn.textContent = label; }

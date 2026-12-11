@@ -274,9 +274,9 @@
   </div>
 </footer>
 <script>
-  // Liste d'attente KFIT France : même table que kfitai.com (base KFIT hébergée à Paris). Clé publique par conception.
+  // Liste d'attente KFIT France : la fonction « waitlist » enregistre (base KFIT à Paris) et envoie l'e-mail de confirmation. Clé publique par conception.
   (function () {
-    var API = "https://kdzwlzdnxngnnracwphz.supabase.co/rest/v1/site_leads";
+    var API = "https://kdzwlzdnxngnnracwphz.supabase.co/functions/v1/waitlist";
     var KEY = "sb_publishable_DtoehLwY1u1QZrOSyrP8sg_zdiD8aGC";
     var form = document.getElementById("wait"), status = document.getElementById("status");
     form.addEventListener("submit", async function (e) {
@@ -288,11 +288,14 @@
       if (!document.getElementById("consent").checked) { status.className = "status err"; status.textContent = "Coche la case pour qu'on puisse t'écrire."; return; }
       var btn = form.querySelector("button"), label = btn.textContent; btn.disabled = true; btn.textContent = "Envoi…";
       try {
-        var res = await fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
-          body: JSON.stringify({ site: "kfit-fr", role: form.role.value, name: document.getElementById("name").value.trim() || null, email: email, city: city, lang: "fr", consent: true }) });
-        if (!res.ok && res.status !== 409) throw new Error(String(res.status));
+        var res = await fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ site: "kfit-fr", role: form.role.value, name: document.getElementById("name").value.trim(), email: email, city: city, lang: "fr", consent: true,
+            website: document.getElementById("website").value }) });
+        var r = await res.json().catch(function () { return {}; });
+        if (!res.ok) throw new Error(String(res.status));
         form.reset();
-        status.className = "status ok"; status.textContent = res.status === 409 ? "Tu es déjà inscrit·e." : "C'est noté ! On t'écrit dès la sortie de KFIT.";
+        status.className = "status ok";
+        status.textContent = r.status === "duplicate" ? "Tu es déjà inscrit·e." : "C'est noté ! " + (r.email_sent ? "Un e-mail de confirmation vient de t'être envoyé." : "On t'écrit dès la sortie de KFIT.");
       } catch (err) {
         status.className = "status err"; status.textContent = "L'envoi n'a pas fonctionné. Réessaie, ou écris à supportkfit@gmail.com.";
       } finally { btn.disabled = false; btn.textContent = label; }
