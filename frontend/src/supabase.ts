@@ -52,7 +52,9 @@ const secureChunkedStorage = {
 export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {
     storage: Platform.OS === "web" ? (AsyncStorage as any) : secureChunkedStorage,
-    storageKey: "kfit-auth",
+    // La clé de rangement contient l'identifiant du projet : une session ouverte sur un autre projet
+    // Supabase (par exemple l'ancien projet aux États-Unis) n'est jamais réutilisée, il faut se reconnecter.
+    storageKey: `kfit-auth-${new URL(SUPABASE_URL).hostname.split(".")[0]}`,
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: false,
