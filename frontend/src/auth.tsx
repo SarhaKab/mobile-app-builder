@@ -13,6 +13,7 @@ import { getGoal, setGoal } from "@/src/client-data";
 import { isMarket, MarketCode, storedMarket } from "@/src/country";
 import { Goal } from "@/src/home";
 import { Lang, LANGS, useI18n } from "@/src/i18n";
+import { TERMS_VERSION } from "@/src/legal";
 import { supabase } from "@/src/supabase";
 
 export type Role = "client" | "coach" | "support" | "admin";
@@ -27,7 +28,7 @@ export type RegisterResult = "signed_in" | "confirm_email";
 
 // Codes d'erreur traduits dans i18n (clés authErr_*).
 export type AuthErrorCode = "invalid_credentials" | "email_not_confirmed" | "user_already_exists"
-  | "weak_password" | "rate_limited" | "email_invalid" | "network" | "unknown";
+  | "weak_password" | "same_password" | "rate_limited" | "email_invalid" | "network" | "unknown";
 
 export class AuthError extends Error {
   code: AuthErrorCode;
@@ -37,12 +38,13 @@ export class AuthError extends Error {
   }
 }
 
-function toAuthError(e: any): AuthError {
+export function toAuthError(e: any): AuthError {
   const code: string = e?.code ?? "";
   if (code === "invalid_credentials") return new AuthError("invalid_credentials");
   if (code === "email_not_confirmed") return new AuthError("email_not_confirmed");
   if (code === "user_already_exists" || code === "email_exists") return new AuthError("user_already_exists");
   if (code === "weak_password") return new AuthError("weak_password");
+  if (code === "same_password") return new AuthError("same_password");
   // Adresse refusée par Supabase (domaine inexistant ou de test, format invalide).
   if (code === "email_address_invalid" || code === "validation_failed") return new AuthError("email_invalid");
   // Aucune réponse du serveur : seul cas où l'on parle de connexion à l'utilisateur.
@@ -128,7 +130,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Le pays choisi (ou détecté) sur l'écran d'accueil est enregistré dans le profil.
     const market = await storedMarket();
     const { data, error } = await supabase.auth.signUp({
-      email, password, options: { data: { full_name: name, lang, market } },
+      email, password, options: { data: { full_name: name, lang, market, terms_version: TERMS_VERSION } },
     });
     if (error) throw toAuthError(error);
     // Adresse déjà utilisée : Supabase renvoie un utilisateur factice sans identité.

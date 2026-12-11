@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "KFIT",
+    "NSLocationWhenInUseUsageDescription": "KFIT utilise votre position, uniquement à votre demande, pour trouver des coachs près de vous ou définir votre zone d'intervention.",
+    "NSPhotoLibraryUsageDescription": "KFIT accède à vos vidéos et documents uniquement lorsque vous choisissez d'en envoyer un depuis votre espace coach."
+  }
+}

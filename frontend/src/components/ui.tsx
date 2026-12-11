@@ -117,7 +117,7 @@ export function StackHeader({ title, right }: { title: string; right?: ReactNode
   const insets = useSafeAreaInsets();
   return (
     <View style={[s.header, { paddingTop: insets.top + spacing.sm }]}>
-      <Pressable testID="header-back-button" onPress={() => router.back()} style={s.iconBtn} hitSlop={8}>
+      <Pressable testID="header-back-button" onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} style={s.iconBtn} hitSlop={8}>
         <Ionicons name="chevron-back" size={22} color={colors.onSurface} />
       </Pressable>
       <Text style={s.headerTitle} numberOfLines={1}>{title}</Text>

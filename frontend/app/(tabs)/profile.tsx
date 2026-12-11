@@ -1,13 +1,16 @@
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { Image } from "expo-image";
+import { useRouter } from "expo-router";
 import { useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAuth } from "@/src/auth";
 import { GOALS } from "@/src/home";
 import { Button, Chips } from "@/src/components/ui";
 import { detectMarket, MARKETS } from "@/src/country";
+import { confirmAsync, inform } from "@/src/dialogs";
+import { deleteMyAccount } from "@/src/safety";
 import { Lang, TKey, useI18n } from "@/src/i18n";
 import { usesNativeTabs } from "@/src/navigation";
 import { makeStyles, radius, spacing, useTheme } from "@/src/theme";
@@ -19,8 +22,26 @@ export default function Profile() {
   const { user, updateProfile, logout } = useAuth();
   const insets = useSafeAreaInsets();
   const [out, setOut] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const router = useRouter();
   const bottomChrome = usesNativeTabs ? insets.bottom : 0;
   if (!user) return null;
+
+  // Suppression du compte (exigence App Store / Google Play) : confirmation explicite, puis déconnexion.
+  const removeAccount = async () => {
+    const ok = await confirmAsync(t("deleteTitle"), t("deleteWarning"), t("deleteConfirm"), t("cancel"), true);
+    if (!ok) return;
+    setDeleting(true);
+    try {
+      await deleteMyAccount();
+      inform(t("deleteDoneTitle"), t("deleteDone"));
+      await logout();
+    } catch (e: any) {
+      inform(t("deleteTitle"), t(`delErr_${e?.message ?? "failed"}` as TKey) || t("delErr_failed"));
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   return (
     <View style={s.root} testID="profile-screen">
@@ -49,6 +70,20 @@ export default function Profile() {
         </View>
         <Button testID="profile-logout-button" variant="secondary" icon="log-out-outline" title={t("logout")} loading={out}
           onPress={async () => { setOut(true); await logout(); }} />
+        <View style={s.links}>
+          <Pressable testID="profile-blocked" onPress={() => router.push("/blocked")} style={s.link}>
+            <Ionicons name="ban-outline" size={18} color={colors.muted} />
+            <Text style={s.linkText}>{t("blockedTitle")}</Text>
+          </Pressable>
+          <Pressable testID="profile-legal" onPress={() => router.push("/legal")} style={s.link}>
+            <Ionicons name="document-text-outline" size={18} color={colors.muted} />
+            <Text style={s.linkText}>{t("legalTitle")}</Text>
+          </Pressable>
+          <Pressable testID="profile-delete-account" onPress={removeAccount} disabled={deleting} style={s.link}>
+            <Ionicons name="trash-outline" size={18} color={colors.error} />
+            <Text style={[s.linkText, { color: colors.error }]}>{deleting ? t("deleting") : t("deleteTitle")}</Text>
+          </Pressable>
+        </View>
         <Text style={s.brand}>KFIT · {t("by")}</Text>
       </ScrollView>
     </View>
@@ -69,6 +104,9 @@ const useStyles = makeStyles((c) => ({
   row: { flexDirection: "row", alignItems: "center", gap: spacing.md, paddingHorizontal: spacing.md, minHeight: 56 },
   rowText: { flex: 1, color: c.onSurface, fontSize: 15 },
   secure: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
+  links: { gap: 2, marginTop: spacing.sm },
+  link: { flexDirection: "row", alignItems: "center", gap: spacing.sm, minHeight: 44 },
+  linkText: { color: c.onSurfaceSecondary, fontSize: 14 },
   secureText: { color: c.muted, fontSize: 13 },
   brand: { color: c.muted, fontSize: 11, letterSpacing: 3, textAlign: "center" },
 }));

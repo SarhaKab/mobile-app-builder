@@ -19,6 +19,7 @@ export type Program = {
 export type Video = {
   id: string; program_id: string | null; position: number; title: L10n; description: L10n; duration_seconds: number | null;
   level: Level | null; goal: Goal | null; storage_path: string | null; is_premium: boolean; is_published: boolean;
+  coach_id?: string | null;
   program?: { title: L10n; cover_path: string | null } | null;
   coach?: { display_name: string } | null;   // vidéo proposée par un coach partenaire
 };
@@ -100,7 +101,7 @@ function unwrap<T>({ data, error }: { data: T | null; error: { message: string }
 }
 
 const PROGRAM_COLS = "id,slug,title,description,goal,level,weeks,cover_path,is_premium,is_published";
-const VIDEO_COLS = "id,program_id,position,title,description,duration_seconds,level,goal,storage_path,is_premium,is_published";
+const VIDEO_COLS = "id,program_id,position,title,description,duration_seconds,level,goal,storage_path,is_premium,is_published,coach_id";
 const EXERCISE_COLS = "id,slug,name,instructions,muscle_groups,equipment,level,is_published,media_path,level_variants";
 
 // `all` = inclure les contenus non publiés (administration ; refusé par la base aux autres rôles).

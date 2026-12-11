@@ -49,6 +49,7 @@ export function useMenuSections(): Section[] {
     sections.push({ title: "menuTeam", entries: [
       { icon: "shield-checkmark-outline", label: "adminCoaches", href: "/admin/coaches" },
       { icon: "film-outline", label: "adminVideos", href: "/admin/videos" },
+      { icon: "flag-outline", label: "adminReports", href: "/admin/reports" },
       ...(user.role === "admin" ? [{ icon: "settings-outline" as IconName, label: "adminContent" as TKey, href: "/admin" }] : []),
     ] });
   }
@@ -57,6 +58,8 @@ export function useMenuSections(): Section[] {
     { icon: "notifications-outline", label: "notificationsTitle", href: "/notifications" },
     { icon: "lock-closed-outline", label: "privacyTitle", href: "/privacy" },
     { icon: "id-card-outline", label: "contactTitle", href: "/contact" },
+    { icon: "help-circle-outline", label: "helpTitle", href: "/assistance" },
+    { icon: "document-text-outline", label: "legalTitle", href: "/legal" },
   ] });
   return sections;
 }

@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAuth } from "@/src/auth";
 import { CoachResult, searchCoaches } from "@/src/booking-data";
+import { ReportSheet } from "@/src/components/report-sheet";
 import { formatMoney } from "@/src/coach";
 import { ConsentCard, useConsent } from "@/src/components/consent";
 import { Button, ErrorText, StackHeader } from "@/src/components/ui";
@@ -28,6 +29,7 @@ export default function FindCoach() {
   const [err, setErr] = useState<string | null>(null);
   const [pos, setPos] = useState<{ lat: number; lng: number } | null>(null);
   const [coaches, setCoaches] = useState<CoachResult[] | null>(null);
+  const [reporting, setReporting] = useState<CoachResult | null>(null);
   const market = user?.market || "fr";
 
   const locate = async () => {
@@ -88,9 +90,15 @@ export default function FindCoach() {
                       {c.rating_count > 0 ? ` · ★ ${c.rating_avg}` : ""}
                     </Text>
                   </View>
+                  <Pressable testID={`coach-report-${c.coach_id}`} accessibilityLabel={t("reportTitle")} onPress={() => setReporting(c)} hitSlop={8} style={{ padding: 6 }}>
+                    <Ionicons name="flag-outline" size={18} color={colors.muted} />
+                  </Pressable>
                   <Ionicons name="chevron-forward" size={18} color={colors.muted} />
                 </Pressable>
               ))}
+              <ReportSheet target={reporting ? { type: "coach", id: reporting.coach_id, name: reporting.display_name } : null}
+                onClose={() => setReporting(null)}
+                onBlocked={(id) => setCoaches((list) => list?.filter((x) => x.coach_id !== id) ?? null)} />
             </>
           )}
       </ScrollView>

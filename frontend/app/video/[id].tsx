@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAuth } from "@/src/auth";
 import { Button, ErrorText, FavoriteButton, SectionTitle, StackHeader } from "@/src/components/ui";
+import { ReportSheet } from "@/src/components/report-sheet";
 import { VideoPlayer } from "@/src/components/video-player";
 import { completeVideo, getVideo, listHistory, loc, minutesOf, Video, VideoExercise, videoExercises } from "@/src/home";
 import { TKey, useI18n } from "@/src/i18n";
@@ -23,6 +24,7 @@ export default function VideoDetail() {
   const [state, setState] = useState<{ v: Video | null; exercises: VideoExercise[]; times: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(false);
+  const [reporting, setReporting] = useState(false);
 
   useFocusEffect(useCallback(() => {
     if (!user) return;
@@ -40,7 +42,16 @@ export default function VideoDetail() {
   const v = state?.v;
   return (
     <View style={s.root} testID="video-detail-screen">
-      <StackHeader title={v ? loc(v.title, lang) : ""} right={v ? <FavoriteButton type="video" id={v.id} /> : undefined} />
+      <StackHeader title={v ? loc(v.title, lang) : ""} right={v ? (
+        <View style={{ flexDirection: "row", alignItems: "center" }}>
+          <Pressable testID="video-report" accessibilityLabel={t("reportTitle")} onPress={() => setReporting(true)} hitSlop={8} style={{ padding: 8 }}>
+            <Ionicons name="flag-outline" size={20} color={colors.muted} />
+          </Pressable>
+          <FavoriteButton type="video" id={v.id} />
+        </View>
+      ) : undefined} />
+      <ReportSheet target={reporting && v ? { type: "video", id: v.id, name: loc(v.title, lang), coachId: v.coach_id ?? undefined } : null}
+        onClose={() => setReporting(false)} />
       {!state ? <ActivityIndicator color={colors.brandPrimary} style={{ marginTop: 40 }} /> : !v ? (
         <Text style={s.missing} testID="video-missing">{err ? t("error") : t("notFound")}</Text>
       ) : (

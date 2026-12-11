@@ -15,7 +15,9 @@ import { useTheme } from "@/src/theme";
 
 LogBox.ignoreAllLogs(true);
 
-const PUBLIC = ["welcome", "login"];
+const PUBLIC = ["welcome", "login", "forgot-password"];
+// Pages ouvertes à tous, connecté ou non (liens donnés aux stores, lien du mot de passe oublié) : aucune redirection.
+const OPEN = ["legal", "confidentialite", "assistance", "reset-password"];
 
 function Gate() {
   const { user } = useAuth();
@@ -25,6 +27,7 @@ function Gate() {
 
   useEffect(() => {
     if (user === undefined) return;
+    if (OPEN.includes(segments[0] ?? "")) return;
     const inPublic = PUBLIC.includes(segments[0] ?? "");
     if (!user && !inPublic) router.replace("/welcome");
     else if (user && (inPublic || !segments[0])) router.replace("/(tabs)");

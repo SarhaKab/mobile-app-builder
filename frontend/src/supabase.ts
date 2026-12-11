@@ -66,3 +66,6 @@ if (Platform.OS !== "web") {
     else supabase.auth.stopAutoRefresh();
   });
 }
+
+/** Adresse publique du site KFIT (liens des e-mails : mot de passe oublié, retours de paiement). */
+export const WEB_URL = (process.env.EXPO_PUBLIC_WEB_URL ?? "https://mobile-app-builder-zeta.vercel.app").replace(/\/+$/, "");

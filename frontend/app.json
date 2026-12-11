@@ -9,14 +9,35 @@
     "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.flexbridge.kfit"
+      "bundleIdentifier": "com.flexbridge.kfit",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDisplayName": "KFIT",
+        "CFBundleAllowMixedLocalizations": true
+      },
+      "privacyManifests": {
+        "NSPrivacyTracking": false,
+        "NSPrivacyAccessedAPITypes": [
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "CA92.1"
+            ]
+          }
+        ]
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#0B0B0B"
       },
-      "package": "com.flexbridge.kfit"
+      "package": "com.flexbridge.kfit",
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA",
+        "android.permission.ACCESS_BACKGROUND_LOCATION"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -44,7 +65,9 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "KFIT accède à vos vidéos uniquement lorsque vous choisissez d'en proposer une depuis votre espace coach."
+          "photosPermission": "KFIT accède à vos vidéos uniquement lorsque vous choisissez d'en proposer une depuis votre espace coach.",
+          "cameraPermission": false,
+          "microphonePermission": false
         }
       ],
       [
@@ -56,6 +79,12 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "owner": "sk.t7",
+    "locales": {
+      "fr": "./locales/fr.json",
+      "en": "./locales/en.json",
+      "es": "./locales/es.json"
     }
   }
 }
