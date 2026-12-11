@@ -26,18 +26,23 @@ export function useMenuSections(): Section[] {
   const sections: Section[] = [
     { title: "menuMySpace", entries: [
       { icon: "home-outline", label: "home", href: "/(tabs)" },
+      ...(!staff ? [{ icon: "search-outline" as IconName, label: "findCoach" as TKey, href: "/find-coach" }] : []),
+      { icon: "calendar-outline", label: "bookingsTitle", href: "/booking" },
       { icon: "barbell-outline", label: "training", href: "/(tabs)/training" },
       { icon: "sparkles-outline", label: "coachTitle", href: "/(tabs)/coach" },
       { icon: "nutrition-outline", label: "nutritionTitle", href: "/nutrition" },
       { icon: "stats-chart-outline", label: "progressTitle", href: "/progress" },
-      { icon: "calendar-outline", label: "bookingsTitle", href: "/booking" },
       { icon: "time-outline", label: "workoutHistory", href: "/history" },
     ] },
   ];
   if (!staff) {
     sections.push({ title: "menuPro", entries: [
       { icon: "briefcase-outline", label: user.role === "coach" ? "proSpace" : "becomeCoach", href: "/pro" },
-      ...(user.role === "coach" ? [{ icon: "film-outline" as IconName, label: "myVideos" as TKey, href: "/pro/videos" }] : []),
+      ...(user.role === "coach" ? [
+        { icon: "flash-outline" as IconName, label: "missionsTitle" as TKey, href: "/pro/missions" },
+        { icon: "alarm-outline" as IconName, label: "proStepAvailability" as TKey, href: "/pro/availability" },
+        { icon: "film-outline" as IconName, label: "myVideos" as TKey, href: "/pro/videos" },
+      ] : []),
     ] });
   } else {
     sections.push({ title: "menuTeam", entries: [

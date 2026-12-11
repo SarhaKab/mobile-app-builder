@@ -28,6 +28,7 @@ export async function markAllRead(userId: string) {
 export function notificationTarget(n: Notification): string | null {
   if (n.kind === "coach_status") return "/pro";
   if (n.kind === "video_review") return "/pro/videos";
+  if (n.kind === "mission_offer") return "/pro/missions";
   if (n.kind === "booking_confirmed" || n.kind === "booking_cancelled") return "/booking";
   return null;
 }

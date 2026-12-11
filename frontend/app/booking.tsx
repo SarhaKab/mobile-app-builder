@@ -1,43 +1,59 @@
 import Ionicons from "@react-native-vector-icons/ionicons";
-import { useFocusEffect } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAuth } from "@/src/auth";
+import { cancelRequest, CoachBooking, listCoachBookings, listOpenRequests, PendingRequest } from "@/src/booking-data";
 import { Booking, cancelBooking, formatDateTime, listMyBookings } from "@/src/client-data";
 import { formatMoney } from "@/src/coach";
-import { ErrorText, SectionTitle, StackHeader } from "@/src/components/ui";
+import { Button, ErrorText, SectionTitle, StackHeader } from "@/src/components/ui";
 import { TKey, useI18n } from "@/src/i18n";
 import { makeStyles, radius, spacing, useTheme } from "@/src/theme";
 
-// Mes séances — réservations KFIT ON DEMAND du client (table bookings).
-// Remplace l'ancien écran de créneaux fixes de l'ancien serveur. La recherche d'un coach et la
-// demande de séance arrivent avec l'étape suivante de KFIT ON DEMAND : rien n'est simulé ici.
+// Mes séances — réservations KFIT ON DEMAND (table bookings).
+// Client : trouver un coach, demandes en attente, séances. Coach : en plus, les séances avec ses clients.
 export default function MySessions() {
   const s = useStyles();
   const { colors } = useTheme();
   const { t, lang } = useI18n();
   const { user } = useAuth();
+  const router = useRouter();
   const insets = useSafeAreaInsets();
+  const isCoach = user?.role === "coach";
+  const isStaff = user?.role === "admin" || user?.role === "support";
   const [list, setList] = useState<Booking[] | null>(null);
+  const [pending, setPending] = useState<PendingRequest[]>([]);
+  const [coachList, setCoachList] = useState<CoachBooking[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   const load = useCallback(async () => {
     if (!user) return;
-    try { setList(await listMyBookings(user.user_id)); } catch { setList((l) => l ?? []); setMsg({ ok: false, text: t("error") }); }
-  }, [user, t]);
+    try {
+      const [mine, open, asCoach] = await Promise.all([
+        listMyBookings(user.user_id),
+        listOpenRequests(user.user_id),
+        isCoach ? listCoachBookings(user.user_id) : Promise.resolve([] as CoachBooking[]),
+      ]);
+      setList(mine); setPending(open); setCoachList(asCoach);
+    } catch {
+      setList((l) => l ?? []); setMsg({ ok: false, text: t("error") });
+    }
+  }, [user, isCoach, t]);
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
-  const cancel = async (b: Booking) => {
-    setBusy(b.id); setMsg(null);
-    try { await cancelBooking(b.id); await load(); setMsg({ ok: true, text: t("sessionCancelled") }); }
+  const act = async (id: string, fn: () => Promise<unknown>, okKey: TKey) => {
+    setBusy(id); setMsg(null);
+    try { await fn(); await load(); setMsg({ ok: true, text: t(okKey) }); }
     catch { setMsg({ ok: false, text: t("error") }); } finally { setBusy(null); }
   };
 
   const now = Date.now();
-  const upcoming = (list ?? []).filter((b) => ["confirmed", "in_progress"].includes(b.status) && new Date(b.ends_at).getTime() > now).reverse();
+  const isUpcoming = (b: { status: string; ends_at: string }) =>
+    ["confirmed", "in_progress"].includes(b.status) && new Date(b.ends_at).getTime() > now;
+  const upcoming = (list ?? []).filter(isUpcoming).reverse();
   const past = (list ?? []).filter((b) => !upcoming.includes(b));
 
   const row = (b: Booking) => (
@@ -51,7 +67,25 @@ export default function MySessions() {
         {b.duration_minutes} {t("minutes")}{b.coach?.display_name ? ` · ${t("withCoach")} ${b.coach.display_name}` : ""} · {formatMoney(b.session_price_cents, b.currency)}
       </Text>
       {b.status === "confirmed" && new Date(b.starts_at).getTime() > now && (
-        <Pressable testID={`booking-cancel-${b.id}`} onPress={() => cancel(b)} disabled={busy !== null} style={s.action}>
+        <Pressable testID={`booking-cancel-${b.id}`} onPress={() => act(b.id, () => cancelBooking(b.id), "sessionCancelled")} disabled={busy !== null} style={s.action}>
+          {busy === b.id ? <ActivityIndicator color={colors.error} /> : <Text style={s.cancel}>{t("cancelSession")}</Text>}
+        </Pressable>
+      )}
+    </View>
+  );
+
+  const coachRow = (b: CoachBooking) => (
+    <View key={b.id} style={s.card} testID={`coach-booking-${b.id}`}>
+      <View style={s.head}>
+        <Ionicons name="person-outline" size={20} color={colors.brandPrimary} />
+        <Text style={s.when}>{formatDateTime(b.starts_at, lang)}</Text>
+        <Text style={s.status}>{t(`bk_${b.status}` as TKey)}</Text>
+      </View>
+      <Text style={s.meta}>
+        {t("clientLabel")} : {b.client?.full_name || "—"} · {b.duration_minutes} {t("minutes")} · {formatMoney(b.session_price_cents, b.currency)}
+      </Text>
+      {b.status === "confirmed" && new Date(b.starts_at).getTime() > now && (
+        <Pressable testID={`coach-booking-cancel-${b.id}`} onPress={() => act(b.id, () => cancelBooking(b.id), "sessionCancelled")} disabled={busy !== null} style={s.action}>
           {busy === b.id ? <ActivityIndicator color={colors.error} /> : <Text style={s.cancel}>{t("cancelSession")}</Text>}
         </Pressable>
       )}
@@ -64,7 +98,27 @@ export default function MySessions() {
       {!list ? <ActivityIndicator color={colors.brandPrimary} style={{ marginTop: 40 }} /> : (
         <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + spacing.lg }]}>
           {msg && (msg.ok ? <Text style={s.ok}>{msg.text}</Text> : <ErrorText msg={msg.text} />)}
-          {list.length === 0 ? (
+          {!isStaff && (
+            <Button testID="bookings-find-coach" icon="search-outline" title={t("findCoach")} onPress={() => router.push("/find-coach" as any)} />
+          )}
+
+          {pending.length > 0 && <SectionTitle>{t("pendingRequests")}</SectionTitle>}
+          {pending.map((r) => (
+            <View key={r.id} style={s.card} testID={`request-${r.id}`}>
+              <View style={s.head}>
+                <Ionicons name="hourglass-outline" size={20} color={colors.warning} />
+                <Text style={s.when}>{formatDateTime(r.starts_at, lang)}</Text>
+              </View>
+              <Text style={s.meta}>
+                {r.duration_minutes} {t("minutes")}{r.preferred_coach?.display_name ? ` · ${t("withCoach")} ${r.preferred_coach.display_name}` : ""} · {t("waitingCoach")}
+              </Text>
+              <Pressable testID={`request-cancel-${r.id}`} onPress={() => act(r.id, () => cancelRequest(r.id), "requestCancelled")} disabled={busy !== null} style={s.action}>
+                {busy === r.id ? <ActivityIndicator color={colors.error} /> : <Text style={s.cancel}>{t("cancelRequest")}</Text>}
+              </Pressable>
+            </View>
+          ))}
+
+          {list.length === 0 && pending.length === 0 ? (
             <View style={s.empty} testID="bookings-empty">
               <Ionicons name="calendar-clear-outline" size={40} color={colors.muted} />
               <Text style={s.emptyText}>{t("bookingsEmpty")}</Text>
@@ -76,6 +130,13 @@ export default function MySessions() {
               {upcoming.map(row)}
               {past.length > 0 && <SectionTitle>{t("bookingsPast")}</SectionTitle>}
               {past.map(row)}
+            </>
+          )}
+
+          {isCoach && (
+            <>
+              <SectionTitle>{t("coachSessionsTitle")}</SectionTitle>
+              {coachList.length === 0 ? <Text style={s.meta} testID="coach-bookings-empty">{t("coachSessionsEmpty")}</Text> : coachList.map(coachRow)}
             </>
           )}
         </ScrollView>

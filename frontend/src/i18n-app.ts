@@ -1,5 +1,6 @@
 // Textes ajoutés lors de la sortie d'Emergent : consentements, IA, réservations, confidentialité.
-// Fusionnés dans les dictionnaires de src/i18n.tsx.
+// Fusionnés dans les dictionnaires de src/i18n.tsx. Les textes de réservation (src/i18n-book.ts) sont ajoutés à la fin.
+import { bookEn, bookEs, bookFr } from "@/src/i18n-book";
 
 export const appEn = {
   consent_ai_assistant_title: "Before chatting with the KFIT assistant",
@@ -25,6 +26,7 @@ export const appEn = {
   bk_confirmed: "Confirmed", bk_in_progress: "In progress", bk_completed: "Completed", bk_cancelled_by_client: "Cancelled by you",
   bk_cancelled_by_coach: "Cancelled by the coach", bk_cancelled_by_admin: "Cancelled by KFIT", bk_no_show: "No-show", bk_disputed: "Under review",
   cancelSession: "Cancel this session", sessionCancelled: "Session cancelled", withCoach: "with",
+  ...bookEn,
 };
 
 export type AppDict = typeof appEn;
@@ -53,6 +55,7 @@ export const appEs: AppDict = {
   bk_confirmed: "Confirmada", bk_in_progress: "En curso", bk_completed: "Realizada", bk_cancelled_by_client: "Cancelada por ti",
   bk_cancelled_by_coach: "Cancelada por el coach", bk_cancelled_by_admin: "Cancelada por KFIT", bk_no_show: "Ausencia", bk_disputed: "En revisión",
   cancelSession: "Cancelar esta sesión", sessionCancelled: "Sesión cancelada", withCoach: "con",
+  ...bookEs,
 };
 
 export const appFr: AppDict = {
@@ -79,4 +82,5 @@ export const appFr: AppDict = {
   bk_confirmed: "Confirmée", bk_in_progress: "En cours", bk_completed: "Réalisée", bk_cancelled_by_client: "Annulée par vous",
   bk_cancelled_by_coach: "Annulée par le coach", bk_cancelled_by_admin: "Annulée par KFIT", bk_no_show: "Absence", bk_disputed: "En cours d'examen",
   cancelSession: "Annuler cette séance", sessionCancelled: "Séance annulée", withCoach: "avec",
+  ...bookFr,
 };

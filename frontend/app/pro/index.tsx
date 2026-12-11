@@ -140,6 +140,13 @@ export default function ProSpace() {
           )}
         </View>
 
+        {coach.status === "approved" && (
+          <>
+            <Button testID="pro-missions-link" icon="flash-outline" title={t("missionsTitle")} onPress={() => router.push("/pro/missions" as any)} />
+            <Button testID="pro-sessions-link" variant="secondary" icon="calendar-outline" title={t("bookingsTitle")} onPress={() => router.push("/booking" as any)} />
+          </>
+        )}
+
         <View style={s.group}>
           {STEPS.map((step, i) => {
             const todo = step.needs(missing);
@@ -169,7 +176,7 @@ export default function ProSpace() {
 
         {coach.status === "approved" && (
           <>
-            <Button testID="pro-videos-link" icon="film-outline" title={t("myVideos")} onPress={() => router.push("/pro/videos" as any)} />
+            <Button testID="pro-videos-link" variant="secondary" icon="film-outline" title={t("myVideos")} onPress={() => router.push("/pro/videos" as any)} />
             {coach.is_paused && <Text style={s.meta} testID="pro-paused-note">{t("proPausedNote")}</Text>}
             <Button testID="pro-pause-button" variant="secondary" icon={coach.is_paused ? "play-outline" : "pause-outline"}
               title={t(coach.is_paused ? "proResume" : "proPause")} loading={busy}
