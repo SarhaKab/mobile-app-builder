@@ -6,7 +6,7 @@ import { Lang } from "@/src/i18n";
 import { supabase } from "@/src/supabase";
 
 // Version du texte de certification des droits affiché au coach. À changer si le texte change.
-export const RIGHTS_VERSION = "2026-12-v1";
+export const RIGHTS_VERSION = "2026-12-v2";
 export const MAX_VIDEO_BYTES = 300 * 1024 * 1024;   // identique à la limite du stockage « videos »
 export const MAX_VIDEO_SECONDS = 20 * 60;
 export const VIDEO_EXTENSIONS = ["mp4", "mov", "m4v"];

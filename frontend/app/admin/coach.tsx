@@ -16,7 +16,7 @@ import { makeStyles, radius, spacing, useTheme } from "@/src/theme";
 type Decision = "approved" | "documents_missing" | "rejected" | "suspended";
 type FileData = { coach: CoachProfile; docs: CoachDocument[]; slots: Slot[]; area: ServiceArea | null; missing: string[] };
 
-// Administration T7 CORP — examen d'un dossier coach.
+// Administration FlexBridge — examen d'un dossier coach.
 // La vérification professionnelle est humaine : la personne ouvre chaque pièce, l'approuve ou la refuse,
 // puis rend une décision motivée. La base journalise la décision et notifie le coach.
 export default function AdminCoachFile() {

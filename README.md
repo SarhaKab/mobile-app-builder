@@ -1,6 +1,6 @@
 # KFIT — TRAIN SMARTER. LIVE STRONGER.
 
-Application mobile KFIT, propriété exclusive de **T7 CORP**. Lancement pilote : Tulum (Mexique).
+Application mobile KFIT, propriété exclusive de **FlexBridge**. Marché prioritaire : France (puis Tulum, Mexique).
 
 Depuis décembre 2026, le projet n'utilise plus Emergent : l'application est une app **Expo / React Native**
 (`frontend/`) branchée directement sur **Supabase** (`supabase/`), sans autre serveur.

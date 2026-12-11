@@ -47,3 +47,7 @@ User choices: Programs + AI Nutrition + Progress + AI Coach + Tulum coaching boo
 - Progress, goal, dashboard and "My sessions" read Supabase directly; explicit consents (ai_assistant, health_data) + Privacy screen.
 - App identifier changed to com.t7corp.kfit (before any store submission).
 - Testing without Emergent: Vercel web preview (frontend/vercel.json) and Expo EAS builds later. See README.md.
+
+## Décembre 2026 — propriétaire
+- KFIT appartient à FlexBridge (et non plus T7 CORP) : mentions, certification des droits vidéo (version 2026-12-v2),
+  slogan « BY FLEXBRIDGE » et identifiant d'app com.flexbridge.kfit (avant toute publication sur les stores).

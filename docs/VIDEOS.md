@@ -7,7 +7,7 @@ Elles sont filmées et proposées par les coachs partenaires, puis validées par
 Espace coach → « Mes vidéos » (coachs validés uniquement) :
 1. Titre, description, objectif, niveau, langue parlée.
 2. Choix de la vidéo dans la galerie du téléphone (MP4 ou MOV, 20 min et 300 Mo maximum).
-3. Certification des droits (auteur, accord des personnes filmées, musique libre, autorisation de diffusion par T7 CORP).
+3. Certification des droits (auteur, accord des personnes filmées, musique libre, autorisation de diffusion par FlexBridge).
 4. Envoi → « En attente de validation ». Le coach peut regarder, corriger ou supprimer tant que la vidéo n'est pas publiée.
 
 ## Parcours équipe KFIT (`frontend/app/admin/videos.tsx`)

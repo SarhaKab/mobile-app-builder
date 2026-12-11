@@ -12,7 +12,7 @@ import { loc } from "@/src/home";
 import { TKey, useI18n } from "@/src/i18n";
 import { makeStyles, radius, spacing, useTheme } from "@/src/theme";
 
-// Administration T7 CORP — validation des vidéos proposées par les coachs.
+// Administration FlexBridge — validation des vidéos proposées par les coachs.
 // La personne regarde la vidéo avant de décider ; un refus exige une note pour le coach.
 export default function AdminVideos() {
   const s = useStyles();

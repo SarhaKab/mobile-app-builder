@@ -13,7 +13,7 @@ Projet Supabase : `KFIT` (région us-east-1). Migrations appliquées le 14/11/20
 
 | Interrupteur (`feature_flags`) | Condition d'activation |
 | --- | --- |
-| `kfit_club` | Ouverture effective d'un club T7 CORP |
+| `kfit_club` | Ouverture effective d'un club FlexBridge |
 | `coach_subscription` | Validation juridique écrite (art. 291-S LFT) |
 | `booking_commission` | Validation par un avocat mexicain |
 | `online_payments` | Intégration d'un prestataire de paiement |

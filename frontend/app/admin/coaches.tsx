@@ -10,7 +10,7 @@ import { COACH_STATUSES, CoachProfile, CoachStatus, formatMoney, listCoachFiles 
 import { TKey, useI18n } from "@/src/i18n";
 import { makeStyles, radius, spacing, useTheme } from "@/src/theme";
 
-// Administration T7 CORP — file des dossiers coachs à vérifier.
+// Administration FlexBridge — file des dossiers coachs à vérifier.
 // Réservée à l'équipe (admin, support) ; la base applique la même règle.
 export default function AdminCoaches() {
   const s = useStyles();

@@ -13,7 +13,7 @@ import { makeStyles, radius, spacing, useTheme } from "@/src/theme";
 
 export type AdminKind = "program" | "video" | "exercise";
 
-// Administration T7 CORP — gestion des contenus KFIT HOME (programmes, vidéos, exercices).
+// Administration FlexBridge — gestion des contenus KFIT HOME (programmes, vidéos, exercices).
 // L'accès est réservé au rôle « admin » ; la base refuse de toute façon l'écriture aux autres rôles.
 export default function AdminContent() {
   const s = useStyles();

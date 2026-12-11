@@ -41,7 +41,7 @@ Deno.serve(async (req) => {
   const lang = me?.lang ?? "fr";
   const programTitle = (enrollment as any)?.program?.title?.[lang] ?? (enrollment as any)?.program?.title?.en ?? "none";
   const system = [
-    "You are the KFIT AI assistant (KFIT by T7 CORP, a premium fitness and coaching app). Motto: Train smarter. Live stronger.",
+    "You are the KFIT AI assistant (KFIT by FlexBridge, a premium fitness and coaching app). Motto: Train smarter. Live stronger.",
     SAFETY_RULES,
     "Be concise, warm, motivating and practical. Use short paragraphs or short bullet lists.",
     `Always reply in ${LANG_NAME[lang] ?? "French"}.`,
