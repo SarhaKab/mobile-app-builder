@@ -127,7 +127,7 @@
 
 
   /* Compte à rebours et liste d'attente */
-  .countdown { margin-top: 26px; }
+  .countdown { margin: 0 0 28px; }
   .cd { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
   .cd div { min-width: 74px; padding: 12px 10px; border-radius: 14px; background: var(--violet-soft); text-align: center; }
   .cd strong { display: block; font: 800 30px/1 var(--font); color: var(--violet-deep); font-variant-numeric: tabular-nums; }
@@ -152,7 +152,7 @@
   .waitlist .status { margin: 0; font-weight: 600; }
   .waitlist .status.ok { color: #2F6B3F; } .waitlist .status.err { color: #A2402F; }
   @media (max-width: 860px) { .waitlist { grid-template-columns: 1fr; } }
-  @media (max-width: 520px) { .waitlist .two { grid-template-columns: 1fr; } .cd div { min-width: 64px; } .cd strong { font-size: 26px; } }
+  @media (max-width: 520px) { .waitlist .two { grid-template-columns: 1fr; } .cd { gap: 8px; flex-wrap: nowrap; } .cd div { flex: 1 1 0; min-width: 0; padding: 10px 4px; } .cd strong { font-size: 24px; } .cd span { font-size: 11px; letter-spacing: .02em; } }
   /* Lisibilité (textes courants uniquement, noms de marque et logos inchangés) */
   body { font-size: 18px; line-height: 1.65; }
   .hero p { color: #3A2E44; }
@@ -181,21 +181,21 @@
 
   <section class="hero">
     <div>
-      <h1>Un renfort fiable, sans perdre de temps.</h1>
-      <p>Relève met en relation les établissements qui ont besoin de renfort avec des talents indépendants disponibles près de chez eux, pour une mission de quelques heures, une nuit ou un week-end.</p>
-      <div class="cta">
-        <a class="btn btn-solid" href="#etablissements">Je recrute pour mon établissement</a>
-        <a class="btn" href="#talents">Je cherche des missions</a>
-      </div>
       <div class="countdown">
-        <p class="launch">Sortie le 1er janvier 2027, d'abord en région Centre-Val de Loire.</p>
+        <p class="launch" style="margin:0">Sortie le 1er janvier 2027, d'abord en région Centre-Val de Loire</p>
         <div class="cd" id="countdown" role="timer" aria-label="Temps restant avant la sortie de Relève">
           <div><strong id="cd-j">--</strong><span>jours</span></div>
           <div><strong id="cd-h">--</strong><span>heures</span></div>
           <div><strong id="cd-m">--</strong><span>minutes</span></div>
           <div><strong id="cd-s">--</strong><span>secondes</span></div>
         </div>
-        <p style="margin:18px 0 0"><a class="btn btn-brown" href="#liste-attente">Rejoindre la liste d'attente</a></p>
+      </div>
+      <h1>Un renfort fiable, sans perdre de temps.</h1>
+      <p>Relève met en relation les établissements qui ont besoin de renfort avec des talents indépendants disponibles près de chez eux, pour une mission de quelques heures, une nuit ou un week-end.</p>
+      <div class="cta">
+        <a class="btn btn-solid" href="#etablissements">Je recrute pour mon établissement</a>
+        <a class="btn" href="#talents">Je cherche des missions</a>
+        <a class="btn btn-brown" href="#liste-attente">Rejoindre la liste d'attente</a>
       </div>
     </div>
 
