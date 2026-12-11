@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal notice | KFIT Canada</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #131913;      /* fond : vert forêt très sombre, celui de l'app */
+    --forest-2: #1C241D;
+    --sage: #8A9F8E;        /* couleur principale de KFIT */
+    --sand: #D8C9B4;
+    --paper: #EFE9DE;
+    --muted: #9AA79C;
+    --line: #2C362D;
+    --display: "Bodoni Moda", "Didot", Georgia, serif;
+    --body: "Manrope", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+  body { margin: 0; background: var(--forest); color: var(--paper); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; }
+  .brand { font: 700 26px/1 var(--display); letter-spacing: .02em; text-decoration: none; }
+  .brand small { display: block; font: 500 11px/1.4 var(--body); color: var(--muted); letter-spacing: .08em; margin-top: 4px; }
+  nav.top-links { display: flex; gap: 28px; align-items: center; font-size: 15px; }
+  nav.top-links a { text-decoration: none; color: var(--muted); }
+  nav.top-links a:hover { color: var(--paper); }
+  .btn { display: inline-block; padding: 14px 26px; border-radius: 999px; font: 700 15px/1 var(--body); text-decoration: none; border: 1px solid var(--sage); }
+  .btn-solid { background: var(--sage); color: var(--forest); }
+  .btn-solid:hover { background: var(--sand); border-color: var(--sand); }
+  .btn-ghost { color: var(--paper); }
+  .btn-ghost:hover { border-color: var(--sand); }
+
+  /* Hero : la devise de KFIT, en très grand */
+  .hero { padding: 72px 0 96px; }
+  .motto { font: 500 clamp(54px, 11vw, 150px)/.92 var(--display); letter-spacing: -.02em; margin: 0; }
+  .motto span { display: block; }
+  .motto span + span { color: var(--sage); padding-left: clamp(24px, 9vw, 140px); }
+  .hero-text { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; margin-top: 56px; }
+  .hero-text p { margin: 0; max-width: 34em; font-size: 19px; color: #D9D3C6; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  @media (prefers-reduced-motion: no-preference) {
+    .motto span { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+    .motto span + span { animation-delay: .18s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  }
+
+  /* Les univers de l'app, présentés comme un tableau de salle */
+  .universes { border-top: 1px solid var(--line); }
+  .universe { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 1.6fr); gap: 32px; padding: 44px 0; border-bottom: 1px solid var(--line); }
+  .universe h2 { margin: 0; font: 700 clamp(34px, 5vw, 58px)/1 var(--display); color: var(--sand); }
+  .universe h3 { margin: 0 0 10px; font: 700 20px/1.3 var(--body); }
+  .universe p { margin: 0; color: #CFC9BC; max-width: 38em; }
+
+  section.block { padding: 96px 0; }
+  .block h2.title { font: 500 clamp(32px, 4.4vw, 50px)/1.1 var(--display); margin: 0 0 18px; max-width: 18em; }
+  .lead { color: #CFC9BC; max-width: 40em; margin: 0 0 40px; }
+
+  .trust { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+  .trust div { padding: 28px 28px 28px 0; border-bottom: 1px solid var(--line); }
+  .trust h3 { margin: 0 0 8px; font: 700 17px/1.3 var(--body); color: var(--sand); }
+  .trust p { margin: 0; color: #BDB8AC; font-size: 15.5px; }
+
+  .steps { counter-reset: step; list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 72px 1fr; padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .steps li::before { content: counter(step); font: 700 34px/1 var(--display); color: var(--sage); }
+  .steps strong { display: block; font-size: 18px; margin-bottom: 4px; }
+  .steps span { color: #BDB8AC; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .panel { background: var(--forest-2); border: 1px solid var(--line); border-radius: 22px; padding: 36px; }
+  .panel h3 { margin: 0 0 10px; font: 700 28px/1.15 var(--display); }
+  .panel p { color: #CFC9BC; margin: 0 0 24px; }
+
+  .note { font-size: 14px; color: var(--muted); margin-top: 28px; max-width: 44em; }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: 14.5px; }
+  footer .row { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--paper); }
+
+  @media (max-width: 760px) {
+    nav.top-links a:not(.btn) { display: none; }
+    .hero { padding: 40px 0 72px; }
+    .hero-text { grid-template-columns: 1fr; }
+    .universe { grid-template-columns: 1fr; gap: 12px; }
+    .split { grid-template-columns: 1fr; }
+    section.block { padding: 72px 0; }
+  }
+</style>
+<style>
+  main.legal { padding: 40px 0 96px; max-width: 46em; }
+  main.legal h1 { font: 500 clamp(36px, 6vw, 60px)/1.05 var(--display); margin: 0 0 32px; }
+  main.legal h2 { font: 700 19px/1.3 var(--body); color: var(--sand); margin: 36px 0 8px; }
+  main.legal p { margin: 0 0 8px; color: #D9D3C6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="brand" href="/">KFIT<small>by FlexBridge</small></a></header>
+  <main class="legal">
+    <h1>Legal notice</h1>
+<h2>Publisher</h2>
+<p>This website is published by FlexBridge, trade name of the French association Mvtrix Records, SIRET 882 194 418 00019.</p>
+<p>Publication director: Sarha Kabasele.</p>
+<p>Contact: <a href="mailto:supportkfit@gmail.com">supportkfit@gmail.com</a>.</p>
+<h2>Hosting</h2>
+<p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, United States (vercel.com).</p>
+<h2>Personal information</h2>
+<p>This website sets no advertising cookies and uses no analytics.</p>
+<p>The information you send through the waitlist form (name, email, city, role) is only used to contact you about the launch of KFIT in Canada. It is stored in the European Union (Supabase, servers in Paris, France) and deleted on request at <a href="mailto:supportkfit@gmail.com">supportkfit@gmail.com</a>.</p>
+<p>Ce site est aussi disponible en français : l'information envoyée par le formulaire sert uniquement à vous prévenir du lancement de KFIT au Canada et est supprimée sur simple demande.</p>
+<h2>Intellectual property</h2>
+<p>The texts, the KFIT name and logo belong to FlexBridge.</p>
+  </main>
+</div>
+</body>
+</html>

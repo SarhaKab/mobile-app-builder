@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relève : des renforts fiables pour vos missions ponctuelles</title>
+<meta name="description" content="Relève met en relation les établissements (EHPAD, restaurants, hôtels, commerces, événementiel) avec des talents indépendants pour des missions ponctuelles. Sortie le 1er janvier 2027.">
+<link rel="canonical" href="https://releve-missions.fr/">
+<meta property="og:title" content="Relève : missions ponctuelles, renforts fiables">
+<meta property="og:url" content="https://releve-missions.fr/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --violet: #5B2A86;       /* couleur de Relève, logo compris */
+    --violet-deep: #3E1B5E;
+    --violet-soft: #EFE7F6;
+    --brown: #6B4A3A;
+    --brown-soft: #F4ECE6;
+    --white: #FFFFFF;
+    --ink: #24172F;
+    --muted: #6E6177;
+    --line: #E3D8EC;
+    --font: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; } }
+  body { margin: 0; background: var(--white); color: var(--ink); font: 400 17.5px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--brown); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1140px, 100% - 48px); margin-inline: auto; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font: 800 26px/1 var(--font); color: var(--violet); text-decoration: none; letter-spacing: -.02em; }
+  .logo i { width: 34px; height: 34px; border-radius: 10px; background: var(--violet); display: grid; place-items: center; color: #fff; font-style: normal; font-size: 20px; }
+  nav.top-links { display: flex; gap: 26px; align-items: center; font-size: 16px; }
+  nav.top-links a { text-decoration: none; color: var(--muted); }
+  nav.top-links a:hover { color: var(--violet); }
+  nav.top-links a.btn-solid { color: #fff; }
+  .btn { display: inline-block; padding: 15px 24px; border-radius: 14px; font: 600 16px/1 var(--font); text-decoration: none; border: 2px solid var(--violet); color: var(--violet); }
+  .btn-solid { background: var(--violet); color: #fff; }
+  .btn-solid:hover { background: var(--violet-deep); border-color: var(--violet-deep); }
+  .btn:not(.btn-solid):hover { background: var(--violet-soft); }
+  .btn-brown { background: var(--brown); border-color: var(--brown); color: #fff; }
+  .btn-brown:hover { background: #573B2E; border-color: #573B2E; }
+
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; padding: 48px 0 96px; }
+  .hero h1 { font: 800 clamp(46px, 7.2vw, 96px)/.95 var(--font); letter-spacing: -.035em; margin: 0 0 24px; color: var(--violet-deep); }
+  .hero p { font-size: 20px; color: #4A3D55; margin: 0 0 30px; max-width: 30em; }
+  .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero .launch { margin: 26px 0 0; font-size: 15.5px; color: var(--brown); font-weight: 600; }
+
+  /* La carte mission : un exemple réel de ce que voit un talent dans l'app */
+  .mission { background: var(--white); border: 2px solid var(--violet); border-radius: 24px; padding: 26px; box-shadow: 10px 10px 0 var(--violet); max-width: 440px; justify-self: end; width: 100%; }
+  .mission .tag { display: inline-block; font-size: 13px; font-weight: 600; color: var(--brown); background: var(--brown-soft); padding: 5px 10px; border-radius: 8px; }
+  .mission h2 { font: 800 30px/1.1 var(--font); margin: 14px 0 4px; letter-spacing: -.02em; }
+  .mission .where { color: var(--muted); margin: 0 0 18px; }
+  .mission dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; margin: 0 0 20px; font-size: 15.5px; }
+  .mission dt { color: var(--muted); }
+  .mission dd { margin: 0; font-weight: 600; }
+  .accept { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--violet); color: #fff; border-radius: 14px; padding: 14px 16px; }
+  .accept span { font-size: 14px; opacity: .9; }
+  .accept strong { font-size: 16px; }
+  .timer { width: 46px; height: 46px; flex: none; }
+  .timer circle { fill: none; stroke-width: 5; }
+  .timer .track { stroke: rgba(255,255,255,.25); }
+  .timer .run { stroke: #fff; stroke-dasharray: 126; stroke-dashoffset: 0; transform: rotate(-90deg); transform-origin: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    .timer .run { animation: count 30s linear infinite; }
+    @keyframes count { to { stroke-dashoffset: 126; } }
+  }
+  .mission .example { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+
+  section.band { padding: 96px 0; }
+  section.violet { background: var(--violet-deep); color: #fff; }
+  section.brown { background: var(--brown-soft); }
+  h2.title { font: 800 clamp(34px, 4.6vw, 56px)/1.02 var(--font); letter-spacing: -.03em; margin: 0 0 18px; max-width: 16em; }
+  .lead { max-width: 40em; margin: 0 0 44px; font-size: 18.5px; }
+  .violet .lead { color: #E3D6EE; }
+
+  .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .side { border-radius: 24px; padding: 36px; }
+  .side h3 { font: 800 30px/1.1 var(--font); margin: 0 0 20px; letter-spacing: -.02em; }
+  .side ul { margin: 0 0 28px; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .side li { padding-left: 30px; position: relative; }
+  .side li::before { content: ""; position: absolute; left: 0; top: .55em; width: 14px; height: 14px; border-radius: 4px; }
+  .side-pro { background: var(--violet-soft); }
+  .side-pro li::before { background: var(--violet); }
+  .side-talent { background: var(--brown-soft); }
+  .side-talent li::before { background: var(--brown); }
+
+  .sectors { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border-top: 1px solid rgba(255,255,255,.2); }
+  .sectors div { padding: 26px 26px 26px 0; border-bottom: 1px solid rgba(255,255,255,.2); }
+  .sectors h3 { margin: 0 0 6px; font: 800 22px/1.2 var(--font); }
+  .sectors p { margin: 0; color: #D9CBE6; font-size: 15.5px; }
+
+  .fees { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 760px; }
+  .fee { background: #fff; border-radius: 20px; padding: 28px; border: 1px solid #E6D9CF; }
+  .fee strong { display: block; font: 800 46px/1 var(--font); color: var(--brown); letter-spacing: -.02em; margin-bottom: 10px; }
+  .fee p { margin: 0; color: #5B4A40; }
+  .pilot { margin-top: 28px; background: var(--brown); color: #fff; border-radius: 20px; padding: 28px 32px; display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .pilot p { margin: 0; font-size: 18px; max-width: 36em; }
+  .pilot .btn { border-color: #fff; color: #fff; }
+  .pilot .btn:hover { background: rgba(255,255,255,.12); }
+
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); border-top: 1px solid var(--line); }
+  .rules div { padding: 24px 24px 24px 0; border-bottom: 1px solid var(--line); }
+  .rules h3 { margin: 0 0 6px; font: 600 18px/1.3 var(--font); color: var(--violet-deep); }
+  .rules p { margin: 0; color: #5D5066; font-size: 15.5px; }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); }
+  footer .row { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; }
+  footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
+
+  @media (max-width: 880px) {
+    nav.top-links a:not(.btn) { display: none; }
+    .hero, .sides { grid-template-columns: 1fr; }
+    .hero { padding: 24px 0 72px; }
+    .mission { justify-self: start; }
+    .fees { grid-template-columns: 1fr; }
+    section.band { padding: 72px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/" aria-label="Relève, accueil"><i aria-hidden="true">R</i>Relève</a>
+    <nav class="top-links" aria-label="Navigation principale">
+      <a href="#etablissements">Établissements</a>
+      <a href="#talents">Talents</a>
+      <a href="#tarifs">Tarifs</a>
+      <a class="btn btn-solid" href="mailto:support.flexbridge@gmail.com?subject=Rel%C3%A8ve%20%3A%20offre%20pilote">Nous contacter</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Un renfort fiable, sans perdre de temps.</h1>
+      <p>Relève met en relation les établissements qui ont besoin de renfort avec des talents indépendants disponibles près de chez eux, pour une mission de quelques heures, une nuit ou un week-end.</p>
+      <div class="cta">
+        <a class="btn btn-solid" href="#etablissements">Je recrute pour mon établissement</a>
+        <a class="btn" href="#talents">Je cherche des missions</a>
+      </div>
+      <p class="launch">Sortie le 1er janvier 2027, d'abord en région Centre-Val de Loire.</p>
+    </div>
+
+    <article class="mission" aria-label="Exemple de mission">
+      <span class="tag">Secteur médical</span>
+      <h2>Agent de soins</h2>
+      <p class="where">EHPAD, Tours</p>
+      <dl>
+        <dt>Horaires</dt><dd>Nuit, 21 h – 7 h</dd>
+        <dt>Tarif</dt><dd>20 € de l'heure</dd>
+        <dt>Pause</dt><dd>Astreinte, rémunérée</dd>
+        <dt>Interlocuteur</dt><dd>L'infirmière coordinatrice</dd>
+      </dl>
+      <div class="accept">
+        <div><strong>J'accepte la mission</strong><br><span>L'établissement a 30 secondes pour refuser</span></div>
+        <svg class="timer" viewBox="0 0 46 46" aria-hidden="true"><circle class="track" cx="23" cy="23" r="20"/><circle class="run" cx="23" cy="23" r="20"/></svg>
+      </div>
+      <p class="example">Exemple de mission, tel qu'un talent la voit dans l'application.</p>
+    </article>
+  </section>
+</div>
+
+<section class="band" id="etablissements" style="padding-top:0">
+  <div class="wrap sides">
+    <div class="side side-pro">
+      <h3>Pour les établissements</h3>
+      <ul>
+        <li>Vous choisissez le poste dans une liste, la date dans un calendrier, les heures sans rien saisir.</li>
+        <li>Les talents dont le profil correspond à au moins 90 % de vos critères peuvent accepter. Le premier qui accepte est retenu, sauf si vous le refusez dans les 30 secondes.</li>
+        <li>Si un talent se désiste, la mission est relancée automatiquement.</li>
+        <li>Un contrat de prestation est généré pour chaque mission et accepté par les deux parties.</li>
+        <li>Planning, missions et dépenses du mois et de l'année, au même endroit.</li>
+      </ul>
+      <a class="btn btn-solid" href="mailto:support.flexbridge@gmail.com?subject=Rel%C3%A8ve%20%3A%20inscrire%20mon%20%C3%A9tablissement">Inscrire mon établissement</a>
+    </div>
+    <div class="side side-talent" id="talents">
+      <h3>Pour les talents</h3>
+      <ul>
+        <li>Vous travaillez en entrepreneur individuel et choisissez les missions qui vous intéressent, près de chez vous.</li>
+        <li>Tous les détails avant d'accepter : horaires, tarif, pause rémunérée ou non, interlocuteur sur place.</li>
+        <li>Pointage d'arrivée et de départ depuis l'application, puis validation de la mission des deux côtés.</li>
+        <li>Paiement par Stripe et suivi de votre chiffre d'affaires, avec les cotisations et l'impôt à mettre de côté.</li>
+        <li>Les établissements notent les talents, et les talents notent les établissements.</li>
+      </ul>
+      <a class="btn btn-brown" href="https://www.instagram.com/releve.app">Suivre la sortie sur Instagram</a>
+    </div>
+  </div>
+</section>
+
+<section class="band violet">
+  <div class="wrap">
+    <h2 class="title">Les secteurs couverts</h2>
+    <p class="lead">Chaque établissement voit uniquement les secteurs qui le concernent : un EHPAD ne voit pas les postes de vente, un commerce ne voit pas les postes de soin.</p>
+    <div class="sectors">
+      <div><h3>Médical et social</h3><p>Agent de soins, auxiliaire de vie, pour les EHPAD et les structures d'accompagnement.</p></div>
+      <div><h3>Restauration et hôtellerie</h3><p>Service, cuisine, plonge, nettoyage pour les restaurants et les hôtels.</p></div>
+      <div><h3>Commerce et logistique</h3><p>Vente, logistique et tâches administratives pour les commerces.</p></div>
+      <div><h3>Événementiel</h3><p>Tous les postes de l'événementiel, payés au moins 15 % au-dessus du SMIC horaire.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band brown" id="tarifs">
+  <div class="wrap">
+    <h2 class="title">Des frais simples, affichés à l'avance</h2>
+    <p class="lead">Les frais sont calculés sur chaque mission et affichés avant que vous ne vous engagiez.</p>
+    <div class="fees">
+      <div class="fee"><strong>15 %</strong><p>de frais de service pour l'établissement, ajoutés au tarif de la mission.</p></div>
+      <div class="fee"><strong>10 %</strong><p>retenus sur la rémunération du talent.</p></div>
+    </div>
+    <div class="pilot">
+      <p>Offre pilote : les frais de service Relève sont offerts pendant 2 mois aux 10 premiers établissements de la région Centre-Val de Loire.</p>
+      <a class="btn" href="mailto:support.flexbridge@gmail.com?subject=Rel%C3%A8ve%20%3A%20offre%20pilote">Demander l'offre pilote</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="title">Des règles claires pour tout le monde</h2>
+    <div class="rules">
+      <div><h3>Pause obligatoire</h3><p>Toute mission de 4 h 30 ou plus comprend une pause d'au moins 20 minutes, indiquée sur l'annonce.</p></div>
+      <div><h3>Nuits</h3><p>Une mission compte comme mission de nuit dès 3 heures entre 21 h et 7 h. La nuit, la pause est une astreinte, toujours rémunérée.</p></div>
+      <div><h3>Annulation tardive</h3><p>Si l'établissement annule moins de 24 h avant, 50 % de la mission restent dus au talent.</p></div>
+      <div><h3>Désistement du talent</h3><p>Avertissement, puis suspension de 7 jours au 3e désistement tardif et d'un mois au 4e.</p></div>
+      <div><h3>Données protégées</h3><p>Identité et coordonnées bancaires gardées par Stripe, position GPS seulement pendant les heures de mission, hébergement dans l'Union européenne.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <span>Relève, une application FlexBridge</span>
+    <nav aria-label="Liens">
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="https://www.instagram.com/releve.app">Instagram</a>
+      <a href="mailto:support.flexbridge@gmail.com">support.flexbridge@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

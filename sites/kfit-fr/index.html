@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KFIT : ton coaching sportif sur-mesure, chez toi ou en ligne</title>
+<meta name="description" content="KFIT réunit des coachs sportifs vérifiés qui viennent chez toi, des séances vidéo à la demande et un assistant IA pour t'entraîner et mieux manger. Une application FlexBridge.">
+<link rel="canonical" href="https://kfit.fr/">
+<meta property="og:title" content="KFIT : train smarter, live stronger">
+<meta property="og:description" content="Coachs sportifs vérifiés à domicile, vidéos à la demande et assistant IA.">
+<meta property="og:url" content="https://kfit.fr/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #131913;      /* fond : vert forêt très sombre, celui de l'app */
+    --forest-2: #1C241D;
+    --sage: #8A9F8E;        /* couleur principale de KFIT */
+    --sand: #D8C9B4;
+    --paper: #EFE9DE;
+    --muted: #9AA79C;
+    --line: #2C362D;
+    --display: "Bodoni Moda", "Didot", Georgia, serif;
+    --body: "Manrope", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+  body { margin: 0; background: var(--forest); color: var(--paper); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; }
+  .brand { font: 700 26px/1 var(--display); letter-spacing: .02em; text-decoration: none; }
+  .brand small { display: block; font: 500 11px/1.4 var(--body); color: var(--muted); letter-spacing: .08em; margin-top: 4px; }
+  nav.top-links { display: flex; gap: 28px; align-items: center; font-size: 15px; }
+  nav.top-links a { text-decoration: none; color: var(--muted); }
+  nav.top-links a:hover, nav.top-links a.btn { color: var(--paper); }
+  .btn { display: inline-block; padding: 14px 26px; border-radius: 999px; font: 700 15px/1 var(--body); text-decoration: none; border: 1px solid var(--sage); }
+  .btn-solid { background: var(--sage); color: var(--forest); }
+  .btn-solid:hover { background: var(--sand); border-color: var(--sand); }
+  .btn-ghost { color: var(--paper); }
+  .btn-ghost:hover { border-color: var(--sand); }
+
+  /* Hero : la devise de KFIT, en très grand */
+  .hero { padding: 72px 0 96px; }
+  .motto { font: 500 clamp(54px, 11vw, 150px)/.92 var(--display); letter-spacing: -.02em; margin: 0; }
+  .motto span { display: block; }
+  .motto span + span { color: var(--sage); padding-left: clamp(24px, 9vw, 140px); }
+  .hero-text { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; margin-top: 56px; }
+  .hero-text p { margin: 0; max-width: 34em; font-size: 19px; color: #D9D3C6; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  @media (prefers-reduced-motion: no-preference) {
+    .motto span { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+    .motto span + span { animation-delay: .18s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  }
+
+  /* Les univers de l'app, présentés comme un tableau de salle */
+  .universes { border-top: 1px solid var(--line); }
+  .universe { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 1.6fr); gap: 32px; padding: 44px 0; border-bottom: 1px solid var(--line); }
+  .universe h2 { margin: 0; font: 700 clamp(34px, 5vw, 58px)/1 var(--display); color: var(--sand); }
+  .universe h3 { margin: 0 0 10px; font: 700 20px/1.3 var(--body); }
+  .universe p { margin: 0; color: #CFC9BC; max-width: 38em; }
+
+  section.block { padding: 96px 0; }
+  .block h2.title { font: 500 clamp(32px, 4.4vw, 50px)/1.1 var(--display); margin: 0 0 18px; max-width: 18em; }
+  .lead { color: #CFC9BC; max-width: 40em; margin: 0 0 40px; }
+
+  .trust { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+  .trust div { padding: 28px 28px 28px 0; border-bottom: 1px solid var(--line); }
+  .trust h3 { margin: 0 0 8px; font: 700 17px/1.3 var(--body); color: var(--sand); }
+  .trust p { margin: 0; color: #BDB8AC; font-size: 15.5px; }
+
+  .steps { counter-reset: step; list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 72px 1fr; padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .steps li::before { content: counter(step); font: 700 34px/1 var(--display); color: var(--sage); }
+  .steps strong { display: block; font-size: 18px; margin-bottom: 4px; }
+  .steps span { color: #BDB8AC; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .panel { background: var(--forest-2); border: 1px solid var(--line); border-radius: 22px; padding: 36px; }
+  .panel h3 { margin: 0 0 10px; font: 700 28px/1.15 var(--display); }
+  .panel p { color: #CFC9BC; margin: 0 0 24px; }
+
+  .note { font-size: 14px; color: var(--muted); margin-top: 28px; max-width: 44em; }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: 14.5px; }
+  footer .row { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--paper); }
+
+  @media (max-width: 760px) {
+    nav.top-links a:not(.btn) { display: none; }
+    .hero { padding: 40px 0 72px; }
+    .hero-text { grid-template-columns: 1fr; }
+    .universe { grid-template-columns: 1fr; gap: 12px; }
+    .split { grid-template-columns: 1fr; }
+    section.block { padding: 72px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/" aria-label="KFIT, accueil">KFIT<small>par FlexBridge</small></a>
+    <nav class="top-links" aria-label="Navigation principale">
+      <a href="#univers">L'app</a>
+      <a href="#confiance">Nos coachs</a>
+      <a href="https://kfit.pro">Espace pros</a>
+      <a class="btn btn-ghost" href="https://app.kfit.fr">Ouvrir l'app</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1 class="motto"><span>Train smarter.</span><span>Live stronger.</span></h1>
+    <div class="hero-text">
+      <p>KFIT, c'est ton coaching sportif sur-mesure : un coach vérifié qui vient chez toi ou en extérieur, des séances vidéo quand tu veux, et un assistant IA pour t'entraîner et mieux manger au quotidien.</p>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="https://app.kfit.fr">Créer mon compte</a>
+        <a class="btn btn-ghost" href="#univers">Découvrir l'app</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap" id="univers">
+  <div class="universes">
+    <article class="universe">
+      <h2>HOME</h2>
+      <div>
+        <h3>Ton coach à domicile</h3>
+        <p>Trouve un coach près de chez toi, choisis un créneau parmi ses disponibilités, la durée et l'adresse. Le tarif horaire est affiché avant la réservation, et le coach accepte ou non la séance.</p>
+      </div>
+    </article>
+    <article class="universe">
+      <h2>ON DEMAND</h2>
+      <div>
+        <h3>Des séances vidéo quand tu veux</h3>
+        <p>Programmes et vidéos d'entraînement classés par objectif et par niveau : perte de poids, renforcement, cardio, mobilité. Tu suis ta progression et ton historique dans l'app.</p>
+      </div>
+    </article>
+    <article class="universe">
+      <h2>AI</h2>
+      <div>
+        <h3>Un assistant pour t'entraîner et mieux manger</h3>
+        <p>L'assistant KFIT répond à tes questions d'entraînement et te propose des idées de repas adaptées à ton objectif et à tes allergies. Il donne des conseils généraux : il ne remplace ni un médecin ni un diététicien.</p>
+      </div>
+    </article>
+  </div>
+</div>
+
+<section class="block" id="confiance">
+  <div class="wrap">
+    <h2 class="title">Des coachs vérifiés, une à une, par l'équipe KFIT</h2>
+    <p class="lead">Aucun coach n'apparaît dans l'app avant que son dossier ait été examiné et validé par une personne de l'équipe.</p>
+    <div class="trust">
+      <div><h3>Identité vérifiée</h3><p>Pièce d'identité contrôlée et selfie en direct comparé à la pièce. La photo de profil est ce selfie vérifié.</p></div>
+      <div><h3>Diplôme et carte professionnelle</h3><p>En France, la carte professionnelle d'éducateur sportif est obligatoire, avec le diplôme et le CV.</p></div>
+      <div><h3>Assurance et premiers secours</h3><p>Responsabilité civile professionnelle et attestation de premiers secours, contrôlées avant validation.</p></div>
+      <div><h3>Paiement sécurisé</h3><p>Le paiement se fait sur la page sécurisée de Stripe. KFIT ne voit jamais ta carte bancaire.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="title">Ta première séance avec un coach</h2>
+    <ol class="steps">
+      <li><div><strong>Crée ton compte</strong><span>Indique ton objectif et ton niveau.</span></div></li>
+      <li><div><strong>Vérifie ton identité</strong><span>Une seule fois, avant ta première demande : pièce d'identité et selfie, en quelques minutes.</span></div></li>
+      <li><div><strong>Choisis ton coach et ton créneau</strong><span>Les coachs proches de toi, leurs spécialités, leur tarif et leurs disponibilités.</span></div></li>
+      <li><div><strong>Paie en ligne une fois la séance confirmée</strong><span>Le coach reçoit sa rémunération directement.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap split">
+    <div class="panel">
+      <h3>Tu es coach sportif ?</h3>
+      <p>Fixe ton tarif, choisis tes disponibilités et ta zone, accepte les séances qui te conviennent. Refuser une mission n'est jamais pénalisé.</p>
+      <a class="btn btn-solid" href="https://kfit.pro">Devenir coach KFIT</a>
+    </div>
+    <div class="panel">
+      <h3>Tu gères une salle de sport ?</h3>
+      <p>Accueille des coachs et leurs clients KFIT dans ta salle et deviens partenaire de l'application.</p>
+      <a class="btn btn-ghost" href="https://kfit.pro#salles">Devenir salle partenaire</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="note">KFIT est disponible sur le web. Les applications iPhone et Android arrivent sur l'App Store et Google Play. Tu vis au Canada ? Rejoins la liste d'attente sur <a href="https://kfitai.com">kfitai.com</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <span>KFIT, une application FlexBridge</span>
+    <nav aria-label="Liens légaux">
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="https://app.kfit.fr/legal">Conditions d'utilisation</a>
+      <a href="https://app.kfit.fr/confidentialite">Confidentialité</a>
+      <a href="mailto:supportkfit@gmail.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

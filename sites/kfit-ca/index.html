@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KFIT Canada: personal training with verified coaches and AI</title>
+<meta name="description" content="KFIT is coming to Canada: verified personal trainers who come to you, on-demand workouts and an AI assistant for training and nutrition. Join the waitlist.">
+<link rel="canonical" href="https://kfitai.com/">
+<meta property="og:title" content="KFIT is coming to Canada">
+<meta property="og:url" content="https://kfitai.com/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #131913;
+    --forest-2: #1C241D;
+    --sage: #8A9F8E;
+    --sand: #D8C9B4;
+    --paper: #EFE9DE;
+    --muted: #9AA79C;
+    --line: #2C362D;
+    --error: #E6907F;
+    --display: "Bodoni Moda", "Didot", Georgia, serif;
+    --body: "Manrope", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--forest); color: var(--paper); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; gap: 16px; }
+  .brand { font: 700 26px/1 var(--display); text-decoration: none; }
+  .brand span { font: 500 15px/1 var(--body); color: var(--sage); margin-left: 8px; }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .lang button { font: 700 14px/1 var(--body); background: none; border: 0; color: var(--muted); padding: 9px 14px; border-radius: 999px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--sage); color: var(--forest); }
+
+  /* Hero : le mot « Canada » écrit dans les deux langues du pays */
+  .hero { padding: 56px 0 72px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+  .hero h1 { font: 500 clamp(48px, 8.4vw, 112px)/.95 var(--display); letter-spacing: -.02em; margin: 0 0 28px; }
+  .hero p { margin: 0 0 14px; font-size: 19px; color: #D9D3C6; max-width: 32em; }
+  .hero small { color: var(--muted); font-size: 14.5px; }
+
+  form.wait { background: var(--forest-2); border: 1px solid var(--line); border-radius: 24px; padding: 32px; display: grid; gap: 16px; }
+  form.wait h2 { margin: 0; font: 700 28px/1.15 var(--display); }
+  form.wait > p { margin: 0; color: #BDB8AC; font-size: 15px; }
+  .roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border: 0; margin: 0; padding: 0; }
+  .roles legend { font-weight: 700; font-size: 14.5px; margin-bottom: 8px; }
+  .roles label { display: block; text-align: center; border: 1px solid var(--line); border-radius: 12px; padding: 12px 6px; cursor: pointer; font-size: 14.5px; }
+  .roles input { position: absolute; opacity: 0; pointer-events: none; }
+  .roles input:checked + span { color: var(--forest); }
+  .roles label:has(input:checked) { background: var(--sage); border-color: var(--sage); color: var(--forest); font-weight: 700; }
+  .roles label:has(input:focus-visible) { outline: 2px solid var(--sand); outline-offset: 2px; }
+  .field { display: grid; gap: 6px; }
+  .field label { font-weight: 700; font-size: 14.5px; }
+  .field input { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--forest); color: var(--paper); width: 100%; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #BDB8AC; }
+  .check input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--sage); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .btn { display: inline-block; padding: 15px 26px; border-radius: 999px; font: 700 15px/1 var(--body); border: 1px solid var(--sage); background: var(--sage); color: var(--forest); cursor: pointer; }
+  .btn:hover { background: var(--sand); border-color: var(--sand); }
+  .btn:disabled { opacity: .6; cursor: wait; }
+  .status { margin: 0; min-height: 1.4em; font-size: 15px; }
+  .status.ok { color: var(--sage); font-weight: 700; }
+  .status.err { color: var(--error); }
+
+  .features { border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); }
+  .features article { padding: 40px 32px 48px 0; }
+  .features article + article { padding-left: 32px; border-left: 1px solid var(--line); }
+  .features h2 { margin: 0 0 6px; font: 700 34px/1 var(--display); color: var(--sand); }
+  .features h3 { margin: 0 0 10px; font: 700 17px/1.3 var(--body); }
+  .features p { margin: 0; color: #BDB8AC; font-size: 15.5px; }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: 14.5px; }
+  footer .row { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; }
+  footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding: 24px 0 56px; gap: 36px; }
+    .features { grid-template-columns: 1fr; }
+    .features article, .features article + article { padding: 32px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+    .two { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/">KFIT<span>Canada</span></a>
+    <div class="lang" role="group" aria-label="Language / Langue">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1 data-en="Coming to Canada." data-fr="Bientôt au Canada.">Coming to Canada.</h1>
+      <p data-en="KFIT is personal training made to measure: verified coaches who come to your home or meet you outdoors, on-demand workouts, and an AI assistant for training and nutrition."
+         data-fr="KFIT, c'est le coaching sportif sur-mesure : des coachs vérifiés qui viennent chez toi ou en extérieur, des séances vidéo à la demande et un assistant IA pour l'entraînement et la nutrition.">KFIT is personal training made to measure: verified coaches who come to your home or meet you outdoors, on-demand workouts, and an AI assistant for training and nutrition.</p>
+      <p data-en="Join the waitlist and we will email you when KFIT opens in your city."
+         data-fr="Inscris-toi sur la liste d'attente : on t'écrit dès que KFIT ouvre dans ta ville.">Join the waitlist and we will email you when KFIT opens in your city.</p>
+      <small data-en="Already live in France at kfit.fr." data-fr="Déjà disponible en France sur kfit.fr.">Already live in France at kfit.fr.</small>
+    </div>
+
+    <form class="wait" id="wait" novalidate>
+      <h2 data-en="Join the waitlist" data-fr="Rejoindre la liste d'attente">Join the waitlist</h2>
+      <p data-en="One email when we launch near you. Nothing else." data-fr="Un seul e-mail au lancement près de chez toi. Rien d'autre.">One email when we launch near you. Nothing else.</p>
+      <fieldset class="roles">
+        <legend data-en="I am" data-fr="Je suis">I am</legend>
+        <label><input type="radio" name="role" value="client" checked><span data-en="A client" data-fr="Un client">A client</span></label>
+        <label><input type="radio" name="role" value="coach"><span data-en="A coach" data-fr="Un coach">A coach</span></label>
+        <label><input type="radio" name="role" value="gym"><span data-en="A gym" data-fr="Une salle">A gym</span></label>
+      </fieldset>
+      <div class="two">
+        <div class="field"><label for="name" data-en="Name" data-fr="Nom">Name</label><input id="name" autocomplete="name" maxlength="120"></div>
+        <div class="field"><label for="city" data-en="City" data-fr="Ville">City</label><input id="city" autocomplete="address-level2" required maxlength="120"></div>
+      </div>
+      <div class="field"><label for="email" data-en="Email" data-fr="E-mail">Email</label><input id="email" type="email" autocomplete="email" required maxlength="254"></div>
+      <div class="hp" aria-hidden="true"><label for="website">Leave empty</label><input id="website" tabindex="-1" autocomplete="off"></div>
+      <label class="check"><input type="checkbox" id="consent" required><span data-en="I agree that KFIT emails me about its launch in Canada. I can ask for my information to be deleted at any time."
+        data-fr="J'accepte que KFIT m'écrive au sujet de son lancement au Canada. Je peux demander la suppression de mes informations à tout moment.">I agree that KFIT emails me about its launch in Canada. I can ask for my information to be deleted at any time.</span></label>
+      <button class="btn" type="submit" data-en="Join the waitlist" data-fr="M'inscrire">Join the waitlist</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="features" aria-label="KFIT">
+    <article>
+      <h2>HOME</h2>
+      <h3 data-en="A coach at your door" data-fr="Un coach chez toi">A coach at your door</h3>
+      <p data-en="Pick a nearby coach, a time slot and a length. The hourly rate is shown before you book, and you pay online once the coach confirms."
+         data-fr="Choisis un coach près de chez toi, un créneau et une durée. Le tarif horaire s'affiche avant la réservation, et tu paies en ligne une fois la séance confirmée.">Pick a nearby coach, a time slot and a length. The hourly rate is shown before you book, and you pay online once the coach confirms.</p>
+    </article>
+    <article>
+      <h2>ON DEMAND</h2>
+      <h3 data-en="Workouts whenever you want" data-fr="Des séances quand tu veux">Workouts whenever you want</h3>
+      <p data-en="Programs and videos sorted by goal and level, with your progress and history in the app."
+         data-fr="Programmes et vidéos classés par objectif et par niveau, avec ta progression et ton historique dans l'app.">Programs and videos sorted by goal and level, with your progress and history in the app.</p>
+    </article>
+    <article>
+      <h2>AI</h2>
+      <h3 data-en="Train and eat smarter" data-fr="Mieux t'entraîner et mieux manger">Train and eat smarter</h3>
+      <p data-en="An assistant that answers your training questions and suggests meals that fit your goal and allergies. General guidance only, never medical advice."
+         data-fr="Un assistant qui répond à tes questions d'entraînement et propose des repas adaptés à ton objectif et à tes allergies. Des conseils généraux, jamais un avis médical.">An assistant that answers your training questions and suggests meals that fit your goal and allergies. General guidance only, never medical advice.</p>
+    </article>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap row">
+    <span data-en="KFIT, an app by FlexBridge" data-fr="KFIT, une application FlexBridge">KFIT, an app by FlexBridge</span>
+    <nav>
+      <a href="/legal" data-en="Legal notice" data-fr="Mentions légales">Legal notice</a>
+      <a href="https://kfit.fr">kfit.fr</a>
+      <a href="mailto:supportkfit@gmail.com">supportkfit@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Langue : anglais par défaut, français si le navigateur est en français ou si la personne l'a choisi.
+  const MSG = {
+    en: { invalid: "Enter your city and a valid email address.", consent: "Tick the box so we can email you.", sending: "Sending…",
+          ok: "You're on the list. We'll email you when KFIT launches near you.", dup: "You're already on the list.", fail: "That didn't work. Try again, or email supportkfit@gmail.com." },
+    fr: { invalid: "Indique ta ville et une adresse e-mail valide.", consent: "Coche la case pour qu'on puisse t'écrire.", sending: "Envoi…",
+          ok: "C'est noté. On t'écrit dès que KFIT ouvre près de chez toi.", dup: "Tu es déjà inscrit·e.", fail: "L'envoi n'a pas fonctionné. Réessaie, ou écris à supportkfit@gmail.com." },
+  };
+  let saved = null;
+  try { saved = localStorage.getItem("kfit-lang"); } catch {}
+  let lang = saved || ((navigator.language || "").toLowerCase().startsWith("fr") ? "fr" : "en");
+  function setLang(l) {
+    lang = l === "fr" ? "fr" : "en";
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-en]").forEach((el) => { el.textContent = el.dataset[lang]; });
+    document.querySelectorAll("[data-set-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setLang === lang)));
+    document.title = lang === "fr" ? "KFIT Canada : coaching sportif avec des coachs vérifiés et l'IA" : "KFIT Canada: personal training with verified coaches and AI";
+    try { localStorage.setItem("kfit-lang", lang); } catch {}
+  }
+  document.querySelectorAll("[data-set-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.setLang)));
+  setLang(lang);
+
+  const API = "https://kdzwlzdnxngnnracwphz.supabase.co/rest/v1/site_leads";
+  const KEY = "sb_publishable_DtoehLwY1u1QZrOSyrP8sg_zdiD8aGC"; // clé publique par conception
+  const form = document.getElementById("wait");
+  const status = document.getElementById("status");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const m = MSG[lang];
+    status.className = "status"; status.textContent = "";
+    if (document.getElementById("website").value) return;
+    const email = document.getElementById("email").value.trim(), city = document.getElementById("city").value.trim();
+    if (!city || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { status.className = "status err"; status.textContent = m.invalid; return; }
+    if (!document.getElementById("consent").checked) { status.className = "status err"; status.textContent = m.consent; return; }
+    const btn = form.querySelector("button"); const label = btn.textContent; btn.disabled = true; btn.textContent = m.sending;
+    try {
+      const res = await fetch(API, {
+        method: "POST",
+        headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({ site: "kfit-ca", role: form.role.value, name: document.getElementById("name").value.trim() || null,
+          email, city, lang, consent: true }),
+      });
+      if (!res.ok && res.status !== 409) throw new Error(String(res.status));
+      form.reset();
+      status.className = "status ok"; status.textContent = res.status === 409 ? m.dup : m.ok;
+    } catch {
+      status.className = "status err"; status.textContent = m.fail;
+    } finally { btn.disabled = false; btn.textContent = label; }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KFIT Pro : coachs sportifs et salles de sport partenaires</title>
+<meta name="description" content="Coach sportif ou salle de sport : rejoignez KFIT. Vous fixez votre tarif et vos disponibilités, vous acceptez les séances qui vous conviennent, le paiement vous est versé directement.">
+<link rel="canonical" href="https://kfit.pro/">
+<meta property="og:title" content="KFIT Pro : coachs et salles partenaires">
+<meta property="og:url" content="https://kfit.pro/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* Version « pros » de l'identité KFIT : fond sable, texte vert forêt. */
+  :root {
+    --forest: #131913;
+    --forest-2: #24302A;
+    --sage: #5E7563;
+    --sage-light: #8A9F8E;
+    --sand: #E4D8C6;
+    --paper: #F3EEE5;
+    --ink: #1C241D;
+    --muted: #5A665C;
+    --line: #CDBFA9;
+    --error: #A2402F;
+    --display: "Bodoni Moda", "Didot", Georgia, serif;
+    --body: "Manrope", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; }
+  .brand { font: 700 26px/1 var(--display); text-decoration: none; }
+  .brand span { font: 500 15px/1 var(--body); color: var(--sage); margin-left: 8px; }
+  nav.top-links { display: flex; gap: 26px; align-items: center; font-size: 15px; }
+  nav.top-links a { text-decoration: none; color: var(--muted); }
+  nav.top-links a:hover, nav.top-links a.btn { color: var(--ink); }
+  .btn { display: inline-block; padding: 14px 26px; border-radius: 999px; font: 700 15px/1 var(--body); text-decoration: none; border: 1px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+  .btn-solid { background: var(--ink); color: var(--paper); }
+  .btn-solid:hover { background: var(--sage); border-color: var(--sage); }
+  .btn:not(.btn-solid):hover { background: var(--sand); }
+
+  .hero { padding: 64px 0 88px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: end; }
+  .hero h1 { font: 500 clamp(44px, 7vw, 92px)/.98 var(--display); letter-spacing: -.015em; margin: 0; }
+  .hero p { margin: 0 0 28px; font-size: 19px; color: #3B463D; }
+  .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* Le dossier coach : la vraie liste des justificatifs demandés par l'app */
+  .dossier { background: var(--forest); color: var(--paper); border-radius: 28px; padding: clamp(28px, 5vw, 64px); display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; }
+  .dossier h2 { font: 500 clamp(32px, 4.4vw, 52px)/1.05 var(--display); margin: 0 0 16px; }
+  .dossier p { color: #CFC9BC; margin: 0 0 16px; }
+  .docs { list-style: none; margin: 0; padding: 0; border-top: 1px solid #34402F; }
+  .docs li { display: flex; justify-content: space-between; gap: 16px; padding: 15px 0; border-bottom: 1px solid #34402F; }
+  .docs li span:last-child { color: var(--sage-light); font-size: 14px; text-align: right; }
+
+  section.block { padding: 96px 0; }
+  h2.title { font: 500 clamp(32px, 4.4vw, 50px)/1.08 var(--display); margin: 0 0 18px; max-width: 17em; }
+  .lead { color: #3B463D; max-width: 40em; margin: 0 0 40px; }
+
+  .terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1px solid var(--line); }
+  .terms div { padding: 26px 28px 26px 0; border-bottom: 1px solid var(--line); }
+  .terms h3 { margin: 0 0 6px; font: 700 18px/1.3 var(--body); }
+  .terms p { margin: 0; color: #4A564C; font-size: 15.5px; }
+
+  .steps { counter-reset: step; list-style: none; margin: 0; padding: 0; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 64px 1fr; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .steps li::before { content: counter(step); font: 700 32px/1 var(--display); color: var(--sage); }
+  .steps strong { display: block; font-size: 18px; margin-bottom: 2px; }
+  .steps span { color: #4A564C; }
+
+  .gyms { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  form.lead-form { background: #FBF8F3; border: 1px solid var(--line); border-radius: 22px; padding: 32px; display: grid; gap: 16px; }
+  form.lead-form h3 { margin: 0; font: 700 26px/1.15 var(--display); }
+  .field { display: grid; gap: 6px; }
+  .field label { font-weight: 700; font-size: 14.5px; }
+  .field input, .field select, .field textarea { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); width: 100%; }
+  .field textarea { min-height: 96px; resize: vertical; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #4A564C; }
+  .check input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--sage); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .status { font-size: 15px; margin: 0; min-height: 1.4em; }
+  .status.ok { color: var(--sage); font-weight: 700; }
+  .status.err { color: var(--error); }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: 14.5px; }
+  footer .row { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 860px) {
+    nav.top-links a:not(.btn) { display: none; }
+    .hero, .dossier, .gyms { grid-template-columns: 1fr; }
+    .hero { padding: 32px 0 64px; gap: 28px; }
+    section.block { padding: 72px 0; }
+    .two { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/">KFIT<span>Pro</span></a>
+    <nav class="top-links" aria-label="Navigation principale">
+      <a href="#coachs">Coachs</a>
+      <a href="#salles">Salles de sport</a>
+      <a href="https://kfit.fr">KFIT pour les clients</a>
+      <a class="btn" href="https://app.kfit.fr">Se connecter</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Vos séances, votre tarif, vos horaires.</h1>
+    <div>
+      <p>KFIT met en relation des coachs sportifs vérifiés avec des clients près de chez eux. Vous choisissez quand, où et à quel prix vous travaillez.</p>
+      <div class="cta">
+        <a class="btn btn-solid" href="https://app.kfit.fr">Créer mon compte coach</a>
+        <a class="btn" href="#salles">Je suis une salle</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="block" id="coachs" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="title">Ce que KFIT vous garantit</h2>
+    <p class="lead">Les règles sont les mêmes pour tous les coachs, et elles sont inscrites dans l'application.</p>
+    <div class="terms">
+      <div><h3>Vous fixez votre tarif</h3><p>Votre tarif horaire, dans la limite du plafond du marché. En France, les prix sont affichés hors taxes.</p></div>
+      <div><h3>Refuser n'est jamais pénalisé</h3><p>Vous recevez des propositions de séances : vous acceptez celles qui vous conviennent, sans conséquence sur votre visibilité.</p></div>
+      <div><h3>Vos disponibilités, votre zone</h3><p>Vous indiquez vos créneaux de la semaine et le rayon autour de chez vous où vous vous déplacez.</p></div>
+      <div><h3>Paiement versé directement</h3><p>Le client paie en ligne par Stripe ; l'argent est versé sur votre compte Stripe, puis sur votre compte bancaire. Aucune commission KFIT n'est prélevée actuellement.</p></div>
+      <div><h3>Vos vidéos dans l'app</h3><p>Une fois validé, vous pouvez proposer vos vidéos d'entraînement, publiées après relecture par l'équipe.</p></div>
+      <div><h3>Une vraie équipe derrière</h3><p>Chaque dossier, chaque vidéo et chaque signalement est examiné par une personne, pas par un robot.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="dossier" aria-labelledby="dossier-title">
+    <div>
+      <h2 id="dossier-title">Votre dossier coach</h2>
+      <p>Pour exercer en France, voici les pièces que l'application vous demande. Votre profil n'est visible des clients qu'après validation par l'équipe KFIT.</p>
+      <p>Tout s'envoie depuis l'application, en photo ou en PDF. Préparez vos documents à l'avance pour aller plus vite.</p>
+    </div>
+    <ul class="docs">
+      <li><span>Vérification d'identité</span><span>pièce + selfie en direct</span></li>
+      <li><span>Photo professionnelle</span><span>obligatoire</span></li>
+      <li><span>Carte professionnelle d'éducateur sportif</span><span>obligatoire en France</span></li>
+      <li><span>Diplôme</span><span>BPJEPS, STAPS…</span></li>
+      <li><span>CV</span><span>obligatoire</span></li>
+      <li><span>Justificatif de statut indépendant</span><span>SIRET</span></li>
+      <li><span>Assurance responsabilité civile pro</span><span>en cours de validité</span></li>
+      <li><span>Attestation de premiers secours</span><span>PSC1 ou équivalent</span></li>
+    </ul>
+  </section>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <h2 class="title">Devenir coach KFIT</h2>
+    <ol class="steps">
+      <li><div><strong>Créez votre compte</strong><span>Sur app.kfit.fr, puis touchez « Devenir coach KFIT » dans le menu.</span></div></li>
+      <li><div><strong>Complétez votre profil</strong><span>Présentation, spécialités, tarif horaire, disponibilités et zone d'intervention.</span></div></li>
+      <li><div><strong>Envoyez vos justificatifs et vérifiez votre identité</strong><span>Tout se fait dans l'application, documents compris.</span></div></li>
+      <li><div><strong>Soumettez votre dossier</strong><span>L'équipe KFIT l'examine et vous répond dans l'application, avec un motif écrit en cas de refus.</span></div></li>
+      <li><div><strong>Activez vos paiements</strong><span>Ouvrez votre compte Stripe en quelques minutes pour être payé directement.</span></div></li>
+    </ol>
+    <p style="margin-top:32px"><a class="btn btn-solid" href="https://app.kfit.fr">Créer mon compte coach</a></p>
+  </div>
+</section>
+
+<section class="block" id="salles" style="padding-top:0">
+  <div class="wrap gyms">
+    <div>
+      <h2 class="title">Salles de sport : devenez partenaire</h2>
+      <p class="lead">Vous accueillez des coachs KFIT et leurs clients dans vos locaux. En échange, vous êtes rémunéré sur chaque séance organisée chez vous, selon les conditions du contrat de partenariat.</p>
+      <div class="terms" style="grid-template-columns:1fr">
+        <div><h3>De nouveaux clients chez vous</h3><p>Des personnes qui découvrent votre salle à travers leur coach.</p></div>
+        <div><h3>Un partenariat sur-mesure</h3><p>Créneaux, espaces mis à disposition et rémunération : tout est défini ensemble, par écrit, avant de commencer.</p></div>
+        <div><h3>En France pour commencer</h3><p>Les premiers partenariats démarrent à Tours, avant d'autres villes.</p></div>
+      </div>
+    </div>
+
+    <form class="lead-form" id="lead-form" novalidate>
+      <h3>Parlons de votre projet</h3>
+      <div class="field">
+        <label for="role">Vous êtes</label>
+        <select id="role" name="role" required>
+          <option value="gym">Une salle de sport</option>
+          <option value="coach">Un coach sportif</option>
+        </select>
+      </div>
+      <div class="two">
+        <div class="field"><label for="name">Nom et prénom</label><input id="name" name="name" autocomplete="name" required maxlength="120"></div>
+        <div class="field"><label for="company">Nom de la salle</label><input id="company" name="company" autocomplete="organization" maxlength="160"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+        <div class="field"><label for="city">Ville</label><input id="city" name="city" autocomplete="address-level2" required maxlength="120"></div>
+      </div>
+      <div class="field"><label for="message">Votre message (facultatif)</label><textarea id="message" name="message" maxlength="2000"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="website">Ne pas remplir</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <label class="check"><input type="checkbox" id="consent" required><span>J'accepte que KFIT utilise ces informations pour me recontacter au sujet d'un partenariat. Elles sont supprimées sur simple demande (<a href="/mentions-legales">en savoir plus</a>).</span></label>
+      <button class="btn btn-solid" type="submit">Envoyer ma demande</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <span>KFIT, une application FlexBridge</span>
+    <nav aria-label="Liens légaux">
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="https://app.kfit.fr/legal">Conditions d'utilisation</a>
+      <a href="https://app.kfit.fr/confidentialite">Confidentialité</a>
+      <a href="mailto:supportkfit@gmail.com">supportkfit@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Envoi réel : la demande est enregistrée dans la base KFIT (table site_leads), lisible uniquement par l'équipe.
+  const API = "https://kdzwlzdnxngnnracwphz.supabase.co/rest/v1/site_leads";
+  const KEY = "sb_publishable_DtoehLwY1u1QZrOSyrP8sg_zdiD8aGC"; // clé publique par conception
+  const form = document.getElementById("lead-form");
+  const status = document.getElementById("status");
+  const role = document.getElementById("role");
+  const company = document.getElementById("company");
+  const syncRole = () => { company.closest(".field").style.display = role.value === "gym" ? "" : "none"; };
+  role.addEventListener("change", syncRole); syncRole();
+  if (location.hash === "#coachs") role.value = "coach";
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    status.className = "status"; status.textContent = "";
+    if (form.website.value) return; // robot
+    const v = (id) => document.getElementById(id).value.trim();
+    if (!v("name") || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email")) || !v("city")) {
+      status.className = "status err"; status.textContent = "Indiquez votre nom, une adresse e-mail valide et votre ville."; return;
+    }
+    if (role.value === "gym" && !v("company")) { status.className = "status err"; status.textContent = "Indiquez le nom de votre salle."; return; }
+    if (!document.getElementById("consent").checked) { status.className = "status err"; status.textContent = "Cochez la case d'accord pour que nous puissions vous recontacter."; return; }
+    const btn = form.querySelector("button"); btn.disabled = true; btn.textContent = "Envoi…";
+    try {
+      const res = await fetch(API, {
+        method: "POST",
+        headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({ site: "kfit-pro", role: role.value, name: v("name"), email: v("email"), city: v("city"),
+          company: role.value === "gym" ? v("company") : null, message: v("message") || null, lang: "fr", consent: true }),
+      });
+      if (res.ok || res.status === 409) {
+        form.reset(); syncRole();
+        status.className = "status ok";
+        status.textContent = res.status === 409 ? "Votre demande nous était déjà parvenue : nous vous recontactons très vite." : "Demande envoyée. L'équipe KFIT vous répond par e-mail.";
+      } else throw new Error(String(res.status));
+    } catch {
+      status.className = "status err";
+      status.textContent = "L'envoi n'a pas fonctionné. Réessayez, ou écrivez-nous à supportkfit@gmail.com.";
+    } finally { btn.disabled = false; btn.textContent = "Envoyer ma demande"; }
+  });
+</script>
+</body>
+</html>
