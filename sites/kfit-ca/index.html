@@ -20,7 +20,7 @@
     --sage: #8A9F8E;
     --sand: #D8C9B4;
     --paper: #EFE9DE;
-    --muted: #9AA79C;
+    --muted: #B4BFB5;
     --line: #2C362D;
     --error: #E6907F;
     --display: "Bodoni Moda", "Didot", Georgia, serif;
@@ -87,6 +87,17 @@
     .features article, .features article + article { padding: 32px 0; border-left: 0; border-bottom: 1px solid var(--line); }
     .two { grid-template-columns: 1fr; }
   }
+
+  /* Lisibilité (textes courants uniquement, noms de marque et logos inchangés) */
+  body { font-size: 18px; line-height: 1.7; }
+  .hero-text p, .hero p { color: #E6E0D4; }
+  .universe p, .lead, .panel p, .dossier p { color: #E1DBCF; }
+  .trust p, .steps span, .features p, form.wait > p, .check { color: #D6D0C4; }
+  .trust p, .features p { font-size: 16.5px; line-height: 1.65; }
+  .note, .check, .hero small { font-size: 15px; }
+  .field label, .roles legend, .roles label { font-size: 15.5px; }
+  footer { font-size: 15.5px; }
+  nav.top-links { font-size: 16px; }
 </style>
 </head>
 <body>
