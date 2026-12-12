@@ -188,7 +188,7 @@
   <section class="hero">
     <div>
       <div class="countdown">
-        <p class="launch" style="margin:0">Sortie le 1er janvier 2027, d'abord en région Centre-Val de Loire</p>
+        <p class="launch" style="margin:0">Sortie le 1er janvier 2027 sur le web, d'abord en région Centre-Val de Loire. Applications iPhone et Android ensuite.</p>
         <div class="cd" id="countdown" role="timer" aria-label="Temps restant avant la sortie de Relève">
           <div><strong id="cd-j">--</strong><span>jours</span></div>
           <div><strong id="cd-h">--</strong><span>heures</span></div>
@@ -283,7 +283,7 @@
   <div class="wrap waitlist">
     <div>
       <h2 class="title">Soyez prévenu le jour de la sortie</h2>
-      <p class="lead">Inscrivez-vous sur la liste d'attente : vous recevrez un seul e-mail le 1er janvier 2027, avec le lien pour télécharger Relève.</p>
+      <p class="lead">Inscrivez-vous sur la liste d'attente : vous recevrez un seul e-mail le 1er janvier 2027, avec le lien pour utiliser Relève sur le web. Les applications iPhone et Android suivront.</p>
       <p class="lead" style="font-size:17px">Établissements, talents : les premiers inscrits de la région Centre-Val de Loire seront les premiers servis.</p>
     </div>
     <form id="wait" novalidate>
@@ -341,7 +341,7 @@
     var deux = function (n) { return n < 10 ? "0" + n : String(n); };
     function tick() {
       var reste = fin - Date.now();
-      if (reste <= 0) { box.outerHTML = '<p class="cd-live">Relève est disponible !</p>'; return; }
+      if (reste <= 0) { box.outerHTML = '<p class="cd-live">Relève est disponible sur le web !</p>'; return; }
       var t = Math.floor(reste / 1000);
       el.j.textContent = Math.floor(t / 86400); el.h.textContent = deux(Math.floor(t % 86400 / 3600));
       el.m.textContent = deux(Math.floor(t % 3600 / 60)); el.s.textContent = deux(t % 60);
