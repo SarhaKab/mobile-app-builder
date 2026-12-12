@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://releve-missions.fr/sitemap.xml
