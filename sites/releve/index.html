@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Relève met en relation les établissements (EHPAD, restaurants, hôtels, commerces, événementiel) avec des talents indépendants pour des missions ponctuelles. Sortie le 1er janvier 2027.">
+<meta name="description" content="Relève met en relation les établissements (EHPAD, restaurants, hôtels, commerces, événementiel) avec des talents indépendants pour des missions ponctuelles. Inscriptions ouvertes à partir du 1er janvier 2027.">
 <link rel="canonical" href="https://releve-missions.fr/">
 <meta property="og:title" content="Relève : missions ponctuelles, renforts fiables">
 <meta property="og:url" content="https://releve-missions.fr/">
@@ -193,8 +193,8 @@
   <section class="hero">
     <div>
       <div class="countdown">
-        <p class="launch" style="margin:0">Sortie le 1er janvier 2027 sur le web, d'abord en région Centre-Val de Loire. Applications iPhone et Android ensuite.</p>
-        <div class="cd" id="countdown" role="timer" aria-label="Temps restant avant la sortie de Relève">
+        <p class="launch" style="margin:0">Ouverture des inscriptions le 1er janvier 2027, d'abord en région Centre-Val de Loire. Les missions commenceront plus tard.</p>
+        <div class="cd" id="countdown" role="timer" aria-label="Temps restant avant l'ouverture des inscriptions">
           <div><strong id="cd-j">--</strong><span>jours</span></div>
           <div><strong id="cd-h">--</strong><span>heures</span></div>
           <div><strong id="cd-m">--</strong><span>minutes</span></div>
@@ -212,14 +212,14 @@
     </div>
 
     <article class="mission" aria-label="Exemple de mission">
-      <span class="tag">Secteur médical</span>
-      <h2>Agent de soins</h2>
-      <p class="where">EHPAD, Tours</p>
+      <span class="tag">Événementiel</span>
+      <h2>Hôte ou hôtesse d'accueil</h2>
+      <p class="where">Soirée d'entreprise, Tours</p>
       <dl>
-        <dt>Horaires</dt><dd>Nuit, 21 h – 7 h</dd>
-        <dt>Tarif</dt><dd>20 € de l'heure</dd>
-        <dt>Pause</dt><dd>Astreinte, rémunérée</dd>
-        <dt>Interlocuteur</dt><dd>L'infirmière coordinatrice</dd>
+        <dt>Horaires</dt><dd>Samedi, 16 h – 21 h</dd>
+        <dt>Tarif</dt><dd>16 € de l'heure</dd>
+        <dt>Pause</dt><dd>20 minutes</dd>
+        <dt>Interlocuteur</dt><dd>Responsable de l'événement</dd>
       </dl>
       <div class="accept">
         <div><strong>J'accepte la mission</strong><br><span>L'établissement a 30 secondes pour refuser</span></div>
@@ -288,8 +288,8 @@
 <section class="band" id="liste-attente" style="background: var(--violet-soft)">
   <div class="wrap waitlist">
     <div>
-      <h2 class="title">Soyez prévenu le jour de la sortie</h2>
-      <p class="lead">Inscrivez-vous sur la liste d'attente : vous recevrez un seul e-mail le 1er janvier 2027, avec le lien pour utiliser Relève sur le web. Les applications iPhone et Android suivront.</p>
+      <h2 class="title">Soyez prévenu de l'ouverture</h2>
+      <p class="lead" id="attente-texte">Inscrivez-vous sur la liste d'attente : vous recevrez un e-mail le 1er janvier 2027, avec le lien pour créer votre compte, puis un autre à l'ouverture des missions.</p>
       <p class="lead" style="font-size:17px">Établissements, talents : les premiers inscrits de la région Centre-Val de Loire seront les premiers servis.</p>
     </div>
     <form id="wait" novalidate>
@@ -341,7 +341,7 @@
   </div>
 </footer>
 <script>
-  // Compte à rebours jusqu'à la sortie : 1er janvier 2027, 00 h 00, heure de Paris.
+  // Compte à rebours jusqu'à l'ouverture des inscriptions : 1er janvier 2027, 00 h 00, heure de Paris.
   (function () {
     var fin = new Date("2027-01-01T00:00:00+01:00").getTime();
     var box = document.getElementById("countdown");
@@ -349,7 +349,12 @@
     var deux = function (n) { return n < 10 ? "0" + n : String(n); };
     function tick() {
       var reste = fin - Date.now();
-      if (reste <= 0) { box.outerHTML = '<p class="cd-live">Relève est disponible sur le web !</p>'; return; }
+      if (reste <= 0) {
+        box.outerHTML = '<p class="cd-live">Les inscriptions sont ouvertes !</p><p class="launch" style="margin:8px 0 14px">D\'abord en région Centre-Val de Loire. Les missions commenceront plus tard.</p><p style="margin:0"><a class="btn btn-solid" href="https://app.releve-missions.fr">Créer mon compte</a></p>';
+        document.querySelector(".hero .launch").remove();
+        document.getElementById("attente-texte").textContent = "Les inscriptions sont ouvertes sur app.releve-missions.fr. Vous préférez attendre ? Laissez votre e-mail : nous vous écrirons à l'ouverture des missions.";
+        return;
+      }
       var t = Math.floor(reste / 1000);
       el.j.textContent = Math.floor(t / 86400); el.h.textContent = deux(Math.floor(t % 86400 / 3600));
       el.m.textContent = deux(Math.floor(t % 3600 / 60)); el.s.textContent = deux(t % 60);
@@ -396,7 +401,7 @@
         form.reset(); majProfil(); majTel();
         status.className = "status ok";
         if (r.statut === "deja") { status.textContent = "Vous êtes déjà inscrit sur la liste d'attente." + (r.telephone_ajoute ? " Votre numéro a bien été ajouté." : ""); return; }
-        var msg = "C'est noté ! " + (r.email_envoye ? "Un e-mail de confirmation vient de vous être envoyé." : "Nous vous écrirons le 1er janvier 2027.");
+        var msg = "C'est noté ! " + (r.email_envoye ? "Un e-mail de confirmation vient de vous être envoyé." : (Date.now() < Date.parse("2027-01-01T00:00:00+01:00") ? "Nous vous écrirons le 1er janvier 2027." : "Nous vous écrirons à l'ouverture des missions."));
         if (r.pilote) msg += r.pilote.obtenue
           ? " Offre pilote : votre place est réservée. Il reste " + r.pilote.restantes + " place" + (r.pilote.restantes > 1 ? "s" : "") + " sur " + r.pilote.places + "."
           : " Offre pilote : les " + r.pilote.places + " places sont prises, vous êtes sur sa liste d'attente.";
