@@ -151,6 +151,8 @@
   .waitlist .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #4A3D55; }
   .waitlist .check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--violet); }
   .waitlist .hp { position: absolute; left: -9999px; }
+  .waitlist .field .fac { font-weight: 400; color: var(--muted); }
+  #w-appel-bloc[hidden] { display: none; }
   #w-etab { display: grid; gap: 14px; }
   #w-etab[hidden] { display: none; }
   .waitlist .check.pilote { padding: 14px 16px; border-radius: 14px; background: var(--brown-soft); color: #3F2E25; }
@@ -305,6 +307,8 @@
         <label class="check pilote"><input type="checkbox" id="w-pilote"><span><strong>Je veux profiter de l'offre pilote</strong> : frais de service offerts pendant 2 mois, réservés aux 10 premiers établissements de la région Centre-Val de Loire.</span></label>
       </div>
       <div class="field"><label for="w-email">E-mail</label><input id="w-email" type="email" autocomplete="email" required maxlength="254"></div>
+      <div class="field"><label for="w-tel">Téléphone <span class="fac">(facultatif)</span></label><input id="w-tel" type="tel" autocomplete="tel" maxlength="40"></div>
+      <label class="check" id="w-appel-bloc" hidden><input type="checkbox" id="w-appel"><span>J'accepte que Relève m'appelle à ce numéro au sujet de mon inscription et des missions. Je peux changer d'avis à tout moment.</span></label>
       <div class="hp" aria-hidden="true"><label for="w-site">Laisser vide</label><input id="w-site" tabindex="-1" autocomplete="off"></div>
       <label class="check"><input type="checkbox" id="w-consent" required><span>J'accepte que Relève m'écrive au sujet de sa sortie. Je peux demander la suppression de mes informations à tout moment (<a href="/mentions-legales#donnees">en savoir plus</a>).</span></label>
       <button class="btn btn-solid" type="submit">M'inscrire sur la liste d'attente</button>
@@ -364,11 +368,19 @@
     function majProfil() { etab.hidden = form.profil.value !== "etablissement"; }
     form.querySelectorAll('input[name="profil"]').forEach(function (r) { r.addEventListener("change", majProfil); });
     majProfil();
+    // Téléphone facultatif : l'accord pour être appelé n'est demandé que si un numéro est saisi
+    var tel = document.getElementById("w-tel"), appel = document.getElementById("w-appel"), appelBloc = document.getElementById("w-appel-bloc");
+    function majTel() { appelBloc.hidden = !tel.value.trim(); if (appelBloc.hidden) appel.checked = false; }
+    tel.addEventListener("input", majTel); tel.addEventListener("change", majTel);
+    function telValide(v) { return /^(0[1-9]\d{8}|\+[1-9]\d{7,14})$/.test(v.replace(/\(0\)/g, "").replace(/[\s.\-()\/]/g, "").replace(/^00/, "+")); }
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
       status.className = "status"; status.textContent = "";
       var email = document.getElementById("w-email").value.trim(), ville = document.getElementById("w-ville").value.trim();
       if (!ville || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { status.className = "status err"; status.textContent = "Indiquez votre ville et une adresse e-mail valide."; return; }
+      var numero = tel.value.trim(); majTel();
+      if (numero && !telValide(numero)) { status.className = "status err"; status.textContent = "Vérifiez votre numéro de téléphone, ou laissez ce champ vide."; return; }
+      if (numero && !appel.checked) { status.className = "status err"; status.textContent = "Cochez la case pour que nous puissions vous appeler, ou effacez votre numéro."; return; }
       if (!document.getElementById("w-consent").checked) { status.className = "status err"; status.textContent = "Cochez la case pour que nous puissions vous écrire."; return; }
       var btn = form.querySelector("button"), label = btn.textContent; btn.disabled = true; btn.textContent = "Envoi…";
       try {
@@ -376,14 +388,14 @@
         var res = await fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" },
           body: JSON.stringify({ profil: profil, nom: document.getElementById("w-nom").value.trim(),
             structure: profil === "etablissement" ? document.getElementById("w-structure").value.trim() : "",
-            ville: ville, email: email, consentement: true,
+            ville: ville, email: email, consentement: true, telephone: numero, accord_appel: !!numero && appel.checked,
             offre_pilote: profil === "etablissement" && document.getElementById("w-pilote").checked,
             site_web: document.getElementById("w-site").value }) });
         var r = await res.json().catch(function () { return {}; });
         if (!res.ok) throw new Error(String(res.status));
-        form.reset(); majProfil();
+        form.reset(); majProfil(); majTel();
         status.className = "status ok";
-        if (r.statut === "deja") { status.textContent = "Vous êtes déjà inscrit sur la liste d'attente."; return; }
+        if (r.statut === "deja") { status.textContent = "Vous êtes déjà inscrit sur la liste d'attente." + (r.telephone_ajoute ? " Votre numéro a bien été ajouté." : ""); return; }
         var msg = "C'est noté ! " + (r.email_envoye ? "Un e-mail de confirmation vient de vous être envoyé." : "Nous vous écrirons le 1er janvier 2027.");
         if (r.pilote) msg += r.pilote.obtenue
           ? " Offre pilote : votre place est réservée. Il reste " + r.pilote.restantes + " place" + (r.pilote.restantes > 1 ? "s" : "") + " sur " + r.pilote.places + "."
