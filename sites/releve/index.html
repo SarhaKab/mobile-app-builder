@@ -157,6 +157,7 @@
   #w-etab[hidden] { display: none; }
   .waitlist .check.pilote { padding: 14px 16px; border-radius: 14px; background: var(--brown-soft); color: #3F2E25; }
   .waitlist button { cursor: pointer; width: 100%; }
+  #w-rdv { text-align: center; } #w-rdv[hidden] { display: none; }
   .waitlist .status { margin: 0; font-weight: 600; }
   .waitlist .status.ok { color: #2F6B3F; } .waitlist .status.err { color: #A2402F; }
   @media (max-width: 860px) { .waitlist { grid-template-columns: 1fr; } }
@@ -291,6 +292,7 @@
       <h2 class="title">Soyez prévenu de l'ouverture</h2>
       <p class="lead" id="attente-texte">Inscrivez-vous sur la liste d'attente : vous recevrez un e-mail le 1er janvier 2027, avec le lien pour créer votre compte, puis un autre à l'ouverture des missions.</p>
       <p class="lead" style="font-size:17px">Établissements, talents : les premiers inscrits de la région Centre-Val de Loire seront les premiers servis.</p>
+      <p class="lead" style="font-size:17px">Vous préférez en parler ? <a href="/rendez-vous">Prenez rendez-vous</a>, nous vous appelons.</p>
     </div>
     <form id="wait" novalidate>
       <fieldset class="roles">
@@ -313,6 +315,7 @@
       <label class="check"><input type="checkbox" id="w-consent" required><span>J'accepte que Relève m'écrive au sujet de sa sortie. Je peux demander la suppression de mes informations à tout moment (<a href="/mentions-legales#donnees">en savoir plus</a>).</span></label>
       <button class="btn btn-solid" type="submit">M'inscrire sur la liste d'attente</button>
       <p class="status" id="w-status" role="status" aria-live="polite"></p>
+      <a class="btn" id="w-rdv" href="/rendez-vous" hidden>Choisir un rendez-vous téléphonique</a>
     </form>
   </div>
 </section>
@@ -334,6 +337,7 @@
   <div class="wrap row">
     <span>Relève, une application FlexBridge</span>
     <nav aria-label="Liens">
+      <a href="/rendez-vous">Prendre rendez-vous</a>
       <a href="/mentions-legales">Mentions légales</a>
       <a href="https://www.instagram.com/releve.app">Instagram</a>
       <a href="mailto:support.flexbridge@gmail.com">support.flexbridge@gmail.com</a>
@@ -399,6 +403,7 @@
         var r = await res.json().catch(function () { return {}; });
         if (!res.ok) throw new Error(String(res.status));
         form.reset(); majProfil(); majTel();
+        var rdv = document.getElementById("w-rdv"); rdv.href = "/rendez-vous?de=liste&profil=" + profil; rdv.hidden = false;
         status.className = "status ok";
         if (r.statut === "deja") { status.textContent = "Vous êtes déjà inscrit sur la liste d'attente." + (r.telephone_ajoute ? " Votre numéro a bien été ajouté." : ""); return; }
         var msg = "C'est noté ! " + (r.email_envoye ? "Un e-mail de confirmation vient de vous être envoyé." : (Date.now() < Date.parse("2027-01-01T00:00:00+01:00") ? "Nous vous écrirons le 1er janvier 2027." : "Nous vous écrirons à l'ouverture des missions."));
