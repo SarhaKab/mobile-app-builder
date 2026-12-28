@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prendre rendez-vous par téléphone | Relève</title>
+<link rel="icon" type="image/svg+xml" href="/icone-releve.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Établissements et talents : choisissez un créneau, l'équipe Relève vous appelle. Du lundi au vendredi, de 9 h à 12 h et de 14 h à 17 h.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://releve-missions.fr/rendez-vous">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root { --violet: #5B2A86; --violet-deep: #3E1B5E; --violet-soft: #EFE7F6; --brown: #6B4A3A; --ink: #24172F; --muted: #5A4D63; --line: #E3D8EC;
+    --font: "Bricolage Grotesque", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 400 18px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: var(--violet); }
+  :focus-visible { outline: 3px solid var(--brown); outline-offset: 3px; border-radius: 6px; }
+  main { width: min(720px, 100% - 40px); margin: 0 auto; padding: 28px 0 80px; }
+  h1 { font: 800 clamp(34px, 7vw, 54px)/1.04 var(--font); letter-spacing: -.03em; color: var(--violet-deep); margin: 36px 0 14px; }
+  h1:focus { outline: none; }
+  h2, legend { font: 800 21px/1.25 var(--font); color: var(--violet-deep); margin: 0 0 12px; padding: 0; }
+  .lead { margin: 0 0 36px; color: #4A3D55; }
+  fieldset { border: 0; padding: 0; margin: 0 0 36px; min-width: 0; }
+  form section { margin: 0 0 36px; }
+  .choix { display: grid; gap: 10px; }
+  .choix input { position: absolute; opacity: 0; pointer-events: none; }
+  .choix label { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 50px; padding: 6px 8px; border: 2px solid var(--line); border-radius: 14px; font-weight: 600; cursor: pointer; }
+  .choix label:hover { border-color: #B79BD0; }
+  .choix label:has(input:checked) { border-color: var(--violet); background: var(--violet); color: #fff; }
+  .choix label:has(input:focus-visible) { outline: 3px solid var(--brown); outline-offset: 2px; }
+  #profils { grid-template-columns: 1fr 1fr; }
+  #jours { grid-template-columns: repeat(5, 1fr); }
+  #jours label { flex-direction: column; line-height: 1.25; min-height: 78px; }
+  #jours small { font-size: 14px; font-weight: 400; }
+  #jours b { font: 800 22px/1.15 var(--font); }
+  .plus { margin-top: 12px; background: none; border: 0; padding: 10px 0; font: 600 16px var(--font); color: var(--violet); text-decoration: underline; cursor: pointer; }
+  .moment { font-weight: 600; margin: 0 0 8px; }
+  .heures { grid-template-columns: repeat(6, 1fr); margin-bottom: 20px; font-variant-numeric: tabular-nums; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .champs { display: grid; gap: 16px; }
+  .champ label { display: block; font-weight: 600; font-size: 16px; margin-bottom: 6px; }
+  .champ span { font-weight: 400; color: var(--muted); }
+  .champ input, .champ textarea { width: 100%; min-height: 50px; padding: 11px 14px; border: 1.5px solid #CFC0DC; border-radius: 12px; font: 400 17px/1.5 var(--font); color: var(--ink); }
+  .champ textarea { min-height: 88px; resize: vertical; }
+  .accord { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; color: #4A3D55; }
+  .accord input { flex: none; width: 20px; height: 20px; margin-top: 3px; accent-color: var(--violet); }
+  .btn { display: block; width: 100%; padding: 17px 24px; border-radius: 14px; border: 2px solid var(--violet); background: var(--violet); color: #fff; font: 600 17px/1.2 var(--font); text-align: center; text-decoration: none; cursor: pointer; }
+  .btn:hover { background: var(--violet-deep); border-color: var(--violet-deep); }
+  .btn[disabled] { opacity: .6; cursor: default; }
+  .etat { margin: 14px 0 0; font-weight: 600; color: #A2402F; }
+  .recap { background: var(--violet-soft); border-radius: 18px; padding: 22px 24px; margin: 0 0 24px; }
+  .recap strong { display: block; font: 800 24px/1.25 var(--font); color: var(--violet-deep); }
+  .piege { position: absolute; left: -9999px; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15.5px; display: flex; gap: 22px; flex-wrap: wrap; }
+  @media (max-width: 560px) {
+    #jours { gap: 6px; } #jours label { min-height: 70px; padding: 4px 2px; } #jours small { font-size: 13px; } #jours b { font-size: 20px; }
+    .heures { grid-template-columns: repeat(3, 1fr); }
+    .deux { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a href="/"><img src="/logo-releve.svg" alt="Relève, accueil" width="170" height="48" style="display:block;height:48px;width:auto"></a>
+
+  <div id="vue-form">
+    <h1>Parlons-en au téléphone</h1>
+    <p class="lead">Choisissez un créneau de 30 minutes : l'équipe Relève vous appelle. C'est gratuit, pour les établissements comme pour les talents.</p>
+    <form id="rdv" novalidate>
+      <fieldset>
+        <legend>Vous êtes</legend>
+        <div class="choix" id="profils">
+          <label><input type="radio" name="profil" value="etablissement" checked>Un établissement</label>
+          <label><input type="radio" name="profil" value="talent">Un talent</label>
+        </div>
+      </fieldset>
+      <p id="chargement" role="status">Recherche des créneaux libres…</p>
+      <div id="creneaux" hidden>
+        <fieldset>
+          <legend>Le jour</legend>
+          <div class="choix" id="jours"></div>
+          <button type="button" class="plus" id="plus">Voir plus de jours</button>
+        </fieldset>
+        <fieldset>
+          <legend>L'heure <span style="font-weight:400;font-size:16px;color:var(--muted)">(heure de Paris)</span></legend>
+          <div id="heures"></div>
+        </fieldset>
+      </div>
+      <section>
+        <h2>Vos coordonnées</h2>
+        <div class="champs">
+          <div class="champ" id="bloc-structure"><label for="structure">Nom de l'établissement</label><input id="structure" autocomplete="organization" maxlength="160"></div>
+          <div class="champ"><label for="nom">Nom et prénom</label><input id="nom" autocomplete="name" maxlength="120" required></div>
+          <div class="deux">
+            <div class="champ"><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" maxlength="40" required></div>
+            <div class="champ"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" maxlength="254" required></div>
+          </div>
+          <div class="champ"><label for="sujet">De quoi voulez-vous parler ? <span>(facultatif)</span></label><textarea id="sujet" maxlength="500"></textarea></div>
+          <div class="piege" aria-hidden="true"><label for="site">Laisser vide</label><input id="site" tabindex="-1" autocomplete="off"></div>
+          <label class="accord"><input type="checkbox" id="accord" required><span>J'accepte que Relève utilise ces informations pour m'appeler et m'écrire au sujet de ce rendez-vous (<a href="/mentions-legales#donnees">en savoir plus</a>).</span></label>
+        </div>
+      </section>
+      <button class="btn" type="submit" id="valider">Confirmer le rendez-vous</button>
+      <p class="etat" id="etat" role="alert"></p>
+    </form>
+  </div>
+
+  <div id="vue-ok" hidden>
+    <h1 tabindex="-1">C'est noté !</h1>
+    <div class="recap"><strong id="ok-date"></strong>Nous vous appellerons au <span id="ok-tel"></span>.</div>
+    <p id="ok-mail"></p>
+  </div>
+
+  <div id="vue-annuler" hidden>
+    <h1 tabindex="-1" id="an-titre">Annuler votre rendez-vous ?</h1>
+    <p class="lead" id="an-texte">Le créneau sera libéré. Vous pourrez ensuite en choisir un autre.</p>
+    <button class="btn" type="button" id="an-oui">Annuler le rendez-vous</button>
+    <a class="btn" id="an-autre" href="/rendez-vous" hidden>Choisir un autre créneau</a>
+    <p class="etat" id="an-etat" role="alert"></p>
+  </div>
+
+  <footer><a href="/">releve-missions.fr</a><a href="/mentions-legales">Mentions légales</a><a href="mailto:support.flexbridge@gmail.com">support.flexbridge@gmail.com</a></footer>
+</main>
+<script>
+(function () {
+  // Fonction serveur « rendez-vous » de Relève : créneaux libres, réservation, annulation. Clé publique par conception.
+  var API = "https://judrezukopidnhibodek.supabase.co/functions/v1/rendez-vous";
+  var KEY = "sb_publishable_LNINzM8_woAJq6PDPPeduA_tUxIHe6P";
+  var ECRIRE = "écrivez à support.flexbridge@gmail.com.";
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("rdv"), etat = $("etat"), params = new URLSearchParams(location.search);
+  var source = ["liste", "email", "application"].indexOf(params.get("de")) >= 0 ? params.get("de") : "site";
+  var libres = {}, tousLesJours = false, PREMIERS = 5;
+
+  function fmt(options) { options.timeZone = "Europe/Paris"; return new Intl.DateTimeFormat("fr-FR", options); }
+  var cleJour = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" });
+  var fSemaine = fmt({ weekday: "short" }), fJour = fmt({ day: "numeric" }), fMois = fmt({ month: "short" });
+  var fHeure = fmt({ hour: "2-digit", minute: "2-digit" }), fLong = fmt({ weekday: "long", day: "numeric", month: "long" });
+  function heure(d) { return fHeure.format(d).replace(/^0/, "").replace(":", "\u00a0h\u00a0"); }
+  function complet(iso) { var d = new Date(iso), t = fLong.format(d) + " à " + heure(d); return t.charAt(0).toUpperCase() + t.slice(1); }
+  function coche(nom) { var i = form.querySelector('input[name="' + nom + '"]:checked'); return i ? i.value : ""; }
+  function appel(corps) {
+    return fetch(API, corps ? { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(corps) } : { headers: { apikey: KEY } })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); });
+  }
+  function option(nom, valeur, contenu, libelle) {
+    var l = document.createElement("label"), i = document.createElement("input");
+    i.type = "radio"; i.name = nom; i.value = valeur; if (libelle) i.setAttribute("aria-label", libelle);
+    l.appendChild(i); contenu.forEach(function (c) { l.appendChild(c); }); return l;
+  }
+  function el(balise, texte) { var e = document.createElement(balise); e.textContent = texte; return e; }
+
+  function montrerJours() {
+    var garde = coche("jour"), cles = Object.keys(libres).sort();
+    var vus = tousLesJours ? cles : cles.slice(0, PREMIERS);
+    if (vus.indexOf(garde) < 0) garde = vus[0];
+    $("jours").textContent = "";
+    vus.forEach(function (c) {
+      var d = new Date(libres[c][0]);
+      var o = option("jour", c, [el("small", fSemaine.format(d)), el("b", fJour.format(d)), el("small", fMois.format(d))], fLong.format(d));
+      o.querySelector("input").checked = c === garde;
+      $("jours").appendChild(o);
+    });
+    $("plus").hidden = tousLesJours || cles.length <= PREMIERS;
+    montrerHeures();
+  }
+  function montrerHeures() {
+    var liste = libres[coche("jour")] || [], zone = $("heures"); zone.textContent = "";
+    [["Matin", function (h) { return h < 12; }], ["Après-midi", function (h) { return h >= 12; }]].forEach(function (m) {
+      var ici = liste.filter(function (iso) { return m[1](parseInt(fHeure.format(new Date(iso)), 10)); });
+      if (!ici.length) return;
+      var p = el("p", m[0]); p.className = "moment"; zone.appendChild(p);
+      var g = document.createElement("div"); g.className = "choix heures";
+      ici.forEach(function (iso) { g.appendChild(option("debut", iso, [document.createTextNode(heure(new Date(iso)))])); });
+      zone.appendChild(g);
+    });
+  }
+  function charger() {
+    return appel().then(function (r) {
+      if (!r.ok) throw new Error();
+      libres = {};
+      r.j.creneaux.forEach(function (iso) { var c = cleJour.format(new Date(iso)); (libres[c] = libres[c] || []).push(iso); });
+      var aucun = !r.j.creneaux.length;
+      $("chargement").hidden = !aucun; $("creneaux").hidden = aucun; $("valider").disabled = aucun;
+      if (aucun) $("chargement").textContent = "Tous les créneaux sont pris pour le moment. Revenez demain, ou " + ECRIRE;
+      else montrerJours();
+    }).catch(function () {
+      $("chargement").hidden = false; $("creneaux").hidden = true; $("valider").disabled = true;
+      $("chargement").textContent = "Les créneaux ne se chargent pas. Actualisez la page, ou " + ECRIRE;
+    });
+  }
+  function majProfil() { $("bloc-structure").hidden = coche("profil") !== "etablissement"; }
+  function telValide(v) { return /^(0[1-9]\d{8}|\+[1-9]\d{7,14})$/.test(v.replace(/\(0\)/g, "").replace(/[\s.\-()\/]/g, "").replace(/^00/, "+")); }
+  function refuser(message, id) { etat.textContent = message; if (id) $(id).focus(); }
+  function vue(id) { ["vue-form", "vue-ok", "vue-annuler"].forEach(function (v) { $(v).hidden = v !== id; }); }
+
+  form.addEventListener("change", function (e) { if (e.target.name === "jour") montrerHeures(); if (e.target.name === "profil") majProfil(); });
+  $("plus").addEventListener("click", function () { tousLesJours = true; montrerJours(); form.querySelector('input[name="jour"]:checked').focus(); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); etat.textContent = "";
+    var debut = coche("debut"), nom = $("nom").value.trim(), tel = $("tel").value.trim(), email = $("email").value.trim(), profil = coche("profil");
+    if (!debut) { refuser("Choisissez une heure pour votre rendez-vous."); var h = form.querySelector('input[name="debut"]'); if (h) h.focus(); return; }
+    if (!nom) return refuser("Indiquez votre nom.", "nom");
+    if (!telValide(tel)) return refuser("Vérifiez votre numéro de téléphone : c'est à ce numéro que nous vous appellerons.", "tel");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return refuser("Indiquez une adresse e-mail valide.", "email");
+    if (!$("accord").checked) return refuser("Cochez la case pour que nous puissions vous appeler.", "accord");
+    var b = $("valider"); b.disabled = true; b.textContent = "Envoi…";
+    appel({ action: "reserver", debut: debut, profil: profil, nom: nom, structure: profil === "etablissement" ? $("structure").value.trim() : "",
+      telephone: tel, email: email, sujet: $("sujet").value.trim(), consentement: true, source: source, site_web: $("site").value })
+      .then(function (r) {
+        if (r.ok) {
+          $("ok-date").textContent = complet(debut); $("ok-tel").textContent = tel;
+          $("ok-mail").textContent = r.j.email_envoye
+            ? "Un e-mail de confirmation vient de partir, avec le rendez-vous pour votre agenda et un lien pour annuler si besoin."
+            : "L'e-mail de confirmation n'a pas pu partir, mais votre rendez-vous est bien enregistré. Pour l'annuler, " + ECRIRE;
+          vue("vue-ok"); $("vue-ok").querySelector("h1").focus(); window.scrollTo(0, 0); return;
+        }
+        if (r.j.erreur === "pris") return charger().then(function () { refuser("Ce créneau vient d'être pris. Choisissez une autre heure."); });
+        if (r.j.erreur === "deja") return refuser("Vous avez déjà un rendez-vous à venir avec cette adresse e-mail. Pour en changer, annulez-le d'abord avec le lien reçu par e-mail.");
+        if (r.j.erreur === "trop") return refuser("Trop de tentatives. Réessayez dans une heure, ou " + ECRIRE);
+        throw new Error();
+      })
+      .catch(function () { refuser("L'envoi n'a pas fonctionné. Réessayez, ou " + ECRIRE); })
+      .then(function () { b.disabled = false; b.textContent = "Confirmer le rendez-vous"; });
+  });
+
+  // Le jeton d'annulation est après le # : il n'est jamais envoyé à l'hébergeur du site
+  function demarrer() {
+    var jeton = (location.hash.match(/^#annuler=([0-9a-f-]{36})$/i) || [])[1];
+    if (!jeton) { vue("vue-form"); return charger(); }
+    vue("vue-annuler");
+    $("an-oui").onclick = function () {
+      var b = this; b.disabled = true; $("an-etat").textContent = "";
+      appel({ action: "annuler", jeton: jeton }).then(function (r) {
+        if (!r.ok && r.j.erreur !== "introuvable") throw new Error();
+        $("an-titre").textContent = r.ok ? "Rendez-vous annulé" : "Rien à annuler";
+        $("an-texte").textContent = r.ok ? complet(r.j.debut) + " : ce rendez-vous n'aura pas lieu. Pensez à le retirer de votre agenda." : "Ce rendez-vous est déjà annulé ou déjà passé.";
+        b.hidden = true; $("an-autre").hidden = false; $("an-titre").focus();
+      }).catch(function () { b.disabled = false; $("an-etat").textContent = "L'annulation n'a pas fonctionné. Réessayez, ou " + ECRIRE; });
+    };
+  }
+  if (params.get("profil") === "talent") form.querySelector('input[value="talent"]').checked = true;
+  majProfil(); demarrer();
+  window.addEventListener("hashchange", demarrer);
+})();
+</script>
+</body>
+</html>
