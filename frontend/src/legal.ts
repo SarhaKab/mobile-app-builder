@@ -69,6 +69,7 @@ const FR: Record<LegalDoc, Section[]> = {
     { title: "Pourquoi (finalités et bases légales)", paragraphs: [
       "Fournir le service (compte, vidéos, réservations, paiements, notifications) : exécution du contrat. Vérifier les coachs, prévenir la fraude et traiter les signalements : intérêt légitime et obligations légales. Données de santé, vérification d'identité par reconnaissance faciale et assistant IA : votre consentement, que vous pouvez retirer à tout moment dans « Confidentialité ». Obligations comptables : obligation légale.",
       "Aucune donnée n'est vendue ni utilisée à des fins publicitaires. Aucun suivi publicitaire n'est installé.",
+      "Les visites de la version web sont comptées sans cookie et sans enregistrer d'adresse IP ni d'identifiant (écran vu, site de provenance, type d'appareil), sous forme de totaux par jour gardés 25 mois au plus. Si votre navigateur envoie le signal « Ne pas me suivre » ou « Global Privacy Control », votre visite n'est pas comptée.",
     ] },
     { title: "Destinataires et hébergement", paragraphs: [
       "Le coach ou le client d'une séance (uniquement ce qui est nécessaire à la séance), l'équipe KFIT, et nos prestataires : Supabase (base de données et fichiers, serveurs à Paris, Union européenne), Vercel (site web), Stripe (paiements), Anthropic (assistant IA, États-Unis), Expo (application mobile).",
@@ -139,6 +140,7 @@ const EN: Record<LegalDoc, Section[]> = {
     { title: "Purposes and legal bases", paragraphs: [
       "Providing the service (account, videos, bookings, payments, notifications): performance of the contract. Checking coaches, preventing fraud and handling reports: legitimate interest and legal obligations. Health data, identity verification by facial recognition and AI assistant: your consent, which you can withdraw at any time in \"Privacy\". Accounting: legal obligation.",
       "No data is sold or used for advertising. No advertising tracking is installed.",
+      "Visits to the web version are counted without cookies and without storing IP addresses or identifiers (screen viewed, referring website, device type), as daily totals kept for up to 25 months. If your browser sends a Do Not Track or Global Privacy Control signal, your visit is not counted.",
     ] },
     { title: "Recipients and hosting", paragraphs: [
       "The coach or client of a session (only what the session requires), the KFIT team, and our providers: Supabase (database and files, servers in Paris, European Union), Vercel (website), Stripe (payments), Anthropic (AI assistant, United States), Expo (mobile app).",
@@ -203,6 +205,7 @@ const ES: Record<LegalDoc, Section[]> = {
     { title: "Finalidades y bases legales", paragraphs: [
       "Prestar el servicio (cuenta, vídeos, reservas, pagos, notificaciones): ejecución del contrato. Verificar a los coaches, prevenir el fraude y tratar las denuncias: interés legítimo y obligaciones legales. Datos de salud, verificación de identidad por reconocimiento facial y asistente IA: tu consentimiento, que puedes retirar en cualquier momento en «Privacidad». Contabilidad: obligación legal.",
       "Ningún dato se vende ni se usa con fines publicitarios. No se instala ningún seguimiento publicitario.",
+      "Las visitas a la versión web se cuentan sin cookies y sin guardar direcciones IP ni identificadores (pantalla vista, sitio de procedencia, tipo de dispositivo), como totales diarios conservados 25 meses como máximo. Si su navegador envía la señal «No rastrear» o «Global Privacy Control», su visita no se cuenta.",
     ] },
     { title: "Destinatarios y alojamiento", paragraphs: [
       "El coach o el cliente de una sesión (solo lo necesario para la sesión), el equipo KFIT y nuestros proveedores: Supabase (base de datos y archivos, servidores en París, Unión Europea), Vercel (sitio web), Stripe (pagos), Anthropic (asistente IA, Estados Unidos), Expo (aplicación móvil).",
