@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travailler à son compte avec Relève | Talents</title>
+<link rel="icon" type="image/svg+xml" href="/icone-releve.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Indépendants : inscription gratuite, choix de vos missions, commission de 10 % affichée à l'avance. Voici comment Relève fonctionne et ce qui reste à votre charge.">
+<link rel="canonical" href="https://releve-missions.fr/talents">
+<meta property="og:title" content="Travailler à son compte avec Relève">
+<meta property="og:url" content="https://releve-missions.fr/talents">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  /* Mêmes couleurs et mêmes formes que la page d'accueil */
+  :root { --violet: #5B2A86; --violet-deep: #3E1B5E; --violet-soft: #EFE7F6; --brown: #6B4A3A; --brown-soft: #F4ECE6; --ink: #24172F; --muted: #5A4D63; --line: #E3D8EC; --font: "Bricolage Grotesque", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 400 18px/1.65 var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--brown); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1140px, 100% - 48px); margin-inline: auto; }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; }
+  header.top nav { font-size: 16px; } header.top nav a { color: var(--muted); display: inline-block; padding: 10px 0; }
+  .btn { display: inline-block; padding: 16px 24px; border-radius: 14px; font: 600 16px/1.1 var(--font); text-decoration: none; border: 2px solid var(--violet); color: var(--violet); }
+  .btn:hover { background: var(--violet-soft); }
+  .btn-solid { background: var(--violet); color: #fff; } .btn-solid:hover { background: var(--violet-deep); border-color: var(--violet-deep); }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; padding: 40px 0 88px; }
+  h1 { font: 800 clamp(42px, 6vw, 76px)/.98 var(--font); letter-spacing: -.035em; margin: 0 0 22px; color: var(--violet-deep); }
+  .hero p { font-size: 20px; color: #3A2E44; margin: 0 0 26px; max-width: 30em; }
+  .hero .etat { font-size: 16.5px; font-weight: 600; color: var(--brown); margin: 22px 0 0; }
+  .mission { border: 2px solid var(--violet); border-radius: 24px; padding: 26px; box-shadow: 10px 10px 0 var(--violet); max-width: 430px; width: 100%; justify-self: end; }
+  .mission h2 { font: 800 28px/1.1 var(--font); letter-spacing: -.02em; margin: 0 0 4px; }
+  .mission .ou { color: var(--muted); margin: 0 0 18px; font-size: 17px; }
+  dl { margin: 0; }
+  .compte div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .compte dt { color: var(--muted); } .compte dd { margin: 0; font-weight: 600; white-space: nowrap; }
+  .compte .total { background: var(--violet); color: #fff; border: 0; border-radius: 14px; padding: 14px 16px; margin-top: 8px; align-items: center; }
+  .compte .total dt { color: #fff; } .compte .total dd { font: 800 26px/1 var(--font); }
+  .note { font-size: 15px; color: var(--muted); margin: 14px 0 0 !important; line-height: 1.5; }
+  section.band { padding: 84px 0; }
+  .violet { background: var(--violet-deep); color: #fff; } .brown { background: var(--brown-soft); }
+  h2.title { font: 800 clamp(32px, 4.4vw, 52px)/1.04 var(--font); letter-spacing: -.03em; margin: 0 0 34px; max-width: 17em; }
+  ol.etapes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: e; }
+  ol.etapes li { counter-increment: e; border-top: 3px solid var(--violet); padding-top: 18px; }
+  ol.etapes li::before { content: counter(e); font: 800 34px/1 var(--font); color: var(--violet); }
+  h3 { font: 800 21px/1.25 var(--font); margin: 10px 0 6px; }
+  ol.etapes p, .metiers p, .deux p { margin: 0; font-size: 17px; line-height: 1.6; }
+  .metiers { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; border-top: 1px solid rgba(255,255,255,.2); }
+  .metiers div { padding: 20px 0 24px; border-bottom: 1px solid rgba(255,255,255,.2); } .metiers p { color: #EFE6F6; }
+  .violet .apres { margin: 28px 0 0; color: #F1E9F7; max-width: 42em; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .deux h2 { font: 800 clamp(28px, 3.4vw, 38px)/1.08 var(--font); letter-spacing: -.025em; margin: 0 0 14px; }
+  .deux h3 { margin-top: 22px; }
+  details { border-bottom: 1px solid var(--line); max-width: 820px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 19px; padding: 18px 0; } details p { margin: 0 0 20px; max-width: 42em; }
+  .fin { background: var(--violet-soft); } .fin p { max-width: 38em; margin: -14px 0 26px; }
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 15.5px; border-top: 1px solid var(--line); }
+  footer .row, footer nav { display: flex; flex-wrap: wrap; gap: 14px 24px; } footer .row { justify-content: space-between; }
+  @media (max-width: 880px) {
+    .hero, .deux, .metiers { grid-template-columns: 1fr; } .hero { gap: 40px; padding: 20px 0 64px; } .mission { justify-self: start; width: calc(100% - 10px); }
+    ol.etapes { grid-template-columns: 1fr 1fr; } section.band { padding: 64px 0; }
+  }
+  @media (max-width: 560px) { ol.etapes { grid-template-columns: 1fr; } header.top img { height: 48px !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><img src="/logo-releve-signature.svg" alt="Relève, les compétences au bon endroit, accueil" width="213" height="60" style="display:block;height:60px;width:auto"></a>
+    <nav aria-label="Navigation"><a href="/#etablissements">Établissements</a></nav>
+  </header>
+  <section class="hero">
+    <div>
+      <h1>Travaillez à votre compte, choisissez vos missions.</h1>
+      <p>Relève met des professionnels indépendants en relation avec des établissements près de chez eux. Vous voyez le tarif, les horaires et le lieu avant de dire oui.</p>
+      <div class="cta">
+        <a class="btn btn-solid" href="https://app.releve-missions.fr">Créer mon compte</a>
+        <a class="btn" href="/rendez-vous">Être appelé</a>
+      </div>
+      <p class="etat">L'inscription est gratuite et ouverte, d'abord en région Centre-Val de Loire. Les missions ne sont pas encore ouvertes : nous vous préviendrons.</p>
+    </div>
+    <article class="mission" aria-label="Exemple de calcul">
+      <h2>Serveur ou serveuse</h2>
+      <p class="ou">Exemple pour 5 heures payées</p>
+      <dl class="compte">
+        <div><dt>Tarif de la mission</dt><dd>15 € de l'heure</dd></div>
+        <div><dt>Prestation</dt><dd>75,00 €</dd></div>
+        <div><dt>Commission Relève, 10 %</dt><dd>− 7,50 €</dd></div>
+        <div class="total"><dt>Versé au talent</dt><dd>67,50 €</dd></div>
+      </dl>
+      <p class="note">Vos cotisations et vos impôts sont à payer sur vos revenus. Ce n'est pas un salaire net.</p>
+    </article>
+  </section>
+</div>
+
+<section class="band brown">
+  <div class="wrap">
+    <h2 class="title">De l'inscription au paiement</h2>
+    <ol class="etapes">
+      <li><h3>Créez votre compte</h3><p>Vous indiquez votre ville et les secteurs qui vous intéressent. Le SIRET peut attendre.</p></li>
+      <li><h3>Complétez votre profil</h3><p>Ajoutez votre SIRET, votre IBAN et vos justificatifs. Votre identité est vérifiée par Stripe.</p></li>
+      <li><h3>Choisissez une mission</h3><p>Vous recevez une alerte. Si vous acceptez, l'établissement a 30 secondes pour refuser.</p></li>
+      <li><h3>Pointez et soyez payé</h3><p>Vous pointez votre arrivée et votre départ. Le paiement est lancé une fois les heures validées.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band violet">
+  <div class="wrap">
+    <h2 class="title">Les métiers prévus</h2>
+    <div class="metiers">
+      <div><h3>Médico-social</h3><p>Agent de service hospitalier (ASH), auxiliaire de vie, AMP, AES, moniteur-éducateur, éducateur spécialisé.</p></div>
+      <div><h3>Restauration et hôtellerie</h3><p>Service, chef de rang, bar, cuisine, commis, plonge, maître d'hôtel.</p></div>
+      <div><h3>Commerce et logistique</h3><p>Vente, caisse, libre-service, inventaire, préparation de commandes, manutention, cariste.</p></div>
+      <div><h3>Événementiel</h3><p>Accueil, service, vestiaire, billetterie, montage et démontage, photo, vidéo.</p></div>
+    </div>
+    <p class="apres">Certains métiers demandent un diplôme ou une carte professionnelle. Pour le soin et la sécurité, nous vérifions encore dans quelles conditions un indépendant peut intervenir. La liste peut donc changer avant l'ouverture des missions.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap deux">
+    <div>
+      <h2>Ce que vous décidez</h2>
+      <h3>Vos missions</h3><p>Ne pas répondre à une alerte n'a aucune conséquence sur votre compte.</p>
+      <h3>Vos clients</h3><p>Vous pouvez travailler avec d'autres établissements et d'autres plateformes.</p>
+      <h3>Votre avis</h3><p>Après une mission, vous notez l'établissement, et il vous note aussi.</p>
+    </div>
+    <div>
+      <h2>Ce qui reste à votre charge</h2>
+      <h3>Votre activité</h3><p>Vous êtes immatriculé à votre compte et vous déclarez vos revenus.</p>
+      <h3>Votre assurance</h3><p>Il vous faut une responsabilité civile professionnelle. Relève ne fournit pas d'assurance.</p>
+      <h3>Vos arrêts</h3><p>Un indépendant n'a ni congés payés ni indemnité de fin de mission. Prévoyez-le dans votre budget.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="title">Vos questions</h2>
+    <details><summary>Je n'ai pas encore de SIRET. Puis-je m'inscrire ?</summary><p>Oui. Vous pouvez créer votre compte et ajouter votre SIRET plus tard. Il sera obligatoire pour accepter une mission.</p></details>
+<details><summary>Est-ce un contrat de travail ?</summary><p>Non. Vous travaillez à votre compte et un contrat de prestation est préparé entre vous et l'établissement. Relève ne propose ni CDD ni intérim pour le moment.</p></details>
+<details><summary>Et si j'ai un empêchement ?</summary><p>Prévenez dans l'application dès que possible. Plus de 24 heures avant le début, il n'y a aucune conséquence. Plus tard, les deux premiers désistements donnent un avertissement, le 3e suspend le compte 7 jours et le 4e 30 jours.</p></details>
+<details><summary>Et si l'établissement annule ?</summary><p>S'il annule moins de 24 heures avant le début, vous recevez 50 % du montant prévu, sans commission Relève. S'il annule plus tôt, rien n'est dû.</p></details>
+<details><summary>Quand serai-je payé ?</summary><p>Le paiement est lancé quand vos heures sont validées. L'établissement a 48 heures après votre départ pour répondre ; sans réponse, elles sont validées automatiquement. Le délai d'arrivée dépend ensuite de Stripe et de votre banque.</p></details>
+  </div>
+</section>
+
+<section class="band fin">
+  <div class="wrap">
+    <h2 class="title">Préparez votre profil dès maintenant</h2>
+    <p>Votre compte sera prêt quand les missions ouvriront. Vous pourrez le supprimer à tout moment tant qu'aucune mission ni aucun paiement n'est en cours.</p>
+    <div class="cta"><a class="btn btn-solid" href="https://app.releve-missions.fr">Créer mon compte</a><a class="btn" href="mailto:support.flexbridge@gmail.com?subject=Rel%C3%A8ve%20%3A%20question%20d%27un%20talent">Poser une question</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <span>Relève, une application FlexBridge</span>
+    <nav aria-label="Liens">
+      <a href="/rendez-vous">Prendre rendez-vous</a>
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="https://www.instagram.com/releve.app">Instagram</a>
+      <a href="mailto:support.flexbridge@gmail.com">support.flexbridge@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
