@@ -69,6 +69,10 @@
   @media (max-width: 560px) { ol.etapes { grid-template-columns: 1fr; } header.top img { height: 48px !important; } }
   .pilote { background: var(--brown); color: #fff; border-radius: 20px; padding: 30px 34px; display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
   .pilote p { margin: 0; font-size: 19px; max-width: 36em; } .pilote .btn { border-color: #fff; color: #fff; } .pilote .btn:hover { background: rgba(255,255,255,.14); }
+  .diapo { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; }
+  .diapo img { display: block; width: 100%; height: auto; border-radius: 16px; }
+  .diapo p { margin: 0 0 24px; max-width: 30em; } .diapo h2.title { margin-bottom: 14px; }
+  @media (max-width: 880px) { .diapo { grid-template-columns: 1fr; gap: 28px; } }
 </style>
 </head>
 <body>
@@ -100,6 +104,17 @@
     </article>
   </section>
 </div>
+
+<section class="band" id="presentation" style="padding-top:0">
+  <div class="wrap diapo">
+    <a href="/presentations/presentation-releve-etablissements.pdf" tabindex="-1" aria-hidden="true"><img src="/media/presentation-etablissements.jpg" width="1200" height="675" loading="lazy" alt=""></a>
+    <div>
+      <h2 class="title">Relève en 9 pages</h2>
+      <p>Le parcours d'une mission, le prix, les règles et l'offre pilote.</p>
+      <a class="btn btn-solid" href="/presentations/presentation-releve-etablissements.pdf">Ouvrir la présentation (PDF)</a>
+    </div>
+  </div>
+</section>
 
 <section class="band brown">
   <div class="wrap">
