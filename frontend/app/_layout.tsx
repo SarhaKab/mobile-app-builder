@@ -12,6 +12,7 @@ import { AuthProvider, useAuth } from "@/src/auth";
 import { I18nProvider } from "@/src/i18n";
 import { queryClient } from "@/src/query-client";
 import { useTheme } from "@/src/theme";
+import { useVisits } from "@/src/visits";
 
 LogBox.ignoreAllLogs(true);
 
@@ -24,6 +25,7 @@ function Gate() {
   const { colors } = useTheme();
   const segments = useSegments();
   const router = useRouter();
+  useVisits();
 
   useEffect(() => {
     if (user === undefined) return;
