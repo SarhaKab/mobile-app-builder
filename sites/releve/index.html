@@ -41,7 +41,8 @@
   .logo { display: inline-flex; align-items: center; gap: 10px; font: 800 26px/1 var(--font); color: var(--violet); text-decoration: none; letter-spacing: -.02em; }
   .logo i { width: 34px; height: 34px; border-radius: 10px; background: var(--violet); display: grid; place-items: center; color: #fff; font-style: normal; font-size: 20px; }
   nav.top-links { display: flex; gap: 26px; align-items: center; font-size: 16px; }
-  nav.top-links a { text-decoration: none; color: var(--muted); }
+  nav.top-links a { text-decoration: none; color: var(--muted); white-space: nowrap; }
+  @media (max-width: 1020px) { nav.top-links { gap: 20px; } nav.top-links a[href="#tarifs"] { display: none; } }
   nav.top-links a:hover { color: var(--violet); }
   nav.top-links a.btn-solid { color: #fff; }
   .btn { display: inline-block; padding: 15px 24px; border-radius: 14px; font: 600 16px/1 var(--font); text-decoration: none; border: 2px solid var(--violet); color: var(--violet); }
@@ -187,6 +188,7 @@
       <a href="/talents">Talents</a>
       <a href="#tarifs">Tarifs</a>
       <a href="#liste-attente">Liste d'attente</a>
+      <a href="/a-propos">À propos</a>
       <a class="btn btn-solid" href="mailto:support.flexbridge@gmail.com?subject=Rel%C3%A8ve%20%3A%20offre%20pilote">Nous contacter</a>
     </nav>
   </header>
@@ -337,6 +339,7 @@
   <div class="wrap row">
     <span>Relève, une application FlexBridge</span>
     <nav aria-label="Liens">
+      <a href="/a-propos">À propos de nous</a>
       <a href="/rendez-vous">Prendre rendez-vous</a>
       <a href="/mentions-legales">Mentions légales</a>
       <a href="https://www.instagram.com/releve.app">Instagram</a>
