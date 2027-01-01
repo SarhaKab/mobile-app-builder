@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À propos de nous | Relève</title>
+<link rel="icon" type="image/svg+xml" href="/icone-releve.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Ce que fait Relève, qui l'édite, qui la dirige et où en est le projet.">
+<link rel="canonical" href="https://releve-missions.fr/a-propos">
+<meta property="og:title" content="À propos de Relève">
+<meta property="og:url" content="https://releve-missions.fr/a-propos">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  /* Mêmes couleurs et mêmes formes que la page d'accueil */
+  :root { --violet: #5B2A86; --violet-deep: #3E1B5E; --violet-soft: #EFE7F6; --brown: #6B4A3A; --brown-soft: #F4ECE6; --ink: #24172F; --muted: #5A4D63; --line: #E3D8EC; --font: "Bricolage Grotesque", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 400 18px/1.65 var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--brown); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1140px, 100% - 48px); margin-inline: auto; }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; }
+  header.top nav { font-size: 16px; display: flex; gap: 24px; } header.top nav a { color: var(--muted); display: inline-block; padding: 10px 0; }
+  .btn { display: inline-block; padding: 16px 24px; border-radius: 14px; font: 600 16px/1.1 var(--font); text-decoration: none; border: 2px solid var(--violet); color: var(--violet); }
+  .btn:hover { background: var(--violet-soft); }
+  .btn-solid { background: var(--violet); color: #fff; } .btn-solid:hover { background: var(--violet-deep); border-color: var(--violet-deep); }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; padding: 40px 0 88px; }
+  h1 { font: 800 clamp(42px, 6vw, 76px)/.98 var(--font); letter-spacing: -.035em; margin: 0 0 22px; color: var(--violet-deep); }
+  .hero p { font-size: 20px; color: #3A2E44; margin: 0 0 26px; max-width: 30em; }
+  .hero .etat { font-size: 16.5px; font-weight: 600; color: var(--brown); margin: 22px 0 0; }
+  section.band { padding: 84px 0; }
+  .violet { background: var(--violet-deep); color: #fff; } .brown { background: var(--brown-soft); }
+  h2.title { font: 800 clamp(32px, 4.4vw, 52px)/1.04 var(--font); letter-spacing: -.03em; margin: 0 0 34px; max-width: 17em; }
+  h3 { font: 800 21px/1.25 var(--font); margin: 10px 0 6px; }
+  .fin { background: var(--violet-soft); } .fin p { max-width: 38em; margin: -14px 0 26px; }
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 15.5px; border-top: 1px solid var(--line); }
+  footer .row, footer nav { display: flex; flex-wrap: wrap; gap: 14px 24px; } footer .row { justify-content: space-between; }
+  /* Qui fait quoi : Relève est le trait entre l'établissement et le talent */
+  .lien { list-style: none; margin: 0; padding: 0; max-width: 430px; width: 100%; justify-self: end; }
+  .lien li { border: 2px solid var(--violet); border-radius: 24px; padding: 20px 24px; }
+  .lien li.releve { border: 0; border-left: 6px solid var(--violet); border-radius: 0; margin-left: 34px; padding: 22px 0 22px 24px; }
+  .lien h2 { font: 800 23px/1.2 var(--font); margin: 0 0 4px; } .lien li.releve h2 { color: var(--violet); }
+  .lien p { margin: 0; font-size: 17px; line-height: 1.5; }
+  .texte { max-width: 38em; } .texte p { margin: 0 0 18px; }
+  .personne { display: grid; grid-template-columns: 220px 1fr; gap: 36px; align-items: start; padding: 32px 0; border-top: 1px solid #DCCBBF; }
+  .personne .photo { width: 220px; aspect-ratio: 4 / 5; border-radius: 24px; object-fit: cover; }
+  .personne h3 { font-size: 28px; margin: 0 0 2px; } .personne .role { color: var(--brown); font-weight: 600; margin: 0 0 14px; }
+  .personne p { margin: 0 0 12px; max-width: 36em; }
+  /* Emplacements à remplir : à retirer avant la mise en ligne */
+  .a-remplir { border: 2px dashed var(--brown); border-radius: 16px; padding: 14px 18px; color: var(--brown); }
+  .photo.a-remplir { display: grid; place-items: center; text-align: center; border-radius: 24px; }
+  .regles { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+  .regles div { padding: 20px 0 24px; border-top: 1px solid rgba(255,255,255,.2); } .regles p { margin: 0; font-size: 17px; color: #EFE6F6; }
+  @media (max-width: 880px) {
+    .hero, .regles, .personne { grid-template-columns: 1fr; } .hero { gap: 40px; padding: 20px 0 64px; } .lien { justify-self: start; width: 100%; }
+    section.band { padding: 64px 0; }
+  }
+  @media (max-width: 560px) { header.top img { height: 48px !important; } header.top nav .large { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/"><img src="/logo-releve-signature.svg" alt="Relève, les compétences au bon endroit, accueil" width="213" height="60" style="display:block;height:60px;width:auto"></a>
+    <nav aria-label="Navigation"><a href="/etablissements">Établissements</a> <a class="large" href="/talents">Talents</a></nav>
+  </header>
+  <section class="hero">
+    <div>
+      <h1>Qui est derrière Relève&nbsp;?</h1>
+      <p>Relève est une application qui met en relation des établissements qui ont besoin d'un renfort ponctuel et des professionnels indépendants près de chez eux.</p>
+      <div class="cta">
+        <a class="btn btn-solid" href="#dirigeants">Voir l'équipe dirigeante</a>
+        <a class="btn" href="/rendez-vous">Nous parler</a>
+      </div>
+      <p class="etat">Les inscriptions sont ouvertes, d'abord en région Centre-Val de Loire. Les missions ne sont pas encore ouvertes.</p>
+    </div>
+    <ul class="lien" aria-label="Qui fait quoi">
+      <li><h2>L'établissement</h2><p>Il publie son besoin&nbsp;: poste, date, horaires et lieu.</p></li>
+      <li class="releve"><h2>Relève fait le lien</h2><p>Nous prévenons les talents du secteur, préparons le contrat de prestation et lançons le paiement.</p></li>
+      <li><h2>Le talent</h2><p>Il travaille à son compte et choisit ses missions.</p></li>
+    </ul>
+  </section>
+</div>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="title">Pourquoi Relève</h2>
+    <!-- À REMPLIR par Sk : ne rien inventer -->
+    <p class="a-remplir texte">Quelques phrases de votre part&nbsp;: comment l'idée est née, et ce que vous voulez changer pour les établissements et les talents.</p>
+  </div>
+</section>
+
+<section class="band brown" id="dirigeants">
+  <div class="wrap">
+    <h2 class="title">Les dirigeants</h2>
+    <!-- À REMPLIR : un bloc par personne, seulement avec son accord écrit (nom, texte, photo) -->
+    <article class="personne">
+      <div class="photo a-remplir">Photo à fournir</div>
+      <div>
+        <h3 class="a-remplir">Prénom et nom, avec son accord</h3>
+        <p class="role" style="margin-top:12px">Rôle à préciser</p>
+        <p class="a-remplir">Deux ou trois phrases : son parcours et ce qu'il ou elle fait pour Relève.</p>
+      </div>
+    </article>
+    <article class="personne">
+      <div class="photo a-remplir">Photo à fournir</div>
+      <div>
+        <h3 class="a-remplir">Prénom et nom, avec son accord</h3>
+        <p class="role" style="margin-top:12px">Rôle à préciser</p>
+        <p class="a-remplir">Deux ou trois phrases : son parcours et ce qu'il ou elle fait pour Relève.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band violet">
+  <div class="wrap">
+    <h2 class="title">Nos règles</h2>
+    <div class="regles">
+      <div><h3>Les prix sont affichés avant</h3><p>L'établissement voit le tarif et les frais avant de publier. Le talent voit ce qu'il recevra avant d'accepter.</p></div>
+      <div><h3>Le talent reste libre</h3><p>Il peut ne pas répondre à une proposition, sans conséquence, et travailler avec d'autres clients ou plateformes.</p></div>
+      <div><h3>Personne ne paie pour passer devant</h3><p>Les talents sont proposés dans l'ordre où ils ont accepté la mission.</p></div>
+      <div><h3>Les avis vont dans les deux sens</h3><p>Après une mission, l'établissement note le talent, et le talent note l'établissement.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="title">Qui édite Relève aujourd'hui</h2>
+    <div class="texte">
+      <p>Relève est éditée, à titre provisoire, par l'association Mvtrix Records. Son édition sera ensuite transférée à FlexBridge, une société qui n'est pas encore créée.</p>
+      <p>Les informations officielles sont dans les <a href="/mentions-legales">mentions légales</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band fin">
+  <div class="wrap">
+    <h2 class="title">Une question sur Relève&nbsp;?</h2>
+    <p>Écrivez-nous, ou choisissez un créneau et nous vous appelons.</p>
+    <div class="cta"><a class="btn btn-solid" href="/rendez-vous">Prendre rendez-vous</a><a class="btn" href="mailto:support.flexbridge@gmail.com?subject=Rel%C3%A8ve%20%3A%20question">Nous écrire</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <span>Relève, une application FlexBridge</span>
+    <nav aria-label="Liens">
+      <a href="/a-propos">À propos de nous</a>
+      <a href="/rendez-vous">Prendre rendez-vous</a>
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="https://www.instagram.com/releve.app">Instagram</a>
+      <a href="mailto:support.flexbridge@gmail.com">support.flexbridge@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

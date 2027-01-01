@@ -25,7 +25,7 @@
   :focus-visible { outline: 3px solid var(--brown); outline-offset: 3px; border-radius: 6px; }
   .wrap { width: min(1140px, 100% - 48px); margin-inline: auto; }
   header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; }
-  header.top nav { font-size: 16px; } header.top nav a { color: var(--muted); display: inline-block; padding: 10px 0; }
+  header.top nav { font-size: 16px; display: flex; gap: 24px; } header.top nav a { color: var(--muted); display: inline-block; padding: 10px 0; }
   .btn { display: inline-block; padding: 16px 24px; border-radius: 14px; font: 600 16px/1.1 var(--font); text-decoration: none; border: 2px solid var(--violet); color: var(--violet); }
   .btn:hover { background: var(--violet-soft); }
   .btn-solid { background: var(--violet); color: #fff; } .btn-solid:hover { background: var(--violet-deep); border-color: var(--violet-deep); }
@@ -66,7 +66,7 @@
     .hero, .deux, .metiers { grid-template-columns: 1fr; } .hero { gap: 40px; padding: 20px 0 64px; } .mission { justify-self: start; width: calc(100% - 10px); }
     ol.etapes { grid-template-columns: 1fr 1fr; } section.band { padding: 64px 0; }
   }
-  @media (max-width: 560px) { ol.etapes { grid-template-columns: 1fr; } header.top img { height: 48px !important; } }
+  @media (max-width: 560px) { ol.etapes { grid-template-columns: 1fr; } header.top img { height: 48px !important; } header.top nav .large { display: none; } }
   .pilote { background: var(--brown); color: #fff; border-radius: 20px; padding: 30px 34px; display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
   .pilote p { margin: 0; font-size: 19px; max-width: 36em; } .pilote .btn { border-color: #fff; color: #fff; } .pilote .btn:hover { background: rgba(255,255,255,.14); }
 </style>
@@ -75,7 +75,7 @@
 <div class="wrap">
   <header class="top">
     <a class="logo" href="/"><img src="/logo-releve-signature.svg" alt="Relève, les compétences au bon endroit, accueil" width="213" height="60" style="display:block;height:60px;width:auto"></a>
-    <nav aria-label="Navigation"><a href="/talents">Talents</a></nav>
+    <nav aria-label="Navigation"><a href="/talents">Talents</a> <a class="large" href="/a-propos">À propos</a></nav>
   </header>
   <section class="hero">
     <div>
@@ -175,6 +175,7 @@
   <div class="wrap row">
     <span>Relève, une application FlexBridge</span>
     <nav aria-label="Liens">
+      <a href="/a-propos">À propos de nous</a>
       <a href="/rendez-vous">Prendre rendez-vous</a>
       <a href="/mentions-legales">Mentions légales</a>
       <a href="https://www.instagram.com/releve.app">Instagram</a>
